@@ -323,14 +323,12 @@
   .birds-nest:hover .bn-baby-2 .bn-strip { animation-duration: 0.12s; }
   .birds-nest:hover .bn-worm { animation: bnWiggle 0.6s ease-in-out infinite; }
   /* The hover rules set the animation shorthand (which resets play-state)
-     and outrank app.css's pause rules, so restate those for hover: still
-     frozen while the page scrolls or the mascot is off-screen. */
+     and outrank app.css's scroll pause, so restate it for hover: still
+     frozen while the page scrolls. (Off-screen pausing uses !important
+     in app.css, so it needs no restating here.) */
   html.is-scrolling .mascot-dog:hover *,
   html.is-scrolling .mascot-frog:hover *,
-  html.is-scrolling .birds-nest:hover *,
-  .mascot-dog.anim-paused:hover *,
-  .mascot-frog.anim-paused:hover *,
-  .birds-nest.anim-paused:hover * {
+  html.is-scrolling .birds-nest:hover * {
     animation-play-state: paused;
   }
 }

@@ -18,9 +18,11 @@
       : "light";
   }
 
-  function apply(theme) {
+  // Only a click saves the choice; until then the page keeps following
+  // the OS setting (see the change listener at the bottom).
+  function apply(theme, persist) {
     root.setAttribute("data-theme", theme);
-    try { localStorage.setItem(KEY, theme); } catch (e) {}
+    if (persist) try { localStorage.setItem(KEY, theme); } catch (e) {}
   }
 
   apply(getPreferred());
@@ -42,14 +44,13 @@
     //   all - a scale(0) layer is removed - so there is no late re-render
     //   left to glitch. Theme state flips at click time and never depends on
     //   animation callbacks. pointer-events:none keeps the switch clickable.
-    var activeDisc = null, discAnim = null;
+    var discAnim = null;
     function dropDisc() {
       if (discAnim) { try { discAnim.cancel(); } catch (e) {} discAnim = null; }
       // Remove ALL reveal discs, not just the tracked one, so nothing can be
       // stranded covering the screen by fast toggling.
       var ds = document.querySelectorAll(".theme-reveal");
       for (var i = 0; i < ds.length; i++) ds[i].remove();
-      activeDisc = null;
     }
 
     btn.addEventListener("click", function () {
@@ -58,7 +59,7 @@
       var reduce =
         window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       dropDisc();
-      if (reduce || !root.animate) { apply(next); return; }
+      if (reduce || !root.animate) { apply(next, true); return; }
 
       var b = btn.getBoundingClientRect();
       var x = b.left + b.width / 2;
@@ -80,11 +81,10 @@
       disc.style.background = oldBg;
       disc.style.transform = "scale(1)"; // cover instantly (base CSS is scale(0))
       document.body.appendChild(disc);
-      activeDisc = disc;
 
       // Apply the theme NOW, under full cover: the expensive page re-render
       // happens at the start, with the whole shrink as raster headroom.
-      apply(next);
+      apply(next, true);
       void root.offsetHeight;
 
       // 800ms: a shrink reads faster than a grow (it starts at full cover and
@@ -99,7 +99,7 @@
       var finish = function () {
         // Removing a scale(0) layer - nothing on screen changes.
         if (disc.parentNode) disc.remove();
-        if (activeDisc === disc) { activeDisc = null; discAnim = null; }
+        if (discAnim && discAnim.effect && discAnim.effect.target === disc) discAnim = null;
       };
       discAnim.onfinish = finish;
       // Watchdog: even if the finish event never fires, the disc dies. The
@@ -109,11 +109,16 @@
   }
 
   if (window.matchMedia) {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onScheme = function (e) {
       var saved;
       try { saved = localStorage.getItem(KEY); } catch (err) {}
       if (!saved) apply(e.matches ? "dark" : "light");
-    });
+    };
+    // Safari < 14 only has addListener; throwing here would stop every
+    // script after this one.
+    if (mq.addEventListener) mq.addEventListener("change", onScheme);
+    else if (mq.addListener) mq.addListener(onScheme);
   }
 })();
 
@@ -559,7 +564,9 @@
   const sprite = bird.querySelector(".bird-sprite");
 
   const SPEED = 0.08; // px per ms (gentle glide)
+  const LAPS = 3; // then it settles, so an idle page goes fully quiet
   let flying = false;
+  let laps = 0;
   let scrollTimer = 0;
 
   function span() {
@@ -585,6 +592,7 @@
     bird.style.animationDelay = (-((x + 70) / span()) * dur).toFixed(0) + "ms";
     bird.style.transform = "";
     bird.classList.add("is-gliding");
+    laps = 0;
   }
 
   function sit() {
@@ -598,6 +606,10 @@
     sprite.classList.remove("is-flying");
     bird.classList.add("is-sitting");
   }
+
+  bird.addEventListener("animationiteration", function (e) {
+    if (e.target === bird && ++laps >= LAPS) sit(); // the next scroll wakes it
+  });
 
   window.addEventListener(
     "scroll",
@@ -637,16 +649,29 @@
       toast.textContent = "";
     }, 1600);
   }
+  // Confirm only once the copy really worked; if the clipboard is
+  // unavailable or refuses, open the mail app instead.
   function copyEmail() {
-    if (navigator.clipboard)
-      navigator.clipboard.writeText(EMAIL).catch(function () {});
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      window.location.href = "mailto:" + EMAIL;
+      return;
+    }
+    navigator.clipboard.writeText(EMAIL).then(copied, function () {
+      window.location.href = "mailto:" + EMAIL;
+    });
+  }
+  let labelT;
+  function copied() {
     if (copyBtn) {
       const lbl = copyBtn.querySelector(".chat-btn-label");
       if (lbl) {
-        const o = lbl.textContent;
+        // keep the real label once, so a quick second copy can't save
+        // "Copied!" as the label to restore
+        if (!lbl.dataset.label) lbl.dataset.label = lbl.textContent;
         lbl.textContent = "Copied!";
-        setTimeout(function () {
-          lbl.textContent = o;
+        clearTimeout(labelT);
+        labelT = setTimeout(function () {
+          lbl.textContent = lbl.dataset.label;
         }, 1400);
       }
     }
@@ -658,7 +683,8 @@
       (e.key === "c" || e.key === "C") &&
       !e.metaKey &&
       !e.ctrlKey &&
-      !e.altKey
+      !e.altKey &&
+      !e.repeat
     ) {
       const t = e.target;
       const tag = (t && t.tagName ? t.tagName : "").toLowerCase();
@@ -676,7 +702,7 @@
 })();
 
 /* ----------------------------------------------------------------
-   Creative-coding video tiles
+   Creative-coding video tiles: play muted and inline (needed for
    reliable autoplay), pause off-screen, and honour reduced motion.
 ---------------------------------------------------------------- */
 (function () {
@@ -1180,6 +1206,9 @@
   const shell = document.querySelector(".page-shell");
   function apply(mode) {
     document.body.classList.toggle("creative-mode", mode === "creative");
+    // Lets other parts (the folder view) react when the mode actually
+    // changes, after the fade, not when the button is pressed.
+    document.dispatchEvent(new CustomEvent("folio:mode", { detail: mode }));
     Array.prototype.forEach.call(btns, function (b) {
       const on = b.getAttribute("data-mode") === mode;
       b.classList.toggle("is-active", on);
@@ -1189,16 +1218,24 @@
       localStorage.setItem("folio-mode", mode);
     } catch (e) {}
   }
+  // A quick second click replaces the first: the pending switch is
+  // cancelled, so the last mode clicked is always the one that sticks.
+  let pending = null, timer = 0;
   function set(mode, instant) {
-    const already =
-      document.body.classList.contains("creative-mode") ===
-      (mode === "creative");
-    if (instant || already || !shell) {
+    const current =
+      pending || (document.body.classList.contains("creative-mode") ? "creative" : "minimal");
+    if (instant || !shell) {
+      clearTimeout(timer); pending = null;
+      shell && shell.classList.remove("is-switching");
       apply(mode);
       return;
     }
+    if (mode === current) return;
+    clearTimeout(timer);
+    pending = mode;
     shell.classList.add("is-switching");
-    setTimeout(function () {
+    timer = setTimeout(function () {
+      pending = null;
       apply(mode);
       requestAnimationFrame(function () {
         shell.classList.remove("is-switching");
@@ -1225,58 +1262,86 @@
   const foldersEl = document.querySelector(".folders");
   const viewsEl = document.querySelector(".folder-views");
   if (!foldersEl || !viewsEl) return;
+  const folders = Array.prototype.slice.call(document.querySelectorAll(".folder[data-cat]"));
+  const viewOf = function (f) {
+    return viewsEl.querySelector('.folder-view[data-cat="' + f.getAttribute("data-cat") + '"]');
+  };
+  const nameOf = function (f) {
+    const t = viewOf(f) && viewOf(f).querySelector(".fv-title");
+    return t ? t.textContent.trim() : "";
+  };
   function hideViews() {
-    Array.prototype.forEach.call(
-      viewsEl.querySelectorAll(".folder-view"),
-      function (v) {
-        v.setAttribute("hidden", "");
-      },
-    );
+    Array.prototype.forEach.call(viewsEl.querySelectorAll(".folder-view"), function (v) {
+      v.setAttribute("hidden", "");
+    });
   }
+  // An open folder is a page of its own: the hero and Selected work step
+  // aside (body.fv-open), leaving its cards and the footer.
   function showFolders() {
     hideViews();
     foldersEl.removeAttribute("hidden");
+    document.body.classList.remove("fv-open");
   }
   // Remember which folder opened the current view so Back can hand
   // keyboard focus straight back to it instead of dropping it at <body>.
   let lastFolder = null;
-  Array.prototype.forEach.call(
-    document.querySelectorAll(".folder[data-cat]"),
-    function (f) {
-      f.addEventListener("click", function () {
-        const view = viewsEl.querySelector(
-          '.folder-view[data-cat="' + f.getAttribute("data-cat") + '"]',
-        );
-        if (!view) return;
-        lastFolder = f;
-        foldersEl.setAttribute("hidden", "");
-        hideViews();
-        view.removeAttribute("hidden");
-        const t = view.querySelector(".fv-title");
-        if (t) {
-          t.setAttribute("tabindex", "-1");
-          t.focus();
-        }
-      });
-    },
-  );
-  Array.prototype.forEach.call(
-    viewsEl.querySelectorAll(".fv-back"),
-    function (b) {
-      b.addEventListener("click", function () {
-        showFolders();
-        // Only Back restores focus; the minimal-mode switch also calls
-        // showFolders but must not focus a folder that's about to hide.
-        if (lastFolder) lastFolder.focus();
-      });
-    },
-  );
-  Array.prototype.forEach.call(
-    document.querySelectorAll('.mode-btn[data-mode="minimal"]'),
-    function (b) {
-      b.addEventListener("click", showFolders);
-    },
-  );
+  function open(f) {
+    const view = viewOf(f);
+    if (!view) return;
+    lastFolder = f;
+    foldersEl.setAttribute("hidden", "");
+    hideViews();
+    document.body.classList.add("fv-open");
+    view.removeAttribute("hidden");
+    // Lenis ignores native scrolls while it is still gliding, so jump
+    // through it when it is running.
+    if (window.lenis) window.lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+    const t = view.querySelector(".fv-title");
+    if (t) {
+      t.setAttribute("tabindex", "-1");
+      t.focus({ preventScroll: true });
+    }
+  }
+  // Back on the left, the next folder on the right, above every view.
+  folders.forEach(function (f, i) {
+    const view = viewOf(f);
+    const back = view && view.querySelector(".fv-back");
+    if (!back) return;
+    const next = folders[(i + 1) % folders.length];
+    const nav = document.createElement("div");
+    nav.className = "fv-nav";
+    back.parentNode.insertBefore(nav, back);
+    nav.appendChild(back);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "fv-next";
+    b.innerHTML = '<span class="fv-next-label">Next</span> <span class="fv-next-name"></span> <span aria-hidden="true">&rarr;</span>';
+    b.querySelector(".fv-next-name").textContent = nameOf(next);
+    b.addEventListener("click", function () { open(next); });
+    nav.appendChild(b);
+    back.addEventListener("click", function () {
+      showFolders();
+      // Only Back restores focus; the minimal-mode switch also calls
+      // showFolders but must not focus a folder that's about to hide.
+      if (lastFolder) {
+        if (window.lenis) {
+          const r = lastFolder.getBoundingClientRect();
+          window.lenis.scrollTo(window.scrollY + r.top - (window.innerHeight - r.height) / 2, { immediate: true, force: true });
+        } else lastFolder.scrollIntoView({ block: "center", behavior: "instant" });
+        lastFolder.focus({ preventScroll: true });
+      }
+    });
+  });
+  folders.forEach(function (f) {
+    f.addEventListener("click", function () { open(f); });
+  });
+  // Close any open folder only once Minimal is really applied (after the
+  // fade), so the wrong screen never flashes and a quick switch back to
+  // Creative keeps the folder open.
+  document.addEventListener("folio:mode", function (e) {
+    if (e.detail === "minimal") showFolders();
+  });
 })();
 
 /* ----------------------------------------------------------------
@@ -1304,60 +1369,39 @@
   io.observe(gm);
 })();
 
-/* ----------------------------------------------------------------
-   Split the creative name into letters so it can reveal on toggle.
-   Runs immediately when the saved mode is creative (the reveal needs
-   the letters before first paint); otherwise it waits for idle so it
-   stays off the entrance animation's critical path.
----------------------------------------------------------------- */
-(function () {
-  "use strict";
-  const name = document.querySelector(".ch-name");
-  if (!name) return;
-  function split() {
-    const words = name.querySelectorAll("span");
-    let idx = 0;
-    Array.prototype.forEach.call(words, function (word) {
-      const text = word.textContent;
-      word.textContent = "";
-      for (let i = 0; i < text.length; i++) {
-        const c = document.createElement("span");
-        c.className = "rv-char";
-        c.textContent = text[i];
-        c.style.setProperty("--i", idx++);
-        word.appendChild(c);
-      }
-    });
-  }
-  let saved = null;
-  try {
-    saved = localStorage.getItem("folio-mode");
-  } catch (e) {}
-  if (saved === "creative") {
-    split();
-  } else {
-    (window.requestIdleCallback || function (f) { setTimeout(f, 80); })(split);
-  }
-})();
 
 /* ----------------------------------------------------------------
-   Decorative mascots (dog, frog, birds' nest) pause their animations
-   while off-screen. Their keyframes animate SVG internals, which run
-   on the main thread every frame — no reason to pay that for pixels
-   nobody can see.
+   Decorative loops (dog, frog, birds' nest, footer butterfly, clock
+   colon, sunflower, jeep, the footer status dot, the doll's tap hint)
+   pause their CSS animations while off-screen.
+   Several animate SVG internals, which run on the main thread every
+   frame: no reason to pay that for pixels nobody can see.
 ---------------------------------------------------------------- */
 (function () {
   "use strict";
   if (!("IntersectionObserver" in window)) return;
-  const els = document.querySelectorAll(".section-mascot, .birds-nest");
+  const els = document.querySelectorAll(".section-mascot, .birds-nest, .butterfly, .clock-colon, .sunflower, .jeep, .cf-dot, .dz, .cf-fight, .fv-card-icon--mono");
   if (!els.length) return;
+  // Some loops (the car fight, the status dot) run a few rounds and rest,
+  // so nothing animates forever while someone reads. Coming back into view
+  // replays them: dropping the animation for one frame starts it fresh
+  // (play() would also restart it, but would then ignore the paused state).
+  function replay(el) {
+    if (!el.getAnimations) return;
+    const done = el.getAnimations({ subtree: true }).some(function (a) {
+      return a.playState === "finished";
+    });
+    if (!done) return;
+    el.classList.add("anim-reset");
+    void el.offsetWidth;
+    el.classList.remove("anim-reset");
+  }
   const io = new IntersectionObserver(
     function (entries) {
       for (let i = 0; i < entries.length; i++) {
-        entries[i].target.classList.toggle(
-          "anim-paused",
-          !entries[i].isIntersecting,
-        );
+        const el = entries[i].target, on = entries[i].isIntersecting;
+        el.classList.toggle("anim-paused", !on);
+        if (on) replay(el);
       }
     },
     { rootMargin: "80px 0px" },
@@ -1365,12 +1409,16 @@
   Array.prototype.forEach.call(els, function (el) {
     io.observe(el);
   });
+  // Pointing at the resting cars starts another round.
+  const fight = document.querySelector(".cf-fight");
+  if (fight) fight.addEventListener("pointerenter", function () { replay(fight); });
 })();
 
 /* ----------------------------------------------------------------
    The playful layer - shake the trees, poke the clouds, sound, the
    sun's "Call it a night" hint, the mascots' hover reactions, the
-   photo's outfit swap - lives in
+   photo's outfit swap, the Creative folders' butterflies, the tow
+   plane's cloth, the dress-up doll and the jeep - lives in
    play.js + styles/play.css. None of it is needed to show the page, so
    both are fetched only after the load event, once the main thread is
    idle: they never compete with first paint, LCP or the hero.
@@ -1391,6 +1439,52 @@
   }
   if (document.readyState === "complete") whenIdle();
   else window.addEventListener("load", whenIdle, { once: true });
+})();
+
+/* ----------------------------------------------------------------
+   Case study gallery: links marked data-case open a lightbox of the
+   study's screens (gallery.js + styles/gallery.css). Both are fetched
+   only when a case-study link is first hovered, focused or clicked, so
+   they cost nothing on page load. Modified clicks (new tab) and a failed
+   load fall through to the link's own href, the Notion write-up.
+---------------------------------------------------------------- */
+(function () {
+  "use strict";
+  var ready = null;
+  function load() {
+    if (ready) return ready;
+    ready = new Promise(function (resolve, reject) {
+      var left = 2;
+      var one = function () { if (--left === 0) resolve(); };
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "./styles/gallery.css";
+      css.onload = one;
+      css.onerror = reject;
+      document.head.appendChild(css);
+      var s = document.createElement("script");
+      s.src = "./gallery.js";
+      s.onload = one;
+      s.onerror = reject;
+      document.body.appendChild(s);
+    });
+    ready.catch(function () { ready = null; });
+    return ready;
+  }
+  function caseLink(e) {
+    return e.target.closest ? e.target.closest("a[data-case]") : null;
+  }
+  document.addEventListener("pointerover", function (e) { if (caseLink(e)) load(); }, { passive: true });
+  document.addEventListener("focusin", function (e) { if (caseLink(e)) load(); });
+  document.addEventListener("click", function (e) {
+    var a = caseLink(e);
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    load().then(
+      function () { if (!window.folioGallery.open(a.dataset.case, a)) window.open(a.href, "_blank", "noopener"); },
+      function () { window.open(a.href, "_blank", "noopener"); }
+    );
+  });
 })();
 
 /* Folder stagger indices (for the cascade-in). */
@@ -1748,7 +1842,13 @@
   }
 
   if ("MutationObserver" in window) {
-    var mo = new MutationObserver(function () { palCache = null; buildBG(); if (!running) staticFrame(); });
+    // Redraw after the theme's first paint, not inside the toggle's click:
+    // the reveal disc still covers the page then, so nobody sees the gap.
+    var mo = new MutationObserver(function () {
+      requestAnimationFrame(function () {
+        setTimeout(function () { palCache = null; buildBG(); if (!running) staticFrame(); }, 0);
+      });
+    });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
   var rz = null;
@@ -1764,7 +1864,7 @@
    find one, so shortly after load two of them introduce themselves -
    the React coder pops up and taps, then the coffee steams over
    Designing Solutions. A two-beat wink ("someone's coding... coffee
-   break") that says the dashed words are alive. Once per session;
+   break") that says the dashed words are alive. Plays on every load;
    skipped for reduced motion, cancelled the moment the visitor
    discovers a keyword themselves, and each beat only plays while its
    word is on screen. Runs well after load, so it can't touch LCP.

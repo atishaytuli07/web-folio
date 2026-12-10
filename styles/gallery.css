@@ -1,0 +1,224 @@
+/* Case study gallery (loaded on demand with gallery.js).
+   The page blurs behind a white card that holds one screen; round arrow
+   buttons sit at the edges and a counter pill below. Only opacity and
+   transform animate. */
+.cg {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.cg[hidden] {
+  display: none;
+}
+.cg.is-open {
+  opacity: 1;
+}
+.cg-backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--body-bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.05);
+  backdrop-filter: blur(22px) saturate(1.05);
+}
+html.cg-lock,
+html.cg-lock body {
+  overflow: hidden;
+}
+
+/* The stage fills the screen between the arrows and above the bar; the
+   card shrinks to the image inside it. */
+.cg-stage {
+  position: absolute;
+  inset: 72px 104px 104px;
+  display: grid;
+  place-items: center;
+}
+.cg-card {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  max-height: 100%;
+  padding: clamp(14px, 4.5vw, 64px);
+  box-sizing: border-box;
+  background: var(--body-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.22);
+  transform: scale(0.97);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cg.is-open .cg-card {
+  transform: none;
+}
+.cg-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  /* the stage height minus the card's padding */
+  max-height: calc(100vh - 176px - 2 * clamp(14px, 4.5vw, 64px));
+  max-height: calc(100dvh - 176px - 2 * clamp(14px, 4.5vw, 64px));
+  border-radius: 10px;
+  object-fit: contain;
+}
+/* turning the page: the new screen slides in from the side it came from */
+.cg-card.cg-in-r {
+  animation: cgInR 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cg-card.cg-in-l {
+  animation: cgInL 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes cgInR {
+  from {
+    opacity: 0.4;
+    transform: translateX(28px);
+  }
+}
+@keyframes cgInL {
+  from {
+    opacity: 0.4;
+    transform: translateX(-28px);
+  }
+}
+
+/* round white buttons, like the reference */
+.cg-btn {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--body-bg);
+  color: var(--grey1);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 0.2s ease;
+}
+.cg-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.3);
+}
+.cg-btn:active {
+  transform: scale(0.95);
+}
+.cg-btn:focus-visible,
+.cg-read:focus-visible {
+  outline: 2px solid var(--focus-color, var(--accent));
+  outline-offset: 3px;
+}
+.cg-close {
+  top: 28px;
+  right: 28px;
+  width: 58px;
+  height: 58px;
+}
+.cg-prev,
+.cg-next {
+  top: 50%;
+  margin-top: -32px;
+}
+.cg-prev {
+  left: 24px;
+}
+.cg-next {
+  right: 24px;
+}
+
+.cg-bar {
+  position: absolute;
+  bottom: 32px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.cg-count,
+.cg-read {
+  pointer-events: auto;
+  padding: 9px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--body-bg);
+  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.25);
+  font-family: "Hanken Grotesk", sans-serif;
+  font-size: 15px;
+  color: var(--grey1);
+  font-variant-numeric: tabular-nums;
+}
+.cg-read {
+  color: var(--grey2);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+.cg-read:hover {
+  color: var(--accent);
+}
+
+/* Phones: the card takes the width, the arrows join the bar below */
+@media (max-width: 640px) {
+  .cg-stage {
+    inset: 76px 12px 150px;
+  }
+  .cg-img {
+    max-height: calc(100vh - 226px - 2 * clamp(14px, 4.5vw, 64px));
+    max-height: calc(100dvh - 226px - 2 * clamp(14px, 4.5vw, 64px));
+  }
+  .cg-close {
+    top: 16px;
+    right: 16px;
+    width: 46px;
+    height: 46px;
+  }
+  .cg-prev,
+  .cg-next {
+    top: auto;
+    bottom: 76px;
+    margin-top: 0;
+    width: 48px;
+    height: 48px;
+  }
+  .cg-prev {
+    left: calc(50% - 96px);
+  }
+  .cg-next {
+    right: calc(50% - 96px);
+  }
+  .cg-bar {
+    bottom: 20px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cg-count {
+    position: absolute;
+    bottom: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg,
+  .cg-card,
+  .cg-btn {
+    transition: none;
+  }
+  .cg-card,
+  .cg-card.cg-in-r,
+  .cg-card.cg-in-l {
+    animation: none;
+    transform: none;
+  }
+}

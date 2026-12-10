@@ -61,6 +61,8 @@
     <link rel="canonical" href="https://www.creativeatishay.in" />
     <link rel="icon" href="./images/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="./images/favicon.png" />
+    <!-- Apply a saved theme before first paint, so it never flashes -->
+    <script>try{var t=localStorage.getItem("folio-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
     <link rel="stylesheet" href="./styles/style.css" />
     <!-- LCP element: the avatar is a CSS background-image, so the browser can't
          discover it until app.css parses. Preload it high-priority so it starts
@@ -87,7 +89,7 @@
         "@id": "https://www.creativeatishay.in/#profile",
         "url": "https://www.creativeatishay.in",
         "name": "Atishay Tuli · Design Engineer",
-        "dateModified": "2026-10-24",
+        "dateModified": "2026-12-11",
         "mainEntity": {
           "@type": "Person",
           "@id": "https://www.creativeatishay.in/#person",
@@ -107,7 +109,7 @@
             },
             "skills": "UI design, Figma, design systems, React, Next.js, GSAP, web animation"
           },
-          "description": "Atishay Tuli is a design engineer from India who designs interfaces in Figma and builds them in React and Next.js, with motion in GSAP. Jr. Frontend Developer at Designing Solutions since January 2025, with 15+ client sites shipped and products used by 95,000+ people.",
+          "description": "Atishay Tuli is a design engineer from India who designs interfaces in Figma and builds them in React and Next.js, with motion in GSAP. Design Engineer at Designing Solutions, joined January 2025, with 15+ client sites shipped and products used by 95,000+ people.",
           "worksFor": {
             "@type": "Organization",
             "name": "Designing Solutions",
@@ -119,12 +121,14 @@
           },
           "url": "https://www.creativeatishay.in",
           "image": "https://www.creativeatishay.in/images/01.webp",
-          "email": "mailto:atishaytuliiaf@gmail.com",
+          "email": "atishaytuliiaf@gmail.com",
           "sameAs": [
             "https://github.com/atishaytuli07",
             "https://www.linkedin.com/in/atishaytuli07/",
             "https://x.com/atishaytuli07",
-            "https://dribbble.com/atishaytuli07"
+            "https://dribbble.com/atishaytuli07",
+            "https://me.muz.li/atishaytuli07",
+            "https://uiverse.io/profile/atishaytuli07"
           ],
           "knowsAbout": [
             "Design Engineering",
@@ -134,6 +138,7 @@
             "Prototyping",
             "Frontend Development",
             "React",
+            "Visual Design",
             "Next.js",
             "GSAP",
             "Framer Motion",
@@ -148,8 +153,10 @@
   </head>
 
   <body class="site-body">
+    <!-- Apply a saved Creative mode before first paint, so returning visitors never see Minimal flash -->
+    <script>try{if(localStorage.getItem("folio-mode")==="creative")document.body.classList.add("creative-mode")}catch(e){}</script>
     <a class="skip-link" href="#content">Skip to content</a>
-    <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><symbol id="i-arrow" viewBox="0 0 12 12"><path d="M3.5 3C3.22386 3 3 3.22386 3 3.5C3 3.77614 3.22386 4 3.5 4V3ZM8.5 3.5H9C9 3.22386 8.77614 3 8.5 3V3.5ZM8 8.5C8 8.77614 8.22386 9 8.5 9C8.77614 9 9 8.77614 9 8.5H8ZM2.64645 8.64645C2.45118 8.84171 2.45118 9.15829 2.64645 9.35355C2.84171 9.54882 3.15829 9.54882 3.35355 9.35355L2.64645 8.64645ZM3.5 4H8.5V3H3.5V4ZM8 3.5V8.5H9V3.5H8ZM8.14645 3.14645L2.64645 8.64645L3.35355 9.35355L8.85355 3.85355L8.14645 3.14645Z" transform="rotate(45 6 6)"/></symbol></svg>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden"><symbol id="i-arrow" viewBox="0 0 12 12"><path d="M3.5 3C3.22386 3 3 3.22386 3 3.5C3 3.77614 3.22386 4 3.5 4V3ZM8.5 3.5H9C9 3.22386 8.77614 3 8.5 3V3.5ZM8 8.5C8 8.77614 8.22386 9 8.5 9C8.77614 9 9 8.77614 9 8.5H8ZM2.64645 8.64645C2.45118 8.84171 2.45118 9.15829 2.64645 9.35355C2.84171 9.54882 3.15829 9.54882 3.35355 9.35355L2.64645 8.64645ZM3.5 4H8.5V3H3.5V4ZM8 3.5V8.5H9V3.5H8ZM8.14645 3.14645L2.64645 8.64645L3.35355 9.35355L8.85355 3.85355L8.14645 3.14645Z" transform="rotate(45 6 6)"/></symbol><symbol id="jw-a" viewBox="0 0 7 7"><rect x="1" y="0" width="5" height="1" fill="#1f1f24"/><rect x="0" y="1" width="2" height="1" fill="#1f1f24"/><rect x="2" y="1" width="3" height="1" fill="#c9cdd3"/><rect x="5" y="1" width="2" height="1" fill="#1f1f24"/><rect x="0" y="2" width="1" height="1" fill="#1f1f24"/><rect x="1" y="2" width="1" height="1" fill="#c9cdd3"/><rect x="2" y="2" width="1" height="1" fill="#6f757e"/><rect x="3" y="2" width="1" height="1" fill="#c9cdd3"/><rect x="4" y="2" width="1" height="1" fill="#6f757e"/><rect x="5" y="2" width="1" height="1" fill="#c9cdd3"/><rect x="6" y="2" width="1" height="1" fill="#1f1f24"/><rect x="0" y="3" width="1" height="1" fill="#1f1f24"/><rect x="1" y="3" width="2" height="1" fill="#c9cdd3"/><rect x="3" y="3" width="1" height="1" fill="#3a3a40"/><rect x="4" y="3" width="2" height="1" fill="#c9cdd3"/><rect x="6" y="3" width="1" height="1" fill="#1f1f24"/><rect x="0" y="4" width="1" height="1" fill="#1f1f24"/><rect x="1" y="4" width="1" height="1" fill="#c9cdd3"/><rect x="2" y="4" width="1" height="1" fill="#6f757e"/><rect x="3" y="4" width="1" height="1" fill="#c9cdd3"/><rect x="4" y="4" width="1" height="1" fill="#6f757e"/><rect x="5" y="4" width="1" height="1" fill="#c9cdd3"/><rect x="6" y="4" width="1" height="1" fill="#1f1f24"/><rect x="0" y="5" width="2" height="1" fill="#1f1f24"/><rect x="2" y="5" width="3" height="1" fill="#c9cdd3"/><rect x="5" y="5" width="2" height="1" fill="#1f1f24"/><rect x="1" y="6" width="5" height="1" fill="#1f1f24"/></symbol><symbol id="jw-b" viewBox="0 0 7 7"><rect x="1" y="0" width="5" height="1" fill="#1f1f24"/><rect x="0" y="1" width="2" height="1" fill="#1f1f24"/><rect x="2" y="1" width="3" height="1" fill="#c9cdd3"/><rect x="5" y="1" width="2" height="1" fill="#1f1f24"/><rect x="0" y="2" width="1" height="1" fill="#1f1f24"/><rect x="1" y="2" width="2" height="1" fill="#c9cdd3"/><rect x="3" y="2" width="1" height="1" fill="#6f757e"/><rect x="4" y="2" width="2" height="1" fill="#c9cdd3"/><rect x="6" y="2" width="1" height="1" fill="#1f1f24"/><rect x="0" y="3" width="1" height="1" fill="#1f1f24"/><rect x="1" y="3" width="1" height="1" fill="#c9cdd3"/><rect x="2" y="3" width="1" height="1" fill="#6f757e"/><rect x="3" y="3" width="1" height="1" fill="#3a3a40"/><rect x="4" y="3" width="1" height="1" fill="#6f757e"/><rect x="5" y="3" width="1" height="1" fill="#c9cdd3"/><rect x="6" y="3" width="1" height="1" fill="#1f1f24"/><rect x="0" y="4" width="1" height="1" fill="#1f1f24"/><rect x="1" y="4" width="2" height="1" fill="#c9cdd3"/><rect x="3" y="4" width="1" height="1" fill="#6f757e"/><rect x="4" y="4" width="2" height="1" fill="#c9cdd3"/><rect x="6" y="4" width="1" height="1" fill="#1f1f24"/><rect x="0" y="5" width="2" height="1" fill="#1f1f24"/><rect x="2" y="5" width="3" height="1" fill="#c9cdd3"/><rect x="5" y="5" width="2" height="1" fill="#1f1f24"/><rect x="1" y="6" width="5" height="1" fill="#1f1f24"/></symbol><symbol id="car-jeep" viewBox="0 0 40 10"><path fill="#2b2b30" d="M5 0h21v1h-21zM5 1h1v1h-1zM14 1h1v1h-1zM26 1h1v1h-1zM5 2h1v1h-1zM14 2h1v1h-1zM27 2h1v1h-1zM5 3h1v1h-1zM14 3h1v1h-1zM28 3h1v1h-1zM4 4h11v1h-11zM5 8h9v1h-9zM28 8h9v1h-9zM5 9h1v1h-1zM13 9h1v1h-1zM28 9h1v1h-1zM36 9h1v1h-1z"/><path fill="#3d4a55" d="M6 1h8v1h-8zM6 2h8v1h-8zM6 3h8v1h-8z"/><path fill="#d0342c" d="M15 1h1v1h-1zM24 1h2v1h-2zM15 2h1v1h-1zM24 2h3v1h-3zM15 3h1v1h-1zM25 3h3v1h-3zM15 4h13v1h-13zM4 5h10v1h-10zM15 5h23v1h-23zM3 6h11v1h-11zM15 6h6v1h-6zM23 6h16v1h-16zM5 7h9v1h-9zM15 7h22v1h-22zM14 8h14v1h-14z"/><path fill="#a9d8ee" d="M16 1h8v1h-8zM16 2h8v1h-8zM16 3h9v1h-9z"/><path fill="#26262b" d="M0 2h3v1h-3zM0 3h3v1h-3zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM0 7h3v1h-3zM0 8h3v1h-3z"/><path fill="#6b6f78" d="M1 4h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1z"/><path fill="#ea5b4a" d="M28 4h10v1h-10z"/><path fill="#ff8a3d" d="M3 5h1v1h-1z"/><path fill="#9b2620" d="M14 5h1v1h-1zM14 6h1v1h-1zM21 6h2v1h-2zM14 7h1v1h-1z"/><path fill="#ffd84a" d="M38 5h1v1h-1z"/><path fill="#3a3a40" d="M3 7h2v1h-2zM37 7h3v1h-3zM3 8h2v1h-2zM37 8h3v1h-3zM1 9h4v1h-4zM14 9h14v1h-14zM37 9h3v1h-3z"/></symbol><symbol id="car-pickup" viewBox="0 0 46 10"><path fill="#101114" d="M15 0h15v1h-15zM14 1h1v1h-1zM22 1h1v1h-1zM30 1h1v1h-1zM13 2h1v1h-1zM22 2h1v1h-1zM31 2h1v1h-1zM12 3h1v1h-1zM22 3h1v1h-1zM31 3h2v1h-2zM1 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM4 8h9v1h-9zM32 8h9v1h-9zM4 9h1v1h-1zM12 9h1v1h-1zM32 9h1v1h-1zM40 9h1v1h-1z"/><path fill="#4f6676" d="M15 1h4v1h-4zM21 1h1v1h-1zM23 1h6v1h-6zM14 2h4v1h-4zM20 2h2v1h-2zM23 2h6v1h-6zM30 2h1v1h-1zM13 3h9v1h-9zM23 3h8v1h-8z"/><path fill="#a3bfcf" d="M19 1h2v1h-2zM29 1h1v1h-1zM18 2h2v1h-2zM29 2h1v1h-1z"/><path fill="#aeb4bb" d="M11 3h1v1h-1zM17 5h1v1h-1zM26 5h1v1h-1z"/><path fill="#575d67" d="M2 4h30v1h-30z"/><path fill="#41454d" d="M32 4h14v1h-14z"/><path fill="#ffe7a3" d="M1 5h2v1h-2z"/><path fill="#c4c9cf" d="M3 5h1v1h-1zM1 6h3v1h-3z"/><path fill="#2a2d33" d="M4 5h13v1h-13zM18 5h4v1h-4zM23 5h3v1h-3zM27 5h5v1h-5zM33 5h12v1h-12zM4 6h18v1h-18zM23 6h9v1h-9zM33 6h12v1h-12zM5 7h17v1h-17zM23 7h9v1h-9zM33 7h11v1h-11z"/><path fill="#1d1f24" d="M22 5h1v1h-1zM32 5h1v1h-1zM22 6h1v1h-1zM32 6h1v1h-1zM22 7h1v1h-1zM32 7h1v1h-1zM2 8h2v1h-2zM13 8h19v1h-19zM41 8h3v1h-3z"/><path fill="#c62f28" d="M45 5h1v1h-1zM45 6h1v1h-1z"/><path fill="#4a4e55" d="M0 7h5v1h-5zM44 7h2v1h-2z"/><path fill="#3a3a40" d="M0 8h2v1h-2zM44 8h2v1h-2zM1 9h3v1h-3zM13 9h19v1h-19zM41 9h4v1h-4z"/></symbol><symbol id="rock-a" viewBox="0 0 14 7"><path fill="#55575d" d="M5 0h4v1h-4zM3 1h2v1h-2zM8 1h2v1h-2zM2 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM13 5h1v1h-1zM0 6h14v1h-14z"/><path fill="#b3b6bb" d="M5 1h1v1h-1zM7 1h1v1h-1zM3 2h2v1h-2zM2 3h2v1h-2zM1 4h1v1h-1z"/><path fill="#d4d6d9" d="M6 1h1v1h-1zM5 2h1v1h-1z"/><path fill="#8b8e94" d="M6 2h3v1h-3zM4 3h5v1h-5zM2 4h7v1h-7zM1 5h6v1h-6z"/><path fill="#6e7177" d="M9 2h1v1h-1zM9 3h2v1h-2zM9 4h3v1h-3zM7 5h6v1h-6z"/></symbol><symbol id="rock-b" viewBox="0 0 9 5"><path fill="#55575d" d="M2 0h4v1h-4zM1 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h9v1h-9z"/><path fill="#b3b6bb" d="M2 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1z"/><path fill="#d4d6d9" d="M3 1h1v1h-1z"/><path fill="#8b8e94" d="M5 1h1v1h-1zM2 2h3v1h-3zM1 3h2v1h-2z"/><path fill="#6e7177" d="M5 2h2v1h-2zM3 3h5v1h-5z"/></symbol><symbol id="crash-spark" viewBox="0 0 5 5"><path fill="#ffd84a" d="M2 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1z"/><path fill="#fff6d0" d="M2 1h1v1h-1zM1 2h3v1h-3zM2 3h1v1h-1z"/><path fill="#ff8a3d" d="M2 4h1v1h-1z"/></symbol></svg>
     <div class="page-shell">
       <main id="content" class="homepage" tabindex="-1">
         <!-- Mode toggle -->
@@ -175,136 +182,128 @@
         <!-- Creative mode (shown only when toggled) -->
         <div class="creative-only">
           <section class="creative-hero">
+            <!-- Creative's own page title for screen readers (Minimal's h1 is hidden in this mode) -->
+            <h1 class="vh" translate="no">Atishay Tuli, Design Engineer</h1>
             <div class="ch-top">
               <p class="ch-role">
                 Design Engineer<br />2026 &middot; open to work
               </p>
             </div>
-            <p class="ch-name"><span>Atishay</span><span>Tuli</span></p>
-            <p class="ch-tag">I design it, build it, and make it move.</p>
             <p class="ch-blurb">
-              Self-taught design engineer. My products have reached 95,000+
-              people, and I&rsquo;ve built sites for clients across the globe.
-              All designed and coded by me.
+              Hi, I&rsquo;m Atishay<img class="ch-wave" src="./images/stickers/me-wave.webp" alt="" width="240" height="198" loading="lazy" decoding="async" />,
+              an engineer who fell for design and never stopped. I design in
+              <span class="chip"><img src="./images/favicons/www-figma-com.png" alt="" width="18" height="18" loading="lazy" decoding="async" />Figma</span> &amp; <span class="chip"><img src="./images/favicons/ai-claude.png" alt="" width="18" height="18" loading="lazy" decoding="async" />Claude Canvas</span>, build in
+              <span class="chip"><svg viewBox="-11.5 -10.2 23 20.5" aria-hidden="true"><circle r="2.05" fill="#58c4dc"/><g fill="none" stroke="#58c4dc" stroke-width="1"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg>React</span> and <span class="chip"><svg viewBox="0 0 18 18" aria-hidden="true" class="chip-next"><circle cx="9" cy="9" r="9" fill="#000"/><path d="M6.2 5.6v6.8M6.2 5.6l6.1 7.9" stroke="#fff" stroke-width="1.3" fill="none"/><path d="M11.8 5.6v4.6" stroke="#fff" stroke-width="1.3"/></svg>Next.js</span>, and make it all move. By day I&rsquo;m a
+              design engineer at <a class="chip" href="https://www.designingsolutions.co.in/" target="_blank" rel="noopener noreferrer"><img src="./images/favicons/logo-designingsolutions.png" alt="" width="18" height="18" loading="lazy" decoding="async" />Designing Solutions</a>,
+              with 15+ client sites shipped. Self&#8209;taught since 2024, I&rsquo;ve had work nominated for
+              Muzli Picks, WD Awards and 15+ other platforms, and I&rsquo;m open to design engineer roles.
             </p>
-            <span class="birds-nest" aria-hidden="true">
-                <span class="bn-nest-back"><svg viewBox="0 0 72 30"><rect x="12" y="12" width="1" height="1" fill="#7e5f32"/><rect x="11" y="12" width="1" height="1" fill="#7e5f32"/><rect x="10" y="12" width="1" height="1" fill="#7e5f32"/><rect x="9" y="12" width="1" height="1" fill="#7e5f32"/><rect x="8" y="11" width="1" height="1" fill="#7e5f32"/><rect x="7" y="11" width="1" height="1" fill="#7e5f32"/><rect x="6" y="11" width="1" height="1" fill="#7e5f32"/><rect x="60" y="12" width="1" height="1" fill="#7e5f32"/><rect x="61" y="12" width="1" height="1" fill="#7e5f32"/><rect x="62" y="12" width="1" height="1" fill="#7e5f32"/><rect x="63" y="12" width="1" height="1" fill="#7e5f32"/><rect x="64" y="11" width="1" height="1" fill="#7e5f32"/><rect x="65" y="11" width="1" height="1" fill="#7e5f32"/><rect x="66" y="11" width="1" height="1" fill="#7e5f32"/><rect x="13" y="16" width="1" height="1" fill="#7e5f32"/><rect x="12" y="16" width="1" height="1" fill="#7e5f32"/><rect x="11" y="16" width="1" height="1" fill="#7e5f32"/><rect x="10" y="16" width="1" height="1" fill="#7e5f32"/><rect x="9" y="15" width="1" height="1" fill="#7e5f32"/><rect x="8" y="15" width="1" height="1" fill="#7e5f32"/><rect x="7" y="15" width="1" height="1" fill="#7e5f32"/><rect x="6" y="15" width="1" height="1" fill="#7e5f32"/><rect x="5" y="15" width="1" height="1" fill="#7e5f32"/><rect x="59" y="16" width="1" height="1" fill="#7e5f32"/><rect x="60" y="16" width="1" height="1" fill="#7e5f32"/><rect x="61" y="16" width="1" height="1" fill="#7e5f32"/><rect x="62" y="16" width="1" height="1" fill="#7e5f32"/><rect x="63" y="15" width="1" height="1" fill="#7e5f32"/><rect x="64" y="15" width="1" height="1" fill="#7e5f32"/><rect x="65" y="15" width="1" height="1" fill="#7e5f32"/><rect x="66" y="15" width="1" height="1" fill="#7e5f32"/><rect x="67" y="15" width="1" height="1" fill="#7e5f32"/><rect x="17" y="20" width="1" height="1" fill="#7e5f32"/><rect x="16" y="20" width="1" height="1" fill="#7e5f32"/><rect x="15" y="20" width="1" height="1" fill="#7e5f32"/><rect x="14" y="20" width="1" height="1" fill="#7e5f32"/><rect x="13" y="19" width="1" height="1" fill="#7e5f32"/><rect x="12" y="19" width="1" height="1" fill="#7e5f32"/><rect x="11" y="19" width="1" height="1" fill="#7e5f32"/><rect x="55" y="20" width="1" height="1" fill="#7e5f32"/><rect x="56" y="20" width="1" height="1" fill="#7e5f32"/><rect x="57" y="20" width="1" height="1" fill="#7e5f32"/><rect x="58" y="20" width="1" height="1" fill="#7e5f32"/><rect x="59" y="19" width="1" height="1" fill="#7e5f32"/><rect x="60" y="19" width="1" height="1" fill="#7e5f32"/><rect x="61" y="19" width="1" height="1" fill="#7e5f32"/><rect x="22" y="23" width="1" height="1" fill="#7e5f32"/><rect x="21" y="23" width="1" height="1" fill="#7e5f32"/><rect x="20" y="23" width="1" height="1" fill="#7e5f32"/><rect x="19" y="23" width="1" height="1" fill="#7e5f32"/><rect x="18" y="22" width="1" height="1" fill="#7e5f32"/><rect x="17" y="22" width="1" height="1" fill="#7e5f32"/><rect x="50" y="23" width="1" height="1" fill="#7e5f32"/><rect x="51" y="23" width="1" height="1" fill="#7e5f32"/><rect x="52" y="23" width="1" height="1" fill="#7e5f32"/><rect x="53" y="23" width="1" height="1" fill="#7e5f32"/><rect x="54" y="22" width="1" height="1" fill="#7e5f32"/><rect x="55" y="22" width="1" height="1" fill="#7e5f32"/><rect x="10" y="8" width="52" height="2" fill="#d8b876"/><rect x="10" y="10" width="52" height="2" fill="#d8b876"/><rect x="10" y="12" width="52" height="2" fill="#d8b876"/><rect x="12" y="14" width="48" height="2" fill="#d8b876"/><rect x="12" y="16" width="48" height="2" fill="#d8b876"/><rect x="14" y="18" width="44" height="2" fill="#bd9a55"/><rect x="16" y="20" width="40" height="2" fill="#bd9a55"/><rect x="18" y="22" width="36" height="2" fill="#bd9a55"/><rect x="20" y="24" width="32" height="2" fill="#9c7a42"/><rect x="24" y="26" width="24" height="2" fill="#9c7a42"/><rect x="17" y="8" width="38" height="2" fill="#6f5230"/><rect x="17" y="10" width="38" height="2" fill="#6f5230"/><rect x="11" y="8" width="3" height="1" fill="#eedaa6"/><rect x="15" y="8" width="4" height="1" fill="#bd9a55"/><rect x="20" y="8" width="5" height="1" fill="#9c7a42"/><rect x="26" y="8" width="3" height="1" fill="#eedaa6"/><rect x="30" y="8" width="4" height="1" fill="#d8b876"/><rect x="35" y="8" width="5" height="1" fill="#bd9a55"/><rect x="41" y="8" width="3" height="1" fill="#eedaa6"/><rect x="45" y="8" width="4" height="1" fill="#bd9a55"/><rect x="50" y="8" width="5" height="1" fill="#9c7a42"/><rect x="56" y="8" width="3" height="1" fill="#eedaa6"/><rect x="11" y="10" width="4" height="1" fill="#9c7a42"/><rect x="16" y="10" width="5" height="1" fill="#eedaa6"/><rect x="22" y="10" width="3" height="1" fill="#d8b876"/><rect x="26" y="10" width="4" height="1" fill="#bd9a55"/><rect x="31" y="10" width="5" height="1" fill="#eedaa6"/><rect x="37" y="10" width="3" height="1" fill="#bd9a55"/><rect x="41" y="10" width="4" height="1" fill="#9c7a42"/><rect x="46" y="10" width="5" height="1" fill="#eedaa6"/><rect x="52" y="10" width="3" height="1" fill="#d8b876"/><rect x="56" y="10" width="4" height="1" fill="#bd9a55"/><rect x="11" y="12" width="5" height="1" fill="#d8b876"/><rect x="17" y="12" width="3" height="1" fill="#bd9a55"/><rect x="21" y="12" width="4" height="1" fill="#eedaa6"/><rect x="26" y="12" width="5" height="1" fill="#bd9a55"/><rect x="32" y="12" width="3" height="1" fill="#9c7a42"/><rect x="36" y="12" width="4" height="1" fill="#eedaa6"/><rect x="41" y="12" width="5" height="1" fill="#d8b876"/><rect x="47" y="12" width="3" height="1" fill="#bd9a55"/><rect x="51" y="12" width="4" height="1" fill="#eedaa6"/><rect x="56" y="12" width="5" height="1" fill="#bd9a55"/><rect x="13" y="14" width="3" height="1" fill="#eedaa6"/><rect x="17" y="14" width="4" height="1" fill="#bd9a55"/><rect x="22" y="14" width="5" height="1" fill="#9c7a42"/><rect x="28" y="14" width="3" height="1" fill="#eedaa6"/><rect x="32" y="14" width="4" height="1" fill="#d8b876"/><rect x="37" y="14" width="5" height="1" fill="#bd9a55"/><rect x="43" y="14" width="3" height="1" fill="#eedaa6"/><rect x="47" y="14" width="4" height="1" fill="#bd9a55"/><rect x="52" y="14" width="5" height="1" fill="#9c7a42"/><rect x="13" y="16" width="4" height="1" fill="#9c7a42"/><rect x="18" y="16" width="5" height="1" fill="#eedaa6"/><rect x="24" y="16" width="3" height="1" fill="#d8b876"/><rect x="28" y="16" width="4" height="1" fill="#bd9a55"/><rect x="33" y="16" width="5" height="1" fill="#eedaa6"/><rect x="39" y="16" width="3" height="1" fill="#bd9a55"/><rect x="43" y="16" width="4" height="1" fill="#9c7a42"/><rect x="48" y="16" width="5" height="1" fill="#eedaa6"/><rect x="54" y="16" width="3" height="1" fill="#d8b876"/><rect x="15" y="18" width="5" height="1" fill="#d8b876"/><rect x="21" y="18" width="3" height="1" fill="#bd9a55"/><rect x="25" y="18" width="4" height="1" fill="#eedaa6"/><rect x="30" y="18" width="5" height="1" fill="#bd9a55"/><rect x="36" y="18" width="3" height="1" fill="#9c7a42"/><rect x="40" y="18" width="4" height="1" fill="#eedaa6"/><rect x="45" y="18" width="5" height="1" fill="#d8b876"/><rect x="51" y="18" width="3" height="1" fill="#bd9a55"/><rect x="55" y="18" width="2" height="1" fill="#eedaa6"/><rect x="17" y="20" width="3" height="1" fill="#eedaa6"/><rect x="21" y="20" width="4" height="1" fill="#bd9a55"/><rect x="26" y="20" width="5" height="1" fill="#9c7a42"/><rect x="32" y="20" width="3" height="1" fill="#eedaa6"/><rect x="36" y="20" width="4" height="1" fill="#d8b876"/><rect x="41" y="20" width="5" height="1" fill="#bd9a55"/><rect x="47" y="20" width="3" height="1" fill="#eedaa6"/><rect x="51" y="20" width="4" height="1" fill="#bd9a55"/><rect x="19" y="22" width="4" height="1" fill="#9c7a42"/><rect x="24" y="22" width="5" height="1" fill="#eedaa6"/><rect x="30" y="22" width="3" height="1" fill="#d8b876"/><rect x="34" y="22" width="4" height="1" fill="#bd9a55"/><rect x="39" y="22" width="5" height="1" fill="#eedaa6"/><rect x="45" y="22" width="3" height="1" fill="#bd9a55"/><rect x="49" y="22" width="4" height="1" fill="#9c7a42"/><rect x="21" y="24" width="5" height="1" fill="#d8b876"/><rect x="27" y="24" width="3" height="1" fill="#bd9a55"/><rect x="31" y="24" width="4" height="1" fill="#eedaa6"/><rect x="36" y="24" width="5" height="1" fill="#bd9a55"/><rect x="42" y="24" width="3" height="1" fill="#9c7a42"/><rect x="46" y="24" width="4" height="1" fill="#eedaa6"/><rect x="25" y="26" width="3" height="1" fill="#eedaa6"/><rect x="29" y="26" width="4" height="1" fill="#bd9a55"/><rect x="34" y="26" width="5" height="1" fill="#9c7a42"/><rect x="40" y="26" width="3" height="1" fill="#eedaa6"/><rect x="44" y="26" width="3" height="1" fill="#d8b876"/><rect x="13" y="9" width="1" height="1" fill="#7e5f32"/><rect x="13" y="8" width="1" height="1" fill="#7e5f32"/><rect x="13" y="7" width="1" height="1" fill="#7e5f32"/><rect x="13" y="6" width="1" height="1" fill="#7e5f32"/><rect x="18" y="9" width="1" height="1" fill="#9c7a42"/><rect x="18" y="8" width="1" height="1" fill="#9c7a42"/><rect x="18" y="7" width="1" height="1" fill="#9c7a42"/><rect x="18" y="6" width="1" height="1" fill="#9c7a42"/><rect x="18" y="5" width="1" height="1" fill="#9c7a42"/><rect x="23" y="9" width="1" height="1" fill="#7e5f32"/><rect x="23" y="8" width="1" height="1" fill="#7e5f32"/><rect x="23" y="7" width="1" height="1" fill="#7e5f32"/><rect x="29" y="9" width="1" height="1" fill="#7e5f32"/><rect x="29" y="8" width="1" height="1" fill="#7e5f32"/><rect x="29" y="7" width="1" height="1" fill="#7e5f32"/><rect x="29" y="6" width="1" height="1" fill="#7e5f32"/><rect x="29" y="5" width="1" height="1" fill="#7e5f32"/><rect x="30" y="4" width="1" height="1" fill="#7e5f32"/><rect x="35" y="9" width="1" height="1" fill="#7e5f32"/><rect x="35" y="8" width="1" height="1" fill="#7e5f32"/><rect x="35" y="7" width="1" height="1" fill="#7e5f32"/><rect x="35" y="6" width="1" height="1" fill="#7e5f32"/><rect x="41" y="9" width="1" height="1" fill="#7e5f32"/><rect x="41" y="8" width="1" height="1" fill="#7e5f32"/><rect x="41" y="7" width="1" height="1" fill="#7e5f32"/><rect x="41" y="6" width="1" height="1" fill="#7e5f32"/><rect x="41" y="5" width="1" height="1" fill="#7e5f32"/><rect x="46" y="9" width="1" height="1" fill="#9c7a42"/><rect x="46" y="8" width="1" height="1" fill="#9c7a42"/><rect x="46" y="7" width="1" height="1" fill="#9c7a42"/><rect x="52" y="9" width="1" height="1" fill="#9c7a42"/><rect x="52" y="8" width="1" height="1" fill="#9c7a42"/><rect x="52" y="7" width="1" height="1" fill="#9c7a42"/><rect x="52" y="6" width="1" height="1" fill="#9c7a42"/><rect x="52" y="5" width="1" height="1" fill="#9c7a42"/><rect x="57" y="9" width="1" height="1" fill="#7e5f32"/><rect x="57" y="8" width="1" height="1" fill="#7e5f32"/><rect x="57" y="7" width="1" height="1" fill="#7e5f32"/></svg></span>
-                <span class="bn-baby bn-baby-1"><span class="bn-strip"></span></span>
-                <span class="bn-worm" aria-hidden="true"><svg viewBox="0 0 10 12"><rect x="4" y="0" width="3" height="2" fill="#e2658a"/><rect x="5" y="2" width="3" height="2" fill="#ef7fa0"/><rect x="3" y="4" width="3" height="2" fill="#ef7fa0"/><rect x="5" y="6" width="3" height="2" fill="#e2658a"/><rect x="4" y="8" width="3" height="2" fill="#ef7fa0"/><rect x="4" y="10" width="2" height="2" fill="#cf5378"/><rect x="5" y="0" width="1" height="1" fill="#fff"/></svg></span>
-                <span class="bn-baby bn-baby-2"><span class="bn-strip"></span></span>
-              </span>
           </section>
-          <section class="folders" aria-label="Work">
+          <!-- Selected work: the highlights, before the folders (the full archive). -->
+          <section class="sw" aria-labelledby="sw-title">
+            <h2 class="sw-label" id="sw-title">Selected work</h2>
+            <div class="sw-grid">
+              <div class="sw-col">
+                <a style="--o:1" class="sw-card" href="https://www.makemyaisite.com/" target="_blank" rel="noopener noreferrer">
+                  <span class="sw-media has-shot sw-media--wide"><img class="sw-bg" src="./images/work/makemyaisite.webp" alt="" width="800" height="600" loading="lazy" decoding="async" /><span class="sw-frame"><img class="sw-shot" src="./images/work/shot-makemyaisite.webp" alt="" width="720" height="600" loading="lazy" decoding="async" /></span></span>
+                  <span class="sw-title"><strong>MakeMyAISite</strong> &ndash; AI that turns your LinkedIn into a live portfolio</span>
+                  <ul class="sw-tags"><li>Design</li><li>Development</li><li>SEO</li></ul>
+                </a>
+                <a style="--o:3" class="sw-card" href="https://studio-morpheus.vercel.app/" target="_blank" rel="noopener noreferrer">
+                  <span class="sw-media has-shot sw-media--square"><img class="sw-bg" src="./images/work/studio-morpheus.webp" alt="" width="800" height="800" loading="lazy" decoding="async" /><span class="sw-frame"><img class="sw-shot" src="./images/work/shot-studio-morpheus.webp" alt="" width="720" height="800" loading="lazy" decoding="async" /></span></span>
+                  <span class="sw-title"><strong>Studio Morpheus</strong> &ndash; A website for a branding and design studio</span>
+                  <ul class="sw-tags"><li>Design</li><li>Development</li></ul>
+                </a>
+                <a style="--o:5" class="sw-card" href="https://dribbble.com/shots/27902185-Shave-to-pay-Razorpay-checkout-concept" target="_blank" rel="noopener noreferrer">
+                  <span class="sw-media has-shot sw-media--wide"><img class="sw-bg" src="./images/work/razorpay.webp" alt="" width="800" height="600" loading="lazy" decoding="async" /><span class="sw-frame"><img class="sw-shot" src="./images/work/shot-razorpay.webp" alt="" width="720" height="600" loading="lazy" decoding="async" /></span></span>
+                  <span class="sw-title"><strong>Shave to Pay</strong> &ndash; A fun Razorpay concept: India&rsquo;s smoothest checkout, now for your face</span>
+                  <ul class="sw-tags"><li>Concept</li><li>Design</li></ul>
+                </a>
+              </div>
+              <div class="sw-col">
+                <a style="--o:2" class="sw-card" href="https://woblo.in" target="_blank" rel="noopener noreferrer">
+                  <span class="sw-media has-shot sw-media--square"><img class="sw-bg" src="./images/work/woblo.webp" alt="" width="800" height="800" loading="lazy" decoding="async" /><span class="sw-frame"><img class="sw-shot" src="./images/work/shot-woblo.webp" alt="" width="720" height="800" loading="lazy" decoding="async" /></span></span>
+                  <span class="sw-title"><strong>Woblo</strong> &ndash; Grab any website&rsquo;s fonts and colors as code</span>
+                  <ul class="sw-tags"><li>Design</li><li>Development</li><li>SEO</li><li>Marketing</li></ul>
+                </a>
+                <a style="--o:4" class="sw-card" href="https://www.baysics.app/" target="_blank" rel="noopener noreferrer">
+                  <span class="sw-media has-shot sw-media--wide"><img class="sw-bg" src="./images/work/baysics.webp" alt="" width="800" height="600" loading="lazy" decoding="async" /><span class="sw-frame"><img class="sw-shot" src="./images/work/shot-baysics.webp" alt="" width="720" height="600" loading="lazy" decoding="async" /></span></span>
+                  <span class="sw-title"><strong>Baysics</strong> &ndash; A training app for restaurant teams</span>
+                  <ul class="sw-tags"><li>Design</li><li>SEO</li><li>Marketing</li></ul>
+                </a>
+                <a style="--o:6" class="sw-card sw-card--you" href="mailto:atishaytuliiaf@gmail.com" aria-label="Let’s collaborate now: email me to start a project together">
+                  <span class="sw-media sw-you"><img class="sw-bg" src="./images/work/say-hello.webp" alt="" width="800" height="465" loading="lazy" decoding="async" /></span>
+                  <span class="sw-you-row">Let&rsquo;s collaborate now <span aria-hidden="true">&rarr;</span></span>
+                </a>
+              </div>
+            </div>
+          </section>
+          <h2 class="sw-label sw-label--rest" id="rest-title">Everything else</h2>
+          <section class="folders" aria-labelledby="rest-title">
+            <button
+              class="folder"
+              data-cat="cases"
+              type="button"
+              aria-label="Case studies: 5 designs. App and product design in Figma, with the full story behind each one: the problem, the decisions I made, and how it turned out."
+            >
+              <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="folder-sheets"><span class="fsheet fsheet-1"></span><span class="fsheet fsheet-2"></span><span class="fsheet fsheet-3"></span></span><span class="folder-front"><span class="ff-shape"></span><span class="ff-glyph">&ldquo;</span><span class="ff-name">Case studies</span></span></span>
+            </button>
             <button
               class="folder"
               data-cat="products"
               type="button"
-              style="--img1: url('../images/folders/valentine.webp'); --img2: url('../images/folders/mosaic.webp'); --img3: url('../images/folders/woblo.webp')"
+              style="--img1: url('../images/folders/valentine.webp')"
+              aria-label="Products: 7 shipped. Tools I designed and shipped."
             >
-              <span class="folder-sheets" aria-hidden="true"><span class="fsheet fsheet-1"></span><span class="fsheet fsheet-2"></span><span class="fsheet fsheet-3"></span></span><span class="folder-front"><span class="folder-tabzone" aria-hidden="true"><span class="fchip"><img src="./images/favicons/willyoubmyvalentine-vercel-app.png" alt="" loading="lazy" width="14" height="14" /></span><span class="fchip"><img src="./images/favicons/www-aibestprompts-in.png" alt="" loading="lazy" width="14" height="14" /></span></span><span class="folder-label">
-                <span class="folder-name">Products</span>
-                <span class="folder-sub">7 shipped</span>
-                <span class="folder-desc">Tools I designed and shipped.</span>
-              </span></span>
-            </button>
-            <button
-              class="folder"
-              data-cat="projects"
-              type="button"
-              style="--img1: url('../images/folders/projects.webp'); --img2: url('../images/folders/bestcodereview.webp'); --img3: url('../images/folders/adorechat.webp')"
-            >
-              <span class="folder-sheets" aria-hidden="true"><span class="fsheet fsheet-1"></span><span class="fsheet fsheet-2"></span><span class="fsheet fsheet-3"></span></span><span class="folder-front"><span class="folder-tabzone" aria-hidden="true"><span class="fchip"><img src="./images/favicons/www-makemyaisite-com.png" alt="" loading="lazy" width="14" height="14" /></span><span class="fchip"><img src="./images/favicons/bestcodereview-vercel-app.png" alt="" loading="lazy" width="14" height="14" /></span></span><span class="folder-label">
-                <span class="folder-name">Full-stack projects</span>
-                <span class="folder-sub">8 builds</span>
-                <span class="folder-desc">Bigger builds with a backend: logins, payments, AI, and databases.</span>
-              </span></span>
+              <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="folder-sheets"><span class="fpaper"></span></span><span class="folder-front"><span class="ff-shape"></span><span class="ff-name">Products</span></span></span>
             </button>
             <button
               class="folder"
               data-cat="clientworks"
               type="button"
-              style="--img1: url('../images/folders/clientworks.webp'); --img2: url('../images/folders/menahomes.webp'); --img3: url('../images/folders/mihprosapp.webp')"
+              style="--img1: url('../images/folders/clientworks.webp')"
+              aria-label="Client works: 19 delivered. Paid work for real businesses across the US, UAE, Australia and India."
             >
-              <span class="folder-sheets" aria-hidden="true"><span class="fsheet fsheet-1"></span><span class="fsheet fsheet-2"></span><span class="fsheet fsheet-3"></span></span><span class="folder-front"><span class="folder-tabzone" aria-hidden="true"><span class="fchip"><img src="./images/favicons/menahomes-ae.png" alt="" loading="lazy" width="14" height="14" /></span><span class="fchip"><img src="./images/favicons/mihprosapp-com.png" alt="" loading="lazy" width="14" height="14" /></span></span><span class="folder-label">
-                <span class="folder-name">Client works</span>
-                <span class="folder-sub">18 delivered</span>
-                <span class="folder-desc">Paid work for real businesses across the US, UAE, Australia and India.</span>
-              </span></span>
+              <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="folder-sheets"><span class="fpaper"></span></span><span class="folder-front"><span class="ff-shape"></span><span class="ff-name">Client works</span></span></span>
             </button>
             <button
               class="folder"
-              data-cat="figma"
+              data-cat="projects"
               type="button"
-              style="--img1: url('../images/folders/figma.webp'); --img2: url('../images/folders/hkl-site.webp'); --img3: url('../images/folders/figma.webp')"
+              style="--img1: url('../images/folders/projects.webp')"
+              aria-label="Full-stack projects: 8 builds. Bigger builds with a backend: logins, payments, AI, and databases."
             >
-              <span class="folder-sheets" aria-hidden="true"><span class="fsheet fsheet-1"></span><span class="fsheet fsheet-2"></span><span class="fsheet fsheet-3"></span></span><span class="folder-front"><span class="folder-tabzone" aria-hidden="true"><span class="fchip"><img src="./images/favicons/www-figma-com.png" alt="" loading="lazy" width="14" height="14" /></span><span class="fchip"><img src="./images/favicons/logo-roofbros.png" alt="" loading="lazy" width="14" height="14" /></span></span><span class="folder-label">
-                <span class="folder-name">Figma Design</span>
-                <span class="folder-sub">4 designs</span>
-                <span class="folder-desc">App and product design done in Figma, most of it written up as a case study.</span>
-              </span></span>
+              <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="folder-sheets"><span class="fpaper"></span></span><span class="folder-front"><span class="ff-shape"></span><span class="ff-name">Full-stack projects</span></span></span>
             </button>
             <button
               class="folder"
               data-cat="creative"
               type="button"
-              style="--img1: url('../images/folders/creative.webp'); --img2: url('../images/folders/exoape.webp'); --img3: url('../images/folders/pourmojito.webp')"
+              style="--img1: url('../images/folders/creative.webp')"
+              aria-label="Creative coding: 10+ recreations. Recreations of sites I admired, rebuilt from scratch to learn how they work."
             >
-              <span class="folder-sheets" aria-hidden="true"><span class="fsheet fsheet-1"></span><span class="fsheet fsheet-2"></span><span class="fsheet fsheet-3"></span></span><span class="folder-front"><span class="folder-tabzone" aria-hidden="true"><span class="fchip"><img src="./images/favicons/pourmojito-vercel-app.png" alt="" loading="lazy" width="14" height="14" /></span><span class="fchip"><img src="./images/favicons/dozestudios-netlify-app.png" alt="" loading="lazy" width="14" height="14" /></span></span><span class="folder-label">
-                <span class="folder-name">Creative coding</span>
-                <span class="folder-sub">10+ recreations</span>
-                <span class="folder-desc">Recreations of sites I admired, rebuilt from scratch to learn how they work.</span>
-              </span></span>
-            </button>
-            <!-- Vibe coding + Open source folders: hidden for now. Remove this comment wrapper to bring it back.
-            <button
-              class="folder"
-              data-cat="vibe"
-              type="button"
-              style="--img1: url('../images/folders/vibe.webp'); --img2: url('../images/folders/creative-style.webp'); --img3: url('../images/folders/funa.webp')"
-            >
-              <span class="folder-sheets" aria-hidden="true"><span class="fsheet fsheet-1"></span><span class="fsheet fsheet-2"></span><span class="fsheet fsheet-3"></span></span><span class="folder-front"><span class="folder-tabzone" aria-hidden="true"><span class="fchip"><img src="./images/favicons/ai-claude.png" alt="" loading="lazy" width="14" height="14" /></span><span class="fchip"><img src="./images/favicons/ai-chatgpt.png" alt="" loading="lazy" width="14" height="14" /></span></span><span class="folder-label">
-                <span class="folder-name">Vibe coding</span>
-                <span class="folder-sub">6 builds</span>
-                <span class="folder-desc">Sites built by prompting rather than typing. The direction and taste are mine.</span>
-              </span></span>
-            </button>
-            <button
-              class="folder"
-              data-cat="opensource"
-              type="button"
-              style="--img1: url('../images/folders/designmd.webp'); --img2: url('../images/folders/volunteer.webp'); --img3: url('../images/folders/designmd.webp')"
-            >
-              <span class="folder-sheets" aria-hidden="true"><span class="fsheet fsheet-1"></span><span class="fsheet fsheet-2"></span><span class="fsheet fsheet-3"></span></span><span class="folder-front"><span class="folder-tabzone" aria-hidden="true"><span class="fchip"><img src="./images/favicons/github-com.png" alt="" loading="lazy" width="14" height="14" /></span><span class="fchip"><img src="./images/favicons/design-md-1047885385938-asia-south2-run-app.png" alt="" loading="lazy" width="14" height="14" /></span></span><span class="folder-label">
-                <span class="folder-name">Open source</span>
-                <span class="folder-sub">2 repos</span>
-                <span class="folder-desc">Code that is public, readable, and starred by strangers.</span>
-              </span></span>
-            </button>
-            -->
-            <button
-              class="folder"
-              data-cat="fun"
-              type="button"
-              style="--img1: url('../images/photos/peeeepspop.webp'); --img2: url('../images/photos/stfu.webp'); --img3: url('../images/photos/peeeepspop.webp')"
-            >
-              <span class="folder-sheets" aria-hidden="true"><span class="fsheet fsheet-1"></span><span class="fsheet fsheet-2"></span><span class="fsheet fsheet-3"></span></span><span class="folder-front"><span class="folder-tabzone" aria-hidden="true"><span class="fchip"><img src="./images/favicons/site-peeeeps.png" alt="" loading="lazy" width="14" height="14" /></span><span class="fchip"><img src="./images/favicons/site-kanjak.svg" alt="" loading="lazy" width="14" height="14" /></span></span><span class="folder-label">
-                <span class="folder-name">Just for fun</span>
-                <span class="folder-sub">3 experiments</span>
-                <span class="folder-desc">No brief, no client, no reason. One of them got featured anyway.</span>
-              </span></span>
+              <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="folder-sheets"><span class="fpaper"></span></span><span class="folder-front"><span class="ff-shape"></span><span class="ff-name">Creative coding</span></span></span>
             </button>
             <button
               class="folder"
               data-cat="wins"
               type="button"
-              style="--img1: url('../images/achievements/lighthouse-100.webp'); --img2: url('../images/achievements/ddr-portfolio-of-the-day.webp'); --img3: url('../images/achievements/muzli-portfolio-trending.webp')"
+              style="--img1: url('../images/achievements/lighthouse-100.webp')"
+              aria-label="Achievements: 17 receipts. The numbers, plus screenshots of every feature and trending moment."
             >
-              <span class="folder-sheets" aria-hidden="true"><span class="fsheet fsheet-1"></span><span class="fsheet fsheet-2"></span><span class="fsheet fsheet-3"></span></span><span class="folder-front"><span class="folder-tabzone" aria-hidden="true"><span class="fchip"><img src="./images/favicons/logo-woblo.png" alt="" loading="lazy" width="14" height="14" /></span><span class="fchip"><img src="./images/favicons/www-linkedin-com.png" alt="" loading="lazy" width="14" height="14" /></span></span><span class="folder-label">
-                <span class="folder-name">Achievements</span>
-                <span class="folder-sub">13 receipts</span>
-                <span class="folder-desc">The numbers, plus screenshots of every feature and trending moment.</span>
-              </span></span>
+              <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="folder-sheets"><span class="fpaper"></span></span><span class="folder-front"><span class="ff-shape"></span><span class="ff-name">Achievements</span></span></span>
             </button>
+            <!-- Open source folder: hidden for now. Remove this comment wrapper to bring it back.
+            <button
+              class="folder"
+              data-cat="opensource"
+              type="button"
+              style="--img1: url('../images/folders/designmd.webp')"
+              aria-label="Open source: 2 repos. Code that is public, readable, and starred by strangers."
+            >
+              <span class="folder-art" aria-hidden="true"><span class="folder-back"></span><span class="folder-sheets"><span class="fpaper"></span></span><span class="folder-front"><span class="ff-shape"></span><span class="ff-name">Open source</span></span></span>
+            </button>
+            -->
           </section>
           <div class="folder-views">
             <!-- ============ Products ============ -->
@@ -327,8 +326,8 @@
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/willyoubmyvalentine-vercel-app.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Will You Be My Valentine</span
-                    ><span class="fv-card-desc">A playful interactive experience for your loved one that went viral with 37.5k+ visitors, no ads, no budget. Featured in Top #10 on Muzli and recognized by Save.design.</span
-                    ><span class="fv-card-meta">37.5k+ visitors &middot; went viral</span></span
+                    ><span class="fv-card-desc">A playful interactive experience for your loved one. It went viral with 37.5k+ visitors, no ads, no budget, hit Top 10 trending on Muzli and was featured on Savee.</span
+                    ><span class="fv-card-meta"><span>37.5k+ visitors</span><span>went viral</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -340,21 +339,21 @@
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/logo-woblo.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Woblo</span
-                    ><span class="fv-card-desc">A free Chrome extension for designers and developers. Open any website and Woblo grabs its colors, fonts, and images, ready to copy as code for Tailwind, CSS, or Figma. You can also click any element to see how it&rsquo;s built.</span
-                    ><span class="fv-card-meta">30,000+ users &middot; 4.9&#9733; on the Chrome Web Store</span></span
+                    ><span class="fv-card-desc">A Chrome extension for designers and developers that grabs any website&rsquo;s colors, fonts, and images as code for Tailwind, CSS, or Figma.</span
+                    ><span class="fv-card-meta"><span>35,000+ downloads</span><span>Rated 4.9&#9733;</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
                 <a
                   class="fv-card"
-                  href="https://www.aibestprompts.in"
+                  href="https://aibestprompts.in"
                   target="_blank"
                   rel="noopener noreferrer"
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/www-aibestprompts-in.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">AI Best Prompts</span
-                    ><span class="fv-card-desc">The growing prompt library. Free, copy-paste prompts that give real results, for Claude, ChatGPT, Gemini, GLM, Kimi, Lovable, and Replit. Launched on Product Hunt and Peerlist.</span
-                    ><span class="fv-card-meta">28.4k+ Google impressions &middot; Product Hunt</span></span
+                    ><span class="fv-card-desc">A growing prompt library. Free, copy-paste prompts that give real results, for Claude, ChatGPT, Gemini, GLM, Kimi, Lovable, and Replit. Launched on Product Hunt and Peerlist.</span
+                    ><span class="fv-card-meta"><span>79.7k+ Google impressions</span><span>Product Hunt</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -367,7 +366,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Mosaic Effect Tool</span
                     ><span class="fv-card-desc">Turn any image into a mosaic of circles or squares. Custom physics for smooth mouse interactions and particle effects. Built with React, Canvas, and Tailwind.</span
-                    ><span class="fv-card-meta">React &middot; Canvas</span></span
+                    ><span class="fv-card-meta"><span>React</span><span>Canvas</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -380,7 +379,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Oops Hubby</span
                     ><span class="fv-card-desc">A playful AI tool that generates creative excuses for husbands in all situations. For those moments when honesty isn&rsquo;t the best policy. Built with Next.js and Tailwind. Launched on Product Hunt.</span
-                    ><span class="fv-card-meta">2,500+ visitors &middot; Product Hunt</span></span
+                    ><span class="fv-card-meta"><span>2,500+ visitors</span><span>Product Hunt</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -393,7 +392,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Annotations</span
                     ><span class="fv-card-desc">A minimal sticky notes app. Create notes anywhere on the screen, drag them, change colors, download as .txt. Nothing extra.</span
-                    ><span class="fv-card-meta">Productivity</span></span
+                    ><span class="fv-card-meta"><span>Productivity</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -406,7 +405,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Autographica</span
                     ><span class="fv-card-desc">Draw, customize, and save your signature instantly. Adjust pen style, background, export as PNG or JPG.</span
-                    ><span class="fv-card-meta">Free tool</span></span
+                    ><span class="fv-card-meta"><span>Free tool</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -433,11 +432,11 @@
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/www-makemyaisite-com.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">MakeMyAISite</span
-                    ><span class="fv-card-desc">MakeMyAISite turns your LinkedIn profile or resume PDF into a live portfolio website in about 30 seconds. No code, no design needed. Once your site is live, a jobs tab reads it and matches you to real openings, and you can reshape the portfolio to fit any job description. It&rsquo;s built to be a full career tool, not just a one-time site builder. Still building it.</span
-                    ><span class="fv-card-meta">40,000+ visitors &middot; 6,500+ users &middot; #2 on Google</span></span
+                    ><span class="fv-card-desc">An AI that turns your LinkedIn profile or resume into a live portfolio website in 30 seconds. You can edit anything on it, get a jobs tab with openings matched to your profile, and reshape your portfolio for any job description, anytime.</span
+                    ><span class="fv-card-meta"><span>40,000+ visitors</span><span>6,500+ users</span><span>#2 on Google</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a><a class="case-study-link fv-case-study" href="https://app.notion.com/p/MakeMyAISite-36dc31e57d75803dae3cc619b7e62f1b?source=copy_link" target="_blank" rel="noopener noreferrer">Case study <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a></div>
+                ></a><a class="case-study-link fv-case-study" aria-label="MakeMyAISite case study" data-case="makemyaisite" href="https://app.notion.com/p/MakeMyAISite-36dc31e57d75803dae3cc619b7e62f1b" target="_blank" rel="noopener noreferrer">Case study <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a></div>
                 <a
                   class="fv-card"
                   href="https://github.com/atishaytuli07/ai-chef"
@@ -447,7 +446,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Served AI Chef</span
                     ><span class="fv-card-desc">Served AI Chef turns a photo of your fridge or pantry into recipes. Take a photo or upload one and it shows you what you can cook right now, with step-by-step instructions. Add another ingredient and it shows what else you could make. You also get new recipes every day, plus popular dishes from around the world, matched to your taste.</span
-                    ><span class="fv-card-meta">2026</span></span
+                    ><span class="fv-card-meta"><span>2026</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -460,7 +459,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Meeeezy</span
                     ><span class="fv-card-desc">A full-stack clone of Yeezy.com built with Next.js and Headless WordPress. Features real-time product data, a modern storefront, and secure Stripe checkout.</span
-                    ><span class="fv-card-meta">Next.js &middot; WordPress &middot; Stripe &middot; 2026</span></span
+                    ><span class="fv-card-meta"><span>Next.js</span><span>WordPress</span><span>Stripe</span><span>2026</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -473,7 +472,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Blink AI</span
                     ><span class="fv-card-desc">From PDF to AI summary in a blink. Blink AI turns long PDFs into clear, concise, well-structured summaries in seconds, built for students, professionals, and content creators who want fast results.</span
-                    ><span class="fv-card-meta">2025</span></span
+                    ><span class="fv-card-meta"><span>2025</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -486,7 +485,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">AI Code Reviewer</span
                     ><span class="fv-card-desc">A simple AI tool that reviews your code and suggests improvements. Paste your code into the editor and get instant feedback and clean-code tips.</span
-                    ><span class="fv-card-meta">2025</span></span
+                    ><span class="fv-card-meta"><span>2025</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -499,7 +498,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Anaconda Case</span
                     ><span class="fv-card-desc">A modern e-commerce app for creating custom iPhone cases. Users can design their case in a live configurator and purchase it with secure payments.</span
-                    ><span class="fv-card-meta">E-commerce &middot; 2024</span></span
+                    ><span class="fv-card-meta"><span>E-commerce</span><span>2024</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -512,7 +511,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Adore Chat</span
                     ><span class="fv-card-desc">A simple real-time video and chat app built with React and ZegoCloud. Start video calls instantly and stay connected from anywhere.</span
-                    ><span class="fv-card-meta">React &middot; ZegoCloud &middot; 2024</span></span
+                    ><span class="fv-card-meta"><span>React</span><span>ZegoCloud</span><span>2024</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -524,8 +523,8 @@
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/github-com.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Web &amp; Image Scraper</span
-                    ><span class="fv-card-desc">Fetch e-commerce product details from sites like Flipkart, the title, price, description, and more, in one click. Built with Python, Beautiful Soup, and Flask.</span
-                    ><span class="fv-card-meta">Python &middot; Flask &middot; 2024</span></span
+                    ><span class="fv-card-desc">Fetch e-commerce product details from sites like Flipkart (title, price, description and more) in one click. Built with Python, Beautiful Soup, and Flask.</span
+                    ><span class="fv-card-meta"><span>Python</span><span>Flask</span><span>2024</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -554,20 +553,20 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Studio Morpheus</span
                     ><span class="fv-card-desc">Dream with Morpheus: website design and development for a branding and design studio, built around an identity all its own.</span
-                    ><span class="fv-card-meta">Freelance &middot; design + dev</span></span
+                    ><span class="fv-card-meta"><span>Freelance</span><span>design + dev</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
                 <a
                   class="fv-card"
-                  href="https://trayaexim.com"
+                  href="https://www.trayaexim.com/"
                   target="_blank"
                   rel="noopener noreferrer"
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/logo-traya.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Traya International</span
                     ><span class="fv-card-desc">India-based international export &amp; import company. Development, design, and SEO.</span
-                    ><span class="fv-card-meta">Freelance &middot; dev + design + SEO</span></span
+                    ><span class="fv-card-meta"><span>Freelance</span><span>dev + design + SEO</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -580,7 +579,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">FBA prep &amp; fulfillment</span
                     ><span class="fv-card-desc">Full website development for an automation-first prep service. 24&ndash;48h turnaround, net-30, no minimums.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -593,7 +592,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Jufa Architectures</span
                     ><span class="fv-card-desc">Marketing site for an architecture and interior-design firm.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -606,7 +605,20 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Mountain Bird Bagpackers</span
                     ><span class="fv-card-desc">Development, SEO, and a Sanity CMS for an early-stage group trips &amp; treks startup, so the team manages content easily.</span
-                    ><span class="fv-card-meta">Freelance &middot; dev + SEO + Sanity CMS</span></span
+                    ><span class="fv-card-meta"><span>Freelance</span><span>dev + SEO + Sanity CMS</span></span></span
+                  ><span class="fv-card-arrow" aria-hidden="true"
+                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
+                ></a>
+                <a
+                  class="fv-card"
+                  href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/logo-roofbros.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
+                  ><span class="fv-card-text"
+                    ><span class="fv-card-name">RoofBros App</span
+                    ><span class="fv-card-desc">App design for Australian roofers: quotes for repairs, restorations and new roofs, with AI estimating the materials.</span
+                    ><span class="fv-card-meta"><span>Agency</span><span>app design</span><span>Australia</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -619,7 +631,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Mindfulness movement site</span
                     ><span class="fv-card-desc">A creative, storytelling website for a global mindfulness community and conference.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -632,7 +644,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Real-estate marketplace</span
                     ><span class="fv-card-desc">UAE property marketplace for buyers, sellers, and agents.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -645,7 +657,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Home repair &amp; handyman app</span
                     ><span class="fv-card-desc">A quick marketing site for Phoenix&rsquo;s trusted home-repair &amp; handyman app, showing its features and download links. I also designed their Play Store and App Store images.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -658,7 +670,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">IT services marketing site</span
                     ><span class="fv-card-desc">A marketing website for an IT services team.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -671,7 +683,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Agency main site</span
                     ><span class="fv-card-desc">The main company website, a creative custom design and build.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -684,7 +696,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Student-funding nonprofit</span
                     ><span class="fv-card-desc">Funding professional education for deserving students for 38+ years.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -697,7 +709,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Grief-support platform</span
                     ><span class="fv-card-desc">Landing page for a community platform for grief support.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -710,20 +722,20 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Fishing companion app</span
                     ><span class="fv-card-desc">Spot discovery, live weather, and a community for anglers.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
                 <a
                   class="fv-card"
-                  href="http://dsol-admin.dsbitteam.in/"
+                  href="https://www.dsol-admin.dsbitteam.in/"
                   target="_blank"
                   rel="noopener noreferrer"
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/dsol-admin-dsbitteam-in.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">HR admin portal</span
                     ><span class="fv-card-desc">Redesigned an HRM admin portal for cleaner, easier UI and UX.</span
-                    ><span class="fv-card-meta">Agency &middot; UI/UX redesign</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>UI/UX redesign</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -736,7 +748,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Recycling rewards platform</span
                     ><span class="fv-card-desc">Doorstep recyclables pickup that rewards families and funds schools.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design &middot; incomplete</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span><span>incomplete</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -745,92 +757,105 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">SEO agency site</span
                     ><span class="fv-card-desc">Landing page for an SEO agency, with creative animations.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + animation &middot; not public</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + animation</span><span>not public</span></span></span
                 ></span>
                 <span class="fv-card fv-card--nolink"
                   ><span class="fv-card-icon fv-card-icon--mono" style="--h: 205" aria-hidden="true"></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Delivery dashboard</span
                     ><span class="fv-card-desc">Redesigned a delivery dashboard for cleaner, easier UI and UX.</span
-                    ><span class="fv-card-meta">Agency &middot; UI/UX redesign &middot; private</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>UI/UX redesign</span><span>private</span></span></span
                 ></span>
                 <span class="fv-card fv-card--nolink"
                   ><span class="fv-card-icon fv-card-icon--mono" style="--h: 225" aria-hidden="true"></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Internal admin panel</span
                     ><span class="fv-card-desc">An internal admin panel to monitor HR, job performance, and employee timesheets, with holidays, a gallery, birthday wishes, and festival theme changes.</span
-                    ><span class="fv-card-meta">Agency &middot; dev + design &middot; private</span></span
+                    ><span class="fv-card-meta"><span>Agency</span><span>dev + design</span><span>private</span></span></span
                 ></span>
               </div>
             </div>
-            <!-- ============ Figma Design ============ -->
-            <div class="folder-view" data-cat="figma" hidden>
+            <!-- ============ Case studies ============ -->
+            <div class="folder-view" data-cat="cases" hidden>
               <button class="fv-back" type="button">
                 <span aria-hidden="true">&larr;</span> All work
               </button>
               <div class="fv-head">
-                <h2 class="fv-title">Figma Design</h2>
+                <h2 class="fv-title">Case studies</h2>
                 <p class="fv-desc">
-                  Product and app design. Each one opens a written case study with
-                  the problem, the decisions I made, and the working prototype
-                  at the end.
+                  App and product design in Figma. Each one comes with the full
+                  story: the problem, the decisions I made, and how it turned out.
                 </p>
               </div>
               <div class="fv-grid">
                 <div class="fv-card-group"><a
                   class="fv-card"
-                  href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a?pvs=73"
+                  href="https://www.makemyaisite.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/www-makemyaisite-com.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
+                  ><span class="fv-card-text"
+                    ><span class="fv-card-name">MakeMyAISite</span
+                    ><span class="fv-card-desc">An AI that turns your LinkedIn profile or resume into a live portfolio website in 30 seconds. You can edit anything on it, get a jobs tab with openings matched to your profile, and reshape your portfolio for any job description, anytime.</span
+                    ><span class="fv-card-meta"><span>40,000+ visitors</span><span>6,500+ users</span><span>#2 on Google</span></span></span
+                  ><span class="fv-card-arrow" aria-hidden="true"
+                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
+                ></a><a class="case-study-link fv-case-study" aria-label="MakeMyAISite case study" data-case="makemyaisite" href="https://app.notion.com/p/MakeMyAISite-36dc31e57d75803dae3cc619b7e62f1b" target="_blank" rel="noopener noreferrer">Case study <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a></div>
+                <div class="fv-card-group"><a
+                  class="fv-card"
+                  href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a"
                   target="_blank"
                   rel="noopener noreferrer"
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/logo-roofbros.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">RoofBros App</span
-                    ><span class="fv-card-desc">App design for an Australian roofing company. Roofers can create quotes for repairs, restorations, and new roof installs right in the app, with AI estimating the materials needed. It also gives the team tools to manage jobs.</span
-                    ><span class="fv-card-meta">Case study &middot; Figma + prototype</span></span
+                    ><span class="fv-card-desc">App design for Australian roofers. They can quote repairs, restorations, and new roofs right in the app, with AI estimating the materials, and manage their jobs.</span
+                    ><span class="fv-card-meta"><span>Case study</span><span>Figma + prototype</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a><a class="case-study-link fv-case-study" href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a?pvs=73" target="_blank" rel="noopener noreferrer">Case study <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a></div>
+                ></a><a class="case-study-link fv-case-study" aria-label="RoofBros App case study" data-case="roofbros" href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a" target="_blank" rel="noopener noreferrer">Case study <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a></div>
                 <div class="fv-card-group"><a
                   class="fv-card"
-                  href="https://app.notion.com/p/HKL-Community-App-36bc31e57d7580fe9792c6db688af87b?source=copy_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/hkl-global-vercel-app.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
-                  ><span class="fv-card-text"
-                    ><span class="fv-card-name">HKL Community App</span
-                    ><span class="fv-card-desc">Product design for the HKL mobile app, with an interactive prototype.</span
-                    ><span class="fv-card-meta">Case study &middot; Figma + prototype</span></span
-                  ><span class="fv-card-arrow" aria-hidden="true"
-                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a><a class="case-study-link fv-case-study" href="https://app.notion.com/p/HKL-Community-App-36bc31e57d7580fe9792c6db688af87b?source=copy_link" target="_blank" rel="noopener noreferrer">Case study <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a></div>
-                <div class="fv-card-group"><a
-                  class="fv-card"
-                  href="https://app.notion.com/p/roofbros-casestudy/DSOL-APP-36dc31e57d7580798bf3fd164c374610?source=copy_link"
+                  href="https://app.notion.com/p/roofbros-casestudy/DSOL-APP-36dc31e57d7580798bf3fd164c374610"
                   target="_blank"
                   rel="noopener noreferrer"
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/logo-designingsolutions.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">DSOL</span
                     ><span class="fv-card-desc">An internal app for the team, covering HR, survey jobs, daily attendance, leaves, field-staff expense tracking, a hotel database, and more.</span
-                    ><span class="fv-card-meta">Case study &middot; Figma</span></span
+                    ><span class="fv-card-meta"><span>Case study</span><span>Figma</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a><a class="case-study-link fv-case-study" href="https://app.notion.com/p/roofbros-casestudy/DSOL-APP-36dc31e57d7580798bf3fd164c374610?source=copy_link" target="_blank" rel="noopener noreferrer">Case study <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a></div>
+                ></a><a class="case-study-link fv-case-study" aria-label="DSOL case study" href="https://app.notion.com/p/roofbros-casestudy/DSOL-APP-36dc31e57d7580798bf3fd164c374610" target="_blank" rel="noopener noreferrer">Case study <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a></div>
+                <div class="fv-card-group"><a
+                  class="fv-card"
+                  href="https://app.notion.com/p/HKL-Community-App-36bc31e57d7580fe9792c6db688af87b"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/hkl-global-vercel-app.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
+                  ><span class="fv-card-text"
+                    ><span class="fv-card-name">HKL Community App</span
+                    ><span class="fv-card-desc">Product design for the HKL mobile app, with an interactive prototype.</span
+                    ><span class="fv-card-meta"><span>Case study</span><span>Figma + prototype</span></span></span
+                  ><span class="fv-card-arrow" aria-hidden="true"
+                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
+                ></a><a class="case-study-link fv-case-study" aria-label="HKL Community App case study" data-case="hkl" href="https://app.notion.com/p/HKL-Community-App-36bc31e57d7580fe9792c6db688af87b" target="_blank" rel="noopener noreferrer">Case study <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a></div>
                 <a
                   class="fv-card"
-                  href="https://www.figma.com/design/w4v7jpt2IbIFyO19qCwGo3/Workspace?node-id=26-4610&amp;t=hRr17zyS5UB8Ly9T-0"
+                  href="https://www.figma.com/design/w4v7jpt2IbIFyO19qCwGo3/Workspace?node-id=26-4610"
                   target="_blank"
                   rel="noopener noreferrer"
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/logo-roadsidecoder.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Roadside Coder Redesign</span
                     ><span class="fv-card-desc">A full redesign of the Roadside Coder app. I use it daily for their frontend interview course and always wished the experience was smoother, so I rebuilt it from scratch. The founder really liked it, but the app is managed by an outside company, so it couldn&rsquo;t ship.</span
-                    ><span class="fv-card-meta">Figma &middot; self-initiated</span></span
+                    ><span class="fv-card-meta"><span>Figma</span><span>self-initiated</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
               </div>
             </div>
+
             <!-- ============ Creative coding ============ -->
             <div class="folder-view" data-cat="creative" hidden>
               <button class="fv-back" type="button">
@@ -854,7 +879,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">ExoApe</span
                     ><span class="fv-card-desc">A recreation of the ExoApe agency site, focused on fluid transitions.</span
-                    ><span class="fv-card-meta">Recreation &middot; GSAP</span></span
+                    ><span class="fv-card-meta"><span>Recreation</span><span>GSAP</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -867,7 +892,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Cuberto</span
                     ><span class="fv-card-desc">A recreation of Cuberto&rsquo;s signature cursor and hover interactions.</span
-                    ><span class="fv-card-meta">Recreation &middot; GSAP</span></span
+                    ><span class="fv-card-meta"><span>Recreation</span><span>GSAP</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -880,7 +905,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Doze Studios</span
                     ><span class="fv-card-desc">A recreation of the Doze Studios site with immersive scroll motion.</span
-                    ><span class="fv-card-meta">Recreation &middot; Three.js</span></span
+                    ><span class="fv-card-meta"><span>Recreation</span><span>Three.js</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -893,7 +918,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">OCHII</span
                     ><span class="fv-card-desc">A scroll-driven recreation study with GSAP and smooth motion.</span
-                    ><span class="fv-card-meta">Recreation &middot; GSAP</span></span
+                    ><span class="fv-card-meta"><span>Recreation</span><span>GSAP</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -904,9 +929,9 @@
                   rel="noopener noreferrer"
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/site-refokus.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
-                    ><span class="fv-card-name">ReFokus</span
+                    ><span class="fv-card-name">Refokus</span
                     ><span class="fv-card-desc">A recreation of the Refokus site with scroll-triggered interactions.</span
-                    ><span class="fv-card-meta">Recreation &middot; GSAP</span></span
+                    ><span class="fv-card-meta"><span>Recreation</span><span>GSAP</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -919,7 +944,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Pour Mojito</span
                     ><span class="fv-card-desc">An animated drinks landing page with scroll-synced visuals.</span
-                    ><span class="fv-card-meta">Recreation &middot; GSAP</span></span
+                    ><span class="fv-card-meta"><span>Recreation</span><span>GSAP</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -932,7 +957,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">DUO Studios</span
                     ><span class="fv-card-desc">A recreation of the DUO Studios site with bold typographic motion.</span
-                    ><span class="fv-card-meta">Recreation &middot; GSAP</span></span
+                    ><span class="fv-card-meta"><span>Recreation</span><span>GSAP</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -945,7 +970,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Fishing Adventure</span
                     ><span class="fv-card-desc">A playful scroll-driven interactive experience of my own.</span
-                    ><span class="fv-card-meta">Original &middot; ScrollTrigger</span></span
+                    ><span class="fv-card-meta"><span>Original</span><span>ScrollTrigger</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -958,7 +983,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Botanicals</span
                     ><span class="fv-card-desc">An immersive plant showcase built with Shery.js image effects.</span
-                    ><span class="fv-card-meta">WebGL &middot; Shery.js</span></span
+                    ><span class="fv-card-meta"><span>WebGL</span><span>Shery.js</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -971,7 +996,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Rejouicee</span
                     ><span class="fv-card-desc">A recreation study exploring GSAP timelines and reveals.</span
-                    ><span class="fv-card-meta">Recreation &middot; GSAP</span></span
+                    ><span class="fv-card-meta"><span>Recreation</span><span>GSAP</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -984,7 +1009,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Two Good</span
                     ><span class="fv-card-desc">A recreation of the Two Good site with smooth section reveals.</span
-                    ><span class="fv-card-meta">Recreation &middot; GSAP</span></span
+                    ><span class="fv-card-meta"><span>Recreation</span><span>GSAP</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -995,9 +1020,9 @@
                   rel="noopener noreferrer"
                   ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/site-museum21.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
                   ><span class="fv-card-text"
-                    ><span class="fv-card-name">21st &lsquo;C Museum</span
+                    ><span class="fv-card-name">21st Century Museum</span
                     ><span class="fv-card-desc">An interactive museum experience with horizontal scroll storytelling.</span
-                    ><span class="fv-card-meta">Recreation</span></span
+                    ><span class="fv-card-meta"><span>Recreation</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -1010,7 +1035,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Three.js Showcase</span
                     ><span class="fv-card-desc">A 3D nature slider built with Three.js and custom shaders.</span
-                    ><span class="fv-card-meta">Three.js &middot; shaders</span></span
+                    ><span class="fv-card-meta"><span>Three.js</span><span>shaders</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -1023,7 +1048,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Luxury Slider</span
                     ><span class="fv-card-desc">A smooth, draggable GSAP image slider with momentum.</span
-                    ><span class="fv-card-meta">GSAP</span></span
+                    ><span class="fv-card-meta"><span>GSAP</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -1036,7 +1061,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Creative SEO site</span
                     ><span class="fv-card-desc">A creative concept site for an SEO service, designed and built as a practice project.</span
-                    ><span class="fv-card-meta">Concept</span></span
+                    ><span class="fv-card-meta"><span>Concept</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -1049,108 +1074,12 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Canva Work</span
                     ><span class="fv-card-desc">A collection of design recreations and visual experiments.</span
-                    ><span class="fv-card-meta">Graphics</span></span
+                    ><span class="fv-card-meta"><span>Graphics</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
               </div>
             </div>
-            <!-- ============ Vibe coding ============ -->
-            <!-- Vibe coding folder view: hidden for now. Remove this comment wrapper to bring it back.
-            <div class="folder-view" data-cat="vibe" hidden>
-              <button class="fv-back" type="button">
-                <span aria-hidden="true">&larr;</span> All work
-              </button>
-              <div class="fv-head">
-                <h2 class="fv-title">Vibe coding</h2>
-                <p class="fv-desc">
-                  Sites built by prompting rather than typing by hand. The model
-                  writes the code. Choosing the direction and judging what looks
-                  right is still the job.
-                </p>
-              </div>
-              <div class="fv-grid">
-                <a
-                  class="fv-card"
-                  href="https://3d-bag-customizer.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span class="fv-card-icon fv-card-icon--mono" style="--h: 250" aria-hidden="true"></span
-                  ><span class="fv-card-text"
-                    ><span class="fv-card-name">3D Bag Customizer</span
-                    ><span class="fv-card-desc">A real-time 3D bag customizer.</span
-                    ><span class="fv-card-meta">AI-directed &middot; 2026</span></span
-                  ><span class="fv-card-arrow" aria-hidden="true"
-                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a>
-                <a
-                  class="fv-card"
-                  href="https://creative-devportfolio.lovable.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span class="fv-card-icon fv-card-icon--mono" style="--h: 210" aria-hidden="true"></span
-                  ><span class="fv-card-text"
-                    ><span class="fv-card-name">Developer Portfolio</span
-                    ><span class="fv-card-desc">A clean, creative developer portfolio template.</span
-                    ><span class="fv-card-meta">AI-directed &middot; 2026</span></span
-                  ><span class="fv-card-arrow" aria-hidden="true"
-                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a>
-                <a
-                  class="fv-card"
-                  href="https://creative-style.lovable.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span class="fv-card-icon fv-card-icon--mono" style="--h: 185" aria-hidden="true"></span
-                  ><span class="fv-card-text"
-                    ><span class="fv-card-name">Glass Creative Site</span
-                    ><span class="fv-card-desc">A modern creative site with a glassmorphism aesthetic.</span
-                    ><span class="fv-card-meta">AI-directed &middot; 2026</span></span
-                  ><span class="fv-card-arrow" aria-hidden="true"
-                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a>
-                <a
-                  class="fv-card"
-                  href="https://digital-company-portfolio.lovable.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span class="fv-card-icon fv-card-icon--mono" style="--h: 230" aria-hidden="true"></span
-                  ><span class="fv-card-text"
-                    ><span class="fv-card-name">Agency Portfolio</span
-                    ><span class="fv-card-desc">A creative digital agency portfolio.</span
-                    ><span class="fv-card-meta">AI-directed &middot; 2026</span></span
-                  ><span class="fv-card-arrow" aria-hidden="true"
-                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a>
-                <a
-                  class="fv-card"
-                  href="https://funa-ethereal.lovable.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span class="fv-card-icon fv-card-icon--mono" style="--h: 320" aria-hidden="true"></span
-                  ><span class="fv-card-text"
-                    ><span class="fv-card-name">Flaura</span
-                    ><span class="fv-card-desc">An ethereal 3D botanical website.</span
-                    ><span class="fv-card-meta">AI-directed &middot; 3D &middot; 2026</span></span
-                  ><span class="fv-card-arrow" aria-hidden="true"
-                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a>
-                <a
-                  class="fv-card"
-                  href="https://wander-tribe-now.lovable.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span class="fv-card-icon fv-card-icon--mono" style="--h: 30" aria-hidden="true"></span
-                  ><span class="fv-card-text"
-                    ><span class="fv-card-name">Trip Landing</span
-                    ><span class="fv-card-desc">A travel and trip-discovery landing page.</span
-                    ><span class="fv-card-meta">AI-directed &middot; 2026</span></span
-                  ><span class="fv-card-arrow" aria-hidden="true"
-                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a>
-              </div>
-            </div>
-            -->
             <!-- ============ Open source ============ -->
             <!-- Open source folder view: hidden for now. Remove this comment wrapper to bring it back.
             <div class="folder-view" data-cat="opensource" hidden>
@@ -1173,7 +1102,7 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">design.md</span
                     ><span class="fv-card-desc">Paste any website URL and get a design.md, a token.js, and a ready-to-use design-system CSS file, with the site&rsquo;s real colors, typography, spacing, and tokens. Ready for AI agents like Claude Code, Cursor, and v0 to read before they build. I built the whole thing, the website and the token-extraction engine behind it.</span
-                    ><span class="fv-card-meta">68 stars &middot; open source</span></span
+                    ><span class="fv-card-meta"><span>76 stars</span><span>open source</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
@@ -1186,67 +1115,13 @@
                   ><span class="fv-card-text"
                     ><span class="fv-card-name">Volunteer Platform</span
                     ><span class="fv-card-desc">Contributed the frontend design for this open-source volunteer platform.</span
-                    ><span class="fv-card-meta">Contribution &middot; 2024</span></span
+                    ><span class="fv-card-meta"><span>Contribution</span><span>2024</span></span></span
                   ><span class="fv-card-arrow" aria-hidden="true"
                     ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
                 ></a>
               </div>
             </div>
             -->
-            <!-- ============ Just for fun ============ -->
-            <div class="folder-view" data-cat="fun" hidden>
-              <button class="fv-back" type="button">
-                <span aria-hidden="true">&larr;</span> All work
-              </button>
-              <div class="fv-head">
-                <h2 class="fv-title">Just for fun</h2>
-                <p class="fv-desc">
-                  No brief, no client, no reason. Peeeeps Pop got featured
-                  anyway.
-                </p>
-              </div>
-              <div class="fv-grid">
-                <a
-                  class="fv-card"
-                  href="https://peeeeps.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/site-peeeeps.png" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
-                  ><span class="fv-card-text"
-                    ><span class="fv-card-name">Peeeeps Pop</span
-                    ><span class="fv-card-desc">676 illustrated peeps dancing together in your browser, built with Open Peeps SVG illustrations. Every character bobs, sways, and vibes with its own rhythm, and you control the motion, speed, and music.</span
-                    ><span class="fv-card-meta">One Page Love &middot; Muzli &middot; Designer Daily Report</span></span
-                  ><span class="fv-card-arrow" aria-hidden="true"
-                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a>
-                <div class="fv-card-group"><a
-                  class="fv-card"
-                  href="https://kanjak.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span class="fv-card-icon" aria-hidden="true"><img class="fv-fav" src="./images/favicons/site-kanjak.svg" alt="" loading="lazy" decoding="async" width="64" height="64" /></span
-                  ><span class="fv-card-text"
-                    ><span class="fv-card-name">Desi childhood series</span
-                    ><span class="fv-card-desc">Four AI web pages built on viral desi childhood memories: Kanjak mornings, the flying chappal, gully cricket rules, and Independence Day at school. Made for fun, shared for the nostalgia.</span
-                    ><span class="fv-card-meta">4 pages &middot; 2026</span></span
-                  ><span class="fv-card-arrow" aria-hidden="true"
-                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a><div class="os-links"><a class="chip-link" href="https://kanjak.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="chip-link__text">Kanjak</span><svg class="chip-link__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a><a class="chip-link" href="https://chappal-wtf.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="chip-link__text">Chappal</span><svg class="chip-link__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a><a class="chip-link" href="https://gullycricket-wtf.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="chip-link__text">Gully Cricket</span><svg class="chip-link__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a><a class="chip-link" href="https://swatantratadiwas.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="chip-link__text">Swatantrata Diwas</span><svg class="chip-link__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#i-arrow" fill="currentColor"/></svg></a></div></div>
-                <a
-                  class="fv-card"
-                  href="https://stuf-clone.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><span class="fv-card-icon fv-card-icon--mono" style="--h: 0" aria-hidden="true"></span
-                  ><span class="fv-card-text"
-                    ><span class="fv-card-name">stfu</span
-                    ><span class="fv-card-desc">A tiny browser app with a kinetic UI that listens to nearby audio and plays it back after about two seconds, creating instant confusion and accidentally making people stop talking. No ML, no backend, no responsibility, just the Web Audio API, vibes, and an LLM.</span
-                    ><span class="fv-card-meta">Web Audio API &middot; 2025</span></span
-                  ><span class="fv-card-arrow" aria-hidden="true"
-                    ><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><use href="#i-arrow" fill="currentColor"/></svg></span
-                ></a>
-              </div>
-            </div>
             <!-- ============ Achievements ============ -->
             <div class="folder-view" data-cat="wins" hidden>
               <button class="fv-back" type="button">
@@ -1263,26 +1138,26 @@
                 <ul class="gm-grid">
                   <li class="gm-stat" style="--i: 0">
                     <span class="gm-num">95,000+</span>
-                    <span class="gm-cap">people reached across Woblo, Valentine and AI Best Prompts</span>
+                    <span class="gm-cap">people reached across MakeMyAISite, Woblo, Valentine and AI Best Prompts</span>
                   </li>
                   <li class="gm-stat" style="--i: 1">
                     <span class="gm-num">6,500+</span>
                     <span class="gm-cap">users on MakeMyAISite &middot; #2 on Google</span>
                   </li>
                   <li class="gm-stat" style="--i: 2">
-                    <span class="gm-num">30,000+</span>
-                    <span class="gm-cap">Woblo users &middot; 4.9&#9733; on the Chrome Web Store</span>
+                    <span class="gm-num">35,000+</span>
+                    <span class="gm-cap">Woblo downloads &middot; Rated 4.9&#9733;</span>
                   </li>
                   <li class="gm-stat" style="--i: 3">
                     <span class="gm-num">37.5k+</span>
                     <span class="gm-cap">visitors on Valentine &middot; zero ads, zero budget</span>
                   </li>
                   <li class="gm-stat" style="--i: 4">
-                    <span class="gm-num">28.4k+</span>
-                    <span class="gm-cap">Google impressions for AI Best Prompts &middot; Product Hunt</span>
+                    <span class="gm-num">79.7k+</span>
+                    <span class="gm-cap">Google impressions for AI Best Prompts &middot; 5.4k+ clicks from search</span>
                   </li>
                   <li class="gm-stat" style="--i: 5">
-                    <span class="gm-num">68</span>
+                    <span class="gm-num">76</span>
                     <span class="gm-cap">GitHub stars on design.md</span>
                   </li>
                   <li class="gm-stat" style="--i: 6">
@@ -1292,7 +1167,51 @@
                 </ul>
                 <p class="gm-note" style="--i: 7">
                   Featured on Designer Daily Report, Muzli, One Page Love, Savee,
-                  and Super Site Hunt. All organic, none of it paid for.
+                  and Super Site Hunt. Nominated for
+                  <a
+                    class="badge badge--blue"
+                    href="https://me.muz.li/atishaytuli07/atishay-tuli-creative-frontend-developer-designer-2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Muzli Picks<svg
+                      class="badge-arrow"
+                      width="9"
+                      height="9"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden="true"
+                    ><use href="#i-arrow" fill="currentColor"/></svg></a
+                  >,
+                  <a
+                    class="badge badge--orange"
+                    href="https://wdawards.com/web/creative-portfolio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >WD Awards<svg
+                      class="badge-arrow"
+                      width="9"
+                      height="9"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden="true"
+                    ><use href="#i-arrow" fill="currentColor"/></svg></a
+                  >
+                  and
+                  <span class="nowrap" style="white-space: nowrap"><a
+                    class="badge badge--green"
+                    href="https://topdesignking.com/website/4504/creative-atishay-portflio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Top Design King<svg
+                      class="badge-arrow"
+                      width="9"
+                      height="9"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden="true"
+                    ><use href="#i-arrow" fill="currentColor"/></svg></a
+                  >.</span>
+                  All organic, none of it paid for.
                 </p>
               </section>
               <div
@@ -1301,19 +1220,23 @@
                 aria-label="Achievement screenshots, scroll horizontally"
                 tabindex="0"
               >
+                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/muzli-picks-nominated.webp" alt="Muzli notice: Nominated for Muzli Picks, July 15, 2026" loading="lazy" decoding="async" /><figcaption class="win-cap">This portfolio, nominated for Muzli Picks on July 15, 2026.</figcaption></figure>
+                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/muzli-picks-portfolio.webp" alt="This portfolio on Muzli with the Muzli Picks Nominated badge" loading="lazy" decoding="async" /><figcaption class="win-cap">The Nominated badge on its Muzli page.</figcaption></figure>
+                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/wdawards-nominee.webp" alt="WD Awards nominee page for this portfolio in the Creative Portfolio category, November 16, 2026" loading="lazy" decoding="async" /><figcaption class="win-cap">Creative Portfolio nominee at WD Awards.</figcaption></figure>
+                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/topdesignking-nominee.webp" alt="This portfolio listed as a nominee on Top Design King" loading="lazy" decoding="async" /><figcaption class="win-cap">Nominated on Top Design King.</figcaption></figure>
+                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/aibestprompts-search-console.webp" alt="Google Search Console for aibestprompts.in over 16 months: 5.43K clicks, 79.7K impressions, 6.8% CTR, average position 8.5" loading="lazy" decoding="async" /><figcaption class="win-cap">AI Best Prompts on Google: 79.7k impressions, 5.4k clicks.</figcaption></figure>
                 <figure class="win-shot"><img width="300" height="169" src="./images/achievements/lighthouse-100.webp" alt="Lighthouse audit of the Creative SEO concept site on a local build, 100 in all four categories" loading="lazy" decoding="async" /><figcaption class="win-cap">Creative SEO site: 100 in all four Lighthouse categories (local build).</figcaption></figure>
-                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/ddr-portfolio-of-the-day.webp" alt="Designer Daily Report featuring this portfolio as Portfolio of the day" loading="lazy" decoding="async" /><figcaption class="win-cap">Portfolio of the Day on Designer Daily Report.</figcaption></figure>
+                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/ddr-portfolio-of-the-day.webp" alt="Designer Daily Report featuring this portfolio as Portfolio of the Day" loading="lazy" decoding="async" /><figcaption class="win-cap">Portfolio of the Day on Designer Daily Report.</figcaption></figure>
                 <figure class="win-shot"><img width="300" height="169" src="./images/achievements/muzli-portfolio-trending.webp" alt="This portfolio trending on Muzli design inspiration" loading="lazy" decoding="async" /><figcaption class="win-cap">This portfolio, trending on Muzli.</figcaption></figure>
                 <figure class="win-shot"><img width="300" height="169" src="./images/achievements/muzli-portfolio.webp" alt="This portfolio featured in the Muzli feed" loading="lazy" decoding="async" /><figcaption class="win-cap">Portfolio featured in the Muzli feed.</figcaption></figure>
                 <figure class="win-shot"><img width="300" height="169" src="./images/achievements/muzli-trending-1.webp" alt="Valentine project trending on Muzli" loading="lazy" decoding="async" /><figcaption class="win-cap">The Valentine project trending on Muzli.</figcaption></figure>
                 <figure class="win-shot"><img width="300" height="169" src="./images/achievements/valentine-analytics.webp" alt="Valentine project analytics from an early snapshot: 13,483 visitors and 30,011 page views" loading="lazy" decoding="async" /><figcaption class="win-cap">Valentine, early days: 13,483 visitors. It finished at 37.5k+.</figcaption></figure>
                 <figure class="win-shot"><img width="300" height="169" src="./images/achievements/muzli-highlights.webp" alt="My work upvoted by the Muzli founder" loading="lazy" decoding="async" /><figcaption class="win-cap">My work got upvoted by the Muzli founder.</figcaption></figure>
                 <figure class="win-shot"><img width="300" height="169" src="./images/achievements/onepagelove-curated.webp" alt="One Page Love curated gallery featuring Peeeeps Pop" loading="lazy" decoding="async" /><figcaption class="win-cap">Peeeeps Pop in One Page Love&rsquo;s curated gallery.</figcaption></figure>
-                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/onepagelove-peeeeps.webp" alt="Peeeeps Pop on One Page Love" loading="lazy" decoding="async" /><figcaption class="win-cap">Peeeeps Pop on One Page Love.</figcaption></figure>
                 <figure class="win-shot"><img width="300" height="169" src="./images/achievements/ddr-peeeeps.webp" alt="Peeeeps Pop in the Designer Daily Report" loading="lazy" decoding="async" /><figcaption class="win-cap">Peeeeps Pop in the Designer Daily Report.</figcaption></figure>
-                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/savee-feature.webp" alt="Work saved and featured on savee.design" loading="lazy" decoding="async" /><figcaption class="win-cap">Saved and featured on savee.design.</figcaption></figure>
+                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/savee-feature.webp" alt="Work saved and featured on Savee" loading="lazy" decoding="async" /><figcaption class="win-cap">Saved and featured on Savee.</figcaption></figure>
                 <figure class="win-shot"><img width="300" height="169" src="./images/achievements/gallery-feature-1.webp" alt="Work featured in a design inspiration gallery" loading="lazy" decoding="async" /><figcaption class="win-cap">Featured in a design inspiration gallery.</figcaption></figure>
-                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/gallery-feature-2.webp" alt="Peeeeps Pop featured on savee.design" loading="lazy" decoding="async" /><figcaption class="win-cap">Peeeeps Pop got featured on save.design.</figcaption></figure>
+                <figure class="win-shot"><img width="300" height="169" src="./images/achievements/gallery-feature-2.webp" alt="Peeeeps Pop featured on Savee" loading="lazy" decoding="async" /><figcaption class="win-cap">Peeeeps Pop got featured on Savee.</figcaption></figure>
               </div>
             </div>
           </div>
@@ -1332,7 +1255,7 @@
                 >LinkedIn</a
               >
               <a
-                href="https://twitter.com/atishaytuli07"
+                href="https://x.com/atishaytuli07"
                 target="_blank"
                 rel="noopener noreferrer"
                 >X</a
@@ -1349,7 +1272,11 @@
                 rel="noopener noreferrer"
                 >Ask AI</a
               >
+              <button class="dz-shuffle" type="button" aria-label="Shuffle my outfit" title="Shuffle my outfit" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
+            <!-- Two pixel cars butting heads beside two rocks. CSS only:
+                 transforms and opacity, paused off screen (script.js) -->
+            <div class="cf-fight" aria-hidden="true"><svg class="cff-rock cff-rock-a" viewBox="0 0 14 7"><use href="#rock-a"/></svg><span class="cff-car cff-red"><svg class="cff-body" viewBox="0 0 40 10"><use href="#car-jeep"/></svg><svg class="cff-wheel cff-w1" viewBox="0 0 7 7"><use href="#jw-a"/></svg><svg class="cff-wheel cff-w2" viewBox="0 0 7 7"><use href="#jw-a"/></svg></span><span class="cff-car cff-black"><svg class="cff-body" viewBox="0 0 46 10"><use href="#car-pickup"/></svg><svg class="cff-wheel cff-w1" viewBox="0 0 7 7"><use href="#jw-a"/></svg><svg class="cff-wheel cff-w2" viewBox="0 0 7 7"><use href="#jw-a"/></svg></span><svg class="cff-spark" viewBox="0 0 5 5"><use href="#crash-spark"/></svg><svg class="cff-rock cff-rock-b" viewBox="0 0 9 5"><use href="#rock-b"/></svg></div>
           </footer>
         </div>
 
@@ -1365,7 +1292,6 @@
             </div>
           </header>
 
-          <p>Creativity is the actual skill. Tech is just the tool.</p>
           <p>
             I design in
             <span class="kw kw-figma">Figma</span>, build in
@@ -1442,7 +1368,7 @@
             good, feel fast, and are fun to use.
           </p>
           <p>
-            These days I do that as a Jr. Frontend Developer at
+            These days I do that as a Design Engineer at
             <a
               class="kw kw-ds"
               href="https://www.designingsolutions.co.in"
@@ -1456,6 +1382,7 @@
               href="https://www.google.com/search?q=linkedin+to+portfolio+maker"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="SEO: see MakeMyAISite ranking on Google (opens a Google search)"
               >SEO<span class="kw-pop kw-pop--seo" aria-hidden="true"
                 ><span class="kw-pop-thumb"
                   ><svg class="kw-chart" viewBox="0 0 44 30"
@@ -1494,6 +1421,7 @@
               href="https://www.perplexity.ai/search/who-is-atishay-tuli-PqCCp_sNSBSVlH0TTKGkFA"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="AEO: see what Perplexity says about me (opens a Perplexity search)"
               >AEO<span class="kw-pop kw-pop--aeo" aria-hidden="true"
                 ><span class="kw-ai-logos"
                   ><img
@@ -1576,16 +1504,15 @@
                   ></a>
                 </h3>
                 <p class="project-description">
-                  MakeMyAISite turns your LinkedIn profile or resume PDF into a
-                  live portfolio website in about 30 seconds. No code, no design
-                  needed. Once your site is live, a jobs tab reads it and matches
-                  you to real openings, and you can reshape the portfolio to fit
-                  any job description. It's built to be a full career tool, not
-                  just a one-time site builder. Still building it.
+                  An AI that turns your LinkedIn profile or resume into a live
+                  portfolio website in 30 seconds. You can edit anything on it,
+                  get a jobs tab with openings matched to your profile, and
+                  reshape your portfolio for any job description, anytime.
                 </p>
                 <a
                   class="case-study-link"
-                  href="https://app.notion.com/p/MakeMyAISite-36dc31e57d75803dae3cc619b7e62f1b?source=copy_link"
+                  data-case="makemyaisite"
+                  href="https://app.notion.com/p/MakeMyAISite-36dc31e57d75803dae3cc619b7e62f1b"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Case study
@@ -1601,7 +1528,7 @@
             </li>
             <li class="project-item">
               <div class="project-year">
-                <span>30,000+</span><span class="metric-label">users</span>
+                <span>35,000+</span><span class="metric-label">downloads</span>
               </div>
               <div class="project-body">
                 <h3 class="project-title">
@@ -1621,45 +1548,29 @@
                   ></a>
                 </h3>
                 <p class="project-description">
-                  A free Chrome extension for designers and developers. Open any
-                  website and Woblo grabs its colors, fonts, and images, ready to
-                  copy as code for Tailwind, CSS, or Figma. You can also click any
-                  element to see how it's built. 4.9&#9733; on the Chrome Web
-                  Store.
-                </p>
-              </div>
-            </li>
-            <li class="project-item">
-              <div class="project-year">
-                <span>37.5k+</span><span class="metric-label">visitors</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">
+                  A Chrome extension for designers and developers that grabs any
+                  website's colors, fonts, and images as code for Tailwind, CSS, or
+                  Figma. Rated 4.9&#9733; and featured on
                   <a
-                    class="project-title-link"
-                    href="https://willyoubmyvalentine.vercel.app"
+                    class="badge badge--red"
+                    href="https://refs.gallery/projects/woblo"
                     target="_blank"
                     rel="noopener noreferrer"
-                    ><span class="project-title-text"
-                      >Will You Be My Valentine</span
-                    ><span class="project-title-arrow" aria-hidden="true"
-                      ><svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                      ><use href="#i-arrow" fill="var(--grey1)"/></svg></span
-                  ></a>
-                </h3>
-                <p class="project-description">
-                  A playful interactive experience for your loved one that went
-                  viral with 37.5k+ visitors, no ads, no budget. Featured in Top #10
+                    >Refs.gallery<svg
+                      class="badge-arrow"
+                      width="9"
+                      height="9"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      aria-hidden="true"
+                    ><use href="#i-arrow" fill="currentColor"/></svg></a
+                  >,
                   <a
-                    class="badge badge--pink"
-                    href="https://me.muz.li/atishaytuli07/will-you-be-my-valentine-2"
+                    class="badge badge--green"
+                    href="https://onepagelove.com/woblo"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Muzli<svg
+                    >One Page Love<svg
                       class="badge-arrow"
                       width="9"
                       height="9"
@@ -1668,13 +1579,13 @@
                       aria-hidden="true"
                     ><use href="#i-arrow" fill="currentColor"/></svg></a
                   >
-                  and recognized by
+                  and
                   <a
-                    class="badge badge--blue"
-                    href="https://save.design/website/willyoubmyvalentine-vercel-app"
+                    class="badge badge--orange"
+                    href="https://www.landingfolio.com/inspiration/post/woblo"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Save.design<svg
+                    >Landingfolio<svg
                       class="badge-arrow"
                       width="9"
                       height="9"
@@ -1688,13 +1599,13 @@
             </li>
             <li class="project-item">
               <div class="project-year">
-                <span>28.4k+</span><span class="metric-label">impressions</span>
+                <span>79.7k+</span><span class="metric-label">impressions</span>
               </div>
               <div class="project-body">
                 <h3 class="project-title">
                   <a
                     class="project-title-link"
-                    href="https://www.aibestprompts.in"
+                    href="https://aibestprompts.in"
                     target="_blank"
                     rel="noopener noreferrer"
                     ><span class="project-title-text">AI Best Prompts</span
@@ -1708,7 +1619,7 @@
                   ></a>
                 </h3>
                 <p class="project-description">
-                  The growing prompt library. Free, copy-paste prompts that give
+                  A growing prompt library. Free, copy-paste prompts that give
                   real results, for Claude, ChatGPT, Gemini, GLM, Kimi, Lovable,
                   and Replit. Launched on
                   <a
@@ -1751,7 +1662,7 @@
                 <h3 class="project-title">
                   <a
                     class="project-title-link"
-                    href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a?pvs=73"
+                    href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a"
                     target="_blank"
                     rel="noopener noreferrer"
                     ><span class="project-title-text">RoofBros App</span
@@ -1765,15 +1676,15 @@
                   ></a>
                 </h3>
                 <p class="project-description">
-                  App design for an Australian roofing company. Roofers can
-                  create quotes for repairs, restorations, and new roof installs
-                  right in the app, with AI estimating the materials needed. It
-                  also gives the team tools to manage jobs. Designed in Figma,
-                  with an interactive prototype and a written case study.
+                  App design for Australian roofers. They can quote repairs,
+                  restorations, and new roofs right in the app, with AI estimating
+                  the materials, and manage their jobs. I also made an interactive
+                  prototype for the client.
                 </p>
                 <a
                   class="case-study-link"
-                  href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a?pvs=73"
+                  data-case="roofbros"
+                  href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Case study
@@ -1820,33 +1731,6 @@
                   Dream with Morpheus: website design and development for a
                   branding and design studio, built around an identity all its
                   own.
-                </p>
-              </div>
-            </li>
-            <li class="project-item">
-              <div class="project-year">
-                <span>Dev + Design</span>
-                <span class="metric-label">Freelance</span>
-              </div>
-              <div class="project-body">
-                <h3 class="project-title">
-                  <a
-                    class="project-title-link"
-                    href="https://trayaexim.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><span class="project-title-text">Traya International</span
-                    ><span class="project-title-arrow" aria-hidden="true"
-                      ><svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                      ><use href="#i-arrow" fill="var(--grey1)"/></svg></span
-                  ></a>
-                </h3>
-                <p class="project-description">
-                  India-based international export &amp; import company.
                 </p>
               </div>
             </li>
@@ -1909,6 +1793,34 @@
             </li>
             <li class="project-item">
               <div class="project-year">
+                <span>Design</span>
+                <span class="metric-label">Agency</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">
+                  <a
+                    class="project-title-link"
+                    href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><span class="project-title-text">RoofBros App</span
+                    ><span class="project-title-arrow" aria-hidden="true"
+                      ><svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                      ><use href="#i-arrow" fill="var(--grey1)"/></svg></span
+                  ></a>
+                </h3>
+                <p class="project-description">
+                  App design for Australian roofers: quotes for repairs,
+                  restorations and new roofs, with AI estimating the materials.
+                </p>
+              </div>
+            </li>
+            <li class="project-item">
+              <div class="project-year">
                 <span>Dev + SEO</span>
                 <span class="metric-label">Freelance</span>
               </div>
@@ -1964,7 +1876,8 @@
                 </p>
                 <a
                   class="case-study-link"
-                  href="https://app.notion.com/p/HKL-Community-App-36bc31e57d7580fe9792c6db688af87b?source=copy_link"
+                  data-case="hkl"
+                  href="https://app.notion.com/p/HKL-Community-App-36bc31e57d7580fe9792c6db688af87b"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Case study
@@ -2040,12 +1953,39 @@
                 </p>
               </div>
             </li>
+            <li class="project-item">
+              <div class="project-year">
+                <span>Dev + Design</span>
+                <span class="metric-label">Freelance</span>
+              </div>
+              <div class="project-body">
+                <h3 class="project-title">
+                  <a
+                    class="project-title-link"
+                    href="https://www.trayaexim.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><span class="project-title-text">Traya International</span
+                    ><span class="project-title-arrow" aria-hidden="true"
+                      ><svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                      ><use href="#i-arrow" fill="var(--grey1)"/></svg></span
+                  ></a>
+                </h3>
+                <p class="project-description">
+                  India-based international export &amp; import company.
+                </p>
+              </div>
+            </li>
           </ul>
           <button
             class="show-more-btn"
             type="button"
             hidden
-            data-visible="4"
+            data-visible="3"
             aria-expanded="false"
             aria-controls="client-list"
           >
@@ -2071,6 +2011,12 @@
         <!-- GitHub activity -->
         <section class="gh-activity" aria-label="GitHub contributions">
           <div class="gh-head">
+            <span class="birds-nest" aria-hidden="true">
+                <span class="bn-nest-back"><svg viewBox="0 0 72 30"><rect x="12" y="12" width="1" height="1" fill="#7e5f32"/><rect x="11" y="12" width="1" height="1" fill="#7e5f32"/><rect x="10" y="12" width="1" height="1" fill="#7e5f32"/><rect x="9" y="12" width="1" height="1" fill="#7e5f32"/><rect x="8" y="11" width="1" height="1" fill="#7e5f32"/><rect x="7" y="11" width="1" height="1" fill="#7e5f32"/><rect x="6" y="11" width="1" height="1" fill="#7e5f32"/><rect x="60" y="12" width="1" height="1" fill="#7e5f32"/><rect x="61" y="12" width="1" height="1" fill="#7e5f32"/><rect x="62" y="12" width="1" height="1" fill="#7e5f32"/><rect x="63" y="12" width="1" height="1" fill="#7e5f32"/><rect x="64" y="11" width="1" height="1" fill="#7e5f32"/><rect x="65" y="11" width="1" height="1" fill="#7e5f32"/><rect x="66" y="11" width="1" height="1" fill="#7e5f32"/><rect x="13" y="16" width="1" height="1" fill="#7e5f32"/><rect x="12" y="16" width="1" height="1" fill="#7e5f32"/><rect x="11" y="16" width="1" height="1" fill="#7e5f32"/><rect x="10" y="16" width="1" height="1" fill="#7e5f32"/><rect x="9" y="15" width="1" height="1" fill="#7e5f32"/><rect x="8" y="15" width="1" height="1" fill="#7e5f32"/><rect x="7" y="15" width="1" height="1" fill="#7e5f32"/><rect x="6" y="15" width="1" height="1" fill="#7e5f32"/><rect x="5" y="15" width="1" height="1" fill="#7e5f32"/><rect x="59" y="16" width="1" height="1" fill="#7e5f32"/><rect x="60" y="16" width="1" height="1" fill="#7e5f32"/><rect x="61" y="16" width="1" height="1" fill="#7e5f32"/><rect x="62" y="16" width="1" height="1" fill="#7e5f32"/><rect x="63" y="15" width="1" height="1" fill="#7e5f32"/><rect x="64" y="15" width="1" height="1" fill="#7e5f32"/><rect x="65" y="15" width="1" height="1" fill="#7e5f32"/><rect x="66" y="15" width="1" height="1" fill="#7e5f32"/><rect x="67" y="15" width="1" height="1" fill="#7e5f32"/><rect x="17" y="20" width="1" height="1" fill="#7e5f32"/><rect x="16" y="20" width="1" height="1" fill="#7e5f32"/><rect x="15" y="20" width="1" height="1" fill="#7e5f32"/><rect x="14" y="20" width="1" height="1" fill="#7e5f32"/><rect x="13" y="19" width="1" height="1" fill="#7e5f32"/><rect x="12" y="19" width="1" height="1" fill="#7e5f32"/><rect x="11" y="19" width="1" height="1" fill="#7e5f32"/><rect x="55" y="20" width="1" height="1" fill="#7e5f32"/><rect x="56" y="20" width="1" height="1" fill="#7e5f32"/><rect x="57" y="20" width="1" height="1" fill="#7e5f32"/><rect x="58" y="20" width="1" height="1" fill="#7e5f32"/><rect x="59" y="19" width="1" height="1" fill="#7e5f32"/><rect x="60" y="19" width="1" height="1" fill="#7e5f32"/><rect x="61" y="19" width="1" height="1" fill="#7e5f32"/><rect x="22" y="23" width="1" height="1" fill="#7e5f32"/><rect x="21" y="23" width="1" height="1" fill="#7e5f32"/><rect x="20" y="23" width="1" height="1" fill="#7e5f32"/><rect x="19" y="23" width="1" height="1" fill="#7e5f32"/><rect x="18" y="22" width="1" height="1" fill="#7e5f32"/><rect x="17" y="22" width="1" height="1" fill="#7e5f32"/><rect x="50" y="23" width="1" height="1" fill="#7e5f32"/><rect x="51" y="23" width="1" height="1" fill="#7e5f32"/><rect x="52" y="23" width="1" height="1" fill="#7e5f32"/><rect x="53" y="23" width="1" height="1" fill="#7e5f32"/><rect x="54" y="22" width="1" height="1" fill="#7e5f32"/><rect x="55" y="22" width="1" height="1" fill="#7e5f32"/><rect x="10" y="8" width="52" height="2" fill="#d8b876"/><rect x="10" y="10" width="52" height="2" fill="#d8b876"/><rect x="10" y="12" width="52" height="2" fill="#d8b876"/><rect x="12" y="14" width="48" height="2" fill="#d8b876"/><rect x="12" y="16" width="48" height="2" fill="#d8b876"/><rect x="14" y="18" width="44" height="2" fill="#bd9a55"/><rect x="16" y="20" width="40" height="2" fill="#bd9a55"/><rect x="18" y="22" width="36" height="2" fill="#bd9a55"/><rect x="20" y="24" width="32" height="2" fill="#9c7a42"/><rect x="24" y="26" width="24" height="2" fill="#9c7a42"/><rect x="17" y="8" width="38" height="2" fill="#6f5230"/><rect x="17" y="10" width="38" height="2" fill="#6f5230"/><rect x="11" y="8" width="3" height="1" fill="#eedaa6"/><rect x="15" y="8" width="4" height="1" fill="#bd9a55"/><rect x="20" y="8" width="5" height="1" fill="#9c7a42"/><rect x="26" y="8" width="3" height="1" fill="#eedaa6"/><rect x="30" y="8" width="4" height="1" fill="#d8b876"/><rect x="35" y="8" width="5" height="1" fill="#bd9a55"/><rect x="41" y="8" width="3" height="1" fill="#eedaa6"/><rect x="45" y="8" width="4" height="1" fill="#bd9a55"/><rect x="50" y="8" width="5" height="1" fill="#9c7a42"/><rect x="56" y="8" width="3" height="1" fill="#eedaa6"/><rect x="11" y="10" width="4" height="1" fill="#9c7a42"/><rect x="16" y="10" width="5" height="1" fill="#eedaa6"/><rect x="22" y="10" width="3" height="1" fill="#d8b876"/><rect x="26" y="10" width="4" height="1" fill="#bd9a55"/><rect x="31" y="10" width="5" height="1" fill="#eedaa6"/><rect x="37" y="10" width="3" height="1" fill="#bd9a55"/><rect x="41" y="10" width="4" height="1" fill="#9c7a42"/><rect x="46" y="10" width="5" height="1" fill="#eedaa6"/><rect x="52" y="10" width="3" height="1" fill="#d8b876"/><rect x="56" y="10" width="4" height="1" fill="#bd9a55"/><rect x="11" y="12" width="5" height="1" fill="#d8b876"/><rect x="17" y="12" width="3" height="1" fill="#bd9a55"/><rect x="21" y="12" width="4" height="1" fill="#eedaa6"/><rect x="26" y="12" width="5" height="1" fill="#bd9a55"/><rect x="32" y="12" width="3" height="1" fill="#9c7a42"/><rect x="36" y="12" width="4" height="1" fill="#eedaa6"/><rect x="41" y="12" width="5" height="1" fill="#d8b876"/><rect x="47" y="12" width="3" height="1" fill="#bd9a55"/><rect x="51" y="12" width="4" height="1" fill="#eedaa6"/><rect x="56" y="12" width="5" height="1" fill="#bd9a55"/><rect x="13" y="14" width="3" height="1" fill="#eedaa6"/><rect x="17" y="14" width="4" height="1" fill="#bd9a55"/><rect x="22" y="14" width="5" height="1" fill="#9c7a42"/><rect x="28" y="14" width="3" height="1" fill="#eedaa6"/><rect x="32" y="14" width="4" height="1" fill="#d8b876"/><rect x="37" y="14" width="5" height="1" fill="#bd9a55"/><rect x="43" y="14" width="3" height="1" fill="#eedaa6"/><rect x="47" y="14" width="4" height="1" fill="#bd9a55"/><rect x="52" y="14" width="5" height="1" fill="#9c7a42"/><rect x="13" y="16" width="4" height="1" fill="#9c7a42"/><rect x="18" y="16" width="5" height="1" fill="#eedaa6"/><rect x="24" y="16" width="3" height="1" fill="#d8b876"/><rect x="28" y="16" width="4" height="1" fill="#bd9a55"/><rect x="33" y="16" width="5" height="1" fill="#eedaa6"/><rect x="39" y="16" width="3" height="1" fill="#bd9a55"/><rect x="43" y="16" width="4" height="1" fill="#9c7a42"/><rect x="48" y="16" width="5" height="1" fill="#eedaa6"/><rect x="54" y="16" width="3" height="1" fill="#d8b876"/><rect x="15" y="18" width="5" height="1" fill="#d8b876"/><rect x="21" y="18" width="3" height="1" fill="#bd9a55"/><rect x="25" y="18" width="4" height="1" fill="#eedaa6"/><rect x="30" y="18" width="5" height="1" fill="#bd9a55"/><rect x="36" y="18" width="3" height="1" fill="#9c7a42"/><rect x="40" y="18" width="4" height="1" fill="#eedaa6"/><rect x="45" y="18" width="5" height="1" fill="#d8b876"/><rect x="51" y="18" width="3" height="1" fill="#bd9a55"/><rect x="55" y="18" width="2" height="1" fill="#eedaa6"/><rect x="17" y="20" width="3" height="1" fill="#eedaa6"/><rect x="21" y="20" width="4" height="1" fill="#bd9a55"/><rect x="26" y="20" width="5" height="1" fill="#9c7a42"/><rect x="32" y="20" width="3" height="1" fill="#eedaa6"/><rect x="36" y="20" width="4" height="1" fill="#d8b876"/><rect x="41" y="20" width="5" height="1" fill="#bd9a55"/><rect x="47" y="20" width="3" height="1" fill="#eedaa6"/><rect x="51" y="20" width="4" height="1" fill="#bd9a55"/><rect x="19" y="22" width="4" height="1" fill="#9c7a42"/><rect x="24" y="22" width="5" height="1" fill="#eedaa6"/><rect x="30" y="22" width="3" height="1" fill="#d8b876"/><rect x="34" y="22" width="4" height="1" fill="#bd9a55"/><rect x="39" y="22" width="5" height="1" fill="#eedaa6"/><rect x="45" y="22" width="3" height="1" fill="#bd9a55"/><rect x="49" y="22" width="4" height="1" fill="#9c7a42"/><rect x="21" y="24" width="5" height="1" fill="#d8b876"/><rect x="27" y="24" width="3" height="1" fill="#bd9a55"/><rect x="31" y="24" width="4" height="1" fill="#eedaa6"/><rect x="36" y="24" width="5" height="1" fill="#bd9a55"/><rect x="42" y="24" width="3" height="1" fill="#9c7a42"/><rect x="46" y="24" width="4" height="1" fill="#eedaa6"/><rect x="25" y="26" width="3" height="1" fill="#eedaa6"/><rect x="29" y="26" width="4" height="1" fill="#bd9a55"/><rect x="34" y="26" width="5" height="1" fill="#9c7a42"/><rect x="40" y="26" width="3" height="1" fill="#eedaa6"/><rect x="44" y="26" width="3" height="1" fill="#d8b876"/><rect x="13" y="9" width="1" height="1" fill="#7e5f32"/><rect x="13" y="8" width="1" height="1" fill="#7e5f32"/><rect x="13" y="7" width="1" height="1" fill="#7e5f32"/><rect x="13" y="6" width="1" height="1" fill="#7e5f32"/><rect x="18" y="9" width="1" height="1" fill="#9c7a42"/><rect x="18" y="8" width="1" height="1" fill="#9c7a42"/><rect x="18" y="7" width="1" height="1" fill="#9c7a42"/><rect x="18" y="6" width="1" height="1" fill="#9c7a42"/><rect x="18" y="5" width="1" height="1" fill="#9c7a42"/><rect x="23" y="9" width="1" height="1" fill="#7e5f32"/><rect x="23" y="8" width="1" height="1" fill="#7e5f32"/><rect x="23" y="7" width="1" height="1" fill="#7e5f32"/><rect x="29" y="9" width="1" height="1" fill="#7e5f32"/><rect x="29" y="8" width="1" height="1" fill="#7e5f32"/><rect x="29" y="7" width="1" height="1" fill="#7e5f32"/><rect x="29" y="6" width="1" height="1" fill="#7e5f32"/><rect x="29" y="5" width="1" height="1" fill="#7e5f32"/><rect x="30" y="4" width="1" height="1" fill="#7e5f32"/><rect x="35" y="9" width="1" height="1" fill="#7e5f32"/><rect x="35" y="8" width="1" height="1" fill="#7e5f32"/><rect x="35" y="7" width="1" height="1" fill="#7e5f32"/><rect x="35" y="6" width="1" height="1" fill="#7e5f32"/><rect x="41" y="9" width="1" height="1" fill="#7e5f32"/><rect x="41" y="8" width="1" height="1" fill="#7e5f32"/><rect x="41" y="7" width="1" height="1" fill="#7e5f32"/><rect x="41" y="6" width="1" height="1" fill="#7e5f32"/><rect x="41" y="5" width="1" height="1" fill="#7e5f32"/><rect x="46" y="9" width="1" height="1" fill="#9c7a42"/><rect x="46" y="8" width="1" height="1" fill="#9c7a42"/><rect x="46" y="7" width="1" height="1" fill="#9c7a42"/><rect x="52" y="9" width="1" height="1" fill="#9c7a42"/><rect x="52" y="8" width="1" height="1" fill="#9c7a42"/><rect x="52" y="7" width="1" height="1" fill="#9c7a42"/><rect x="52" y="6" width="1" height="1" fill="#9c7a42"/><rect x="52" y="5" width="1" height="1" fill="#9c7a42"/><rect x="57" y="9" width="1" height="1" fill="#7e5f32"/><rect x="57" y="8" width="1" height="1" fill="#7e5f32"/><rect x="57" y="7" width="1" height="1" fill="#7e5f32"/></svg></span>
+                <span class="bn-baby bn-baby-1"><span class="bn-strip"></span></span>
+                <span class="bn-worm" aria-hidden="true"><svg viewBox="0 0 10 12"><rect x="4" y="0" width="3" height="2" fill="#e2658a"/><rect x="5" y="2" width="3" height="2" fill="#ef7fa0"/><rect x="3" y="4" width="3" height="2" fill="#ef7fa0"/><rect x="5" y="6" width="3" height="2" fill="#e2658a"/><rect x="4" y="8" width="3" height="2" fill="#ef7fa0"/><rect x="4" y="10" width="2" height="2" fill="#cf5378"/><rect x="5" y="0" width="1" height="1" fill="#fff"/></svg></span>
+                <span class="bn-baby bn-baby-2"><span class="bn-strip"></span></span>
+              </span>
             <h2 class="post-list-title" id="title-github">GitHub</h2>
             <a
               class="gh-link"
@@ -2139,7 +2085,7 @@
                 <h3 class="project-title">
                   <a
                     class="project-title-link"
-                    href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a?pvs=73"
+                    href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a"
                     target="_blank"
                     rel="noopener noreferrer"
                     ><span class="project-title-text">RoofBros App</span
@@ -2153,14 +2099,14 @@
                   ></a>
                 </h3>
                 <p class="project-description">
-                  App design for an Australian roofing company. Roofers can
-                  create quotes for repairs, restorations, and new roof installs
-                  right in the app, with AI estimating the materials needed. It
-                  also gives the team tools to manage jobs.
+                  App design for Australian roofers. They can quote repairs,
+                  restorations, and new roofs right in the app, with AI estimating
+                  the materials, and manage their jobs.
                 </p>
                 <a
                   class="case-study-link"
-                  href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a?pvs=73"
+                  data-case="roofbros"
+                  href="https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Case study
@@ -2180,7 +2126,7 @@
                 <h3 class="project-title">
                   <a
                     class="project-title-link"
-                    href="https://www.figma.com/design/w4v7jpt2IbIFyO19qCwGo3/Workspace?node-id=26-4610&amp;t=hRr17zyS5UB8Ly9T-0"
+                    href="https://www.figma.com/design/w4v7jpt2IbIFyO19qCwGo3/Workspace?node-id=26-4610"
                     target="_blank"
                     rel="noopener noreferrer"
                     ><span class="project-title-text"
@@ -2209,10 +2155,10 @@
                 <h3 class="project-title">
                   <a
                     class="project-title-link"
-                    href="https://app.notion.com/p/HKL-Community-App-36bc31e57d7580fe9792c6db688af87b?source=copy_link"
+                    href="https://app.notion.com/p/HKL-Community-App-36bc31e57d7580fe9792c6db688af87b"
                     target="_blank"
                     rel="noopener noreferrer"
-                    ><span class="project-title-text">HKL App</span
+                    ><span class="project-title-text">HKL Community App</span
                     ><span class="project-title-arrow" aria-hidden="true"
                       ><svg
                         width="12"
@@ -2228,7 +2174,8 @@
                 </p>
                 <a
                   class="case-study-link"
-                  href="https://app.notion.com/p/HKL-Community-App-36bc31e57d7580fe9792c6db688af87b?source=copy_link"
+                  data-case="hkl"
+                  href="https://app.notion.com/p/HKL-Community-App-36bc31e57d7580fe9792c6db688af87b"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Case study
@@ -2249,7 +2196,7 @@
                 <h3 class="project-title">
                   <a
                     class="project-title-link"
-                    href="https://app.notion.com/p/roofbros-casestudy/DSOL-APP-36dc31e57d7580798bf3fd164c374610?source=copy_link"
+                    href="https://app.notion.com/p/roofbros-casestudy/DSOL-APP-36dc31e57d7580798bf3fd164c374610"
                     target="_blank"
                     rel="noopener noreferrer"
                     ><span class="project-title-text">DSOL</span
@@ -2269,7 +2216,7 @@
                 </p>
                 <a
                   class="case-study-link"
-                  href="https://app.notion.com/p/roofbros-casestudy/DSOL-APP-36dc31e57d7580798bf3fd164c374610?source=copy_link"
+                  href="https://app.notion.com/p/roofbros-casestudy/DSOL-APP-36dc31e57d7580798bf3fd164c374610"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Case study
@@ -2317,7 +2264,8 @@
         </section>
 
         <!-- Creative coding -->
-        <section class="post-list" aria-labelledby="title-creative-coding">
+        <section class="post-list has-mascot" aria-labelledby="title-creative-coding">
+          <span class="section-mascot mascot-frog" aria-hidden="true"><svg viewBox="0 0 34 22"><rect x="11" y="6" width="12" height="1" fill="#74b843"/><rect x="7" y="7" width="20" height="1" fill="#74b843"/><rect x="4" y="8" width="26" height="1" fill="#74b843"/><rect x="3" y="9" width="28" height="1" fill="#74b843"/><rect x="2" y="10" width="30" height="4" fill="#74b843"/><rect x="2" y="14" width="29" height="1" fill="#74b843"/><rect x="3" y="15" width="28" height="1" fill="#74b843"/><rect x="3" y="16" width="27" height="1" fill="#74b843"/><rect x="5" y="17" width="24" height="1" fill="#74b843"/><rect x="7" y="18" width="20" height="1" fill="#74b843"/><rect x="10" y="19" width="14" height="1" fill="#74b843"/><rect x="8" y="18" width="18" height="1" fill="#4f8a2a"/><rect x="11" y="19" width="12" height="1" fill="#4f8a2a"/><rect x="9" y="9" width="3" height="2" fill="#4f8a2a"/><rect x="22" y="10" width="3" height="2" fill="#4f8a2a"/><rect x="15" y="8" width="2" height="2" fill="#4f8a2a"/><rect x="12" y="13" width="10" height="1" fill="#f0f2da"/><rect x="11" y="14" width="12" height="2" fill="#f0f2da"/><rect x="12" y="16" width="10" height="1" fill="#f0f2da"/><rect x="13" y="17" width="8" height="1" fill="#f0f2da"/><rect x="14" y="18" width="6" height="1" fill="#f0f2da"/><rect x="4" y="14" width="3" height="2" fill="#ef9ab0"/><rect x="27" y="14" width="3" height="2" fill="#ef9ab0"/><rect x="12" y="15" width="10" height="1" fill="#22301a"/><rect x="13" y="16" width="8" height="2" fill="#22301a"/><rect x="15" y="17" width="4" height="1" fill="#ec6f86"/><rect x="11" y="14" width="2" height="1" fill="#22301a"/><rect x="21" y="14" width="2" height="1" fill="#22301a"/><rect x="0" y="17" width="7" height="4" fill="#74b843"/><rect x="27" y="17" width="7" height="4" fill="#74b843"/><rect x="0" y="20" width="7" height="1" fill="#4f8a2a"/><rect x="27" y="20" width="7" height="1" fill="#4f8a2a"/><rect x="2" y="18" width="1" height="3" fill="#4f8a2a"/><rect x="4" y="18" width="1" height="3" fill="#4f8a2a"/><rect x="29" y="18" width="1" height="3" fill="#4f8a2a"/><rect x="31" y="18" width="1" height="3" fill="#4f8a2a"/><g class="frog-throat"><rect x="13" y="18" width="8" height="1" fill="#9ed363"/><rect x="15" y="19" width="4" height="1" fill="#9ed363"/></g><rect x="3" y="0" width="7" height="1" fill="#74b843"/><rect x="2" y="1" width="9" height="6" fill="#74b843"/><rect x="3" y="7" width="7" height="1" fill="#74b843"/><g class="frog-eye frog-eye-l"><rect x="4" y="1" width="5" height="1" fill="#ffffff"/><rect x="3" y="2" width="7" height="2" fill="#ffffff"/><rect x="4" y="4" width="5" height="1" fill="#ffffff"/><rect x="5" y="2" width="3" height="3" fill="#22301a"/><rect x="5" y="2" width="2" height="1" fill="#ffffff"/><rect x="7" y="4" width="1" height="1" fill="#ffffff"/></g><rect x="23" y="0" width="7" height="1" fill="#74b843"/><rect x="22" y="1" width="9" height="6" fill="#74b843"/><rect x="23" y="7" width="7" height="1" fill="#74b843"/><g class="frog-eye frog-eye-r"><rect x="24" y="1" width="5" height="1" fill="#ffffff"/><rect x="23" y="2" width="7" height="2" fill="#ffffff"/><rect x="24" y="4" width="5" height="1" fill="#ffffff"/><rect x="25" y="2" width="3" height="3" fill="#22301a"/><rect x="25" y="2" width="2" height="1" fill="#ffffff"/><rect x="27" y="4" width="1" height="1" fill="#ffffff"/></g></svg></span>
           <h2 class="post-list-title" id="title-creative-coding">Creative coding</h2>
           <ul class="project-list" id="creative-list">
             <li class="project-item">
@@ -2475,7 +2423,7 @@
                     href="https://refokus-drab.vercel.app"
                     target="_blank"
                     rel="noopener noreferrer"
-                    ><span class="project-title-text">ReFokus</span
+                    ><span class="project-title-text">Refokus</span
                     ><span class="project-title-arrow" aria-hidden="true"
                       ><svg
                         width="12"
@@ -2670,7 +2618,7 @@
                     href="https://atishaytuli07.github.io/21st-Century-Museum"
                     target="_blank"
                     rel="noopener noreferrer"
-                    ><span class="project-title-text">21st 'C Museum</span
+                    ><span class="project-title-text">21st Century Museum</span
                     ><span class="project-title-arrow" aria-hidden="true"
                       ><svg
                         width="12"
@@ -2914,184 +2862,6 @@
           </div>
         </section>
 
-        <!-- Vibe coding -->
-        <section class="post-list has-mascot" aria-labelledby="title-vibe-coding">
-          <span class="section-mascot mascot-frog" aria-hidden="true"><svg viewBox="0 0 34 22"><rect x="11" y="6" width="12" height="1" fill="#74b843"/><rect x="7" y="7" width="20" height="1" fill="#74b843"/><rect x="4" y="8" width="26" height="1" fill="#74b843"/><rect x="3" y="9" width="28" height="1" fill="#74b843"/><rect x="2" y="10" width="30" height="4" fill="#74b843"/><rect x="2" y="14" width="29" height="1" fill="#74b843"/><rect x="3" y="15" width="28" height="1" fill="#74b843"/><rect x="3" y="16" width="27" height="1" fill="#74b843"/><rect x="5" y="17" width="24" height="1" fill="#74b843"/><rect x="7" y="18" width="20" height="1" fill="#74b843"/><rect x="10" y="19" width="14" height="1" fill="#74b843"/><rect x="8" y="18" width="18" height="1" fill="#4f8a2a"/><rect x="11" y="19" width="12" height="1" fill="#4f8a2a"/><rect x="9" y="9" width="3" height="2" fill="#4f8a2a"/><rect x="22" y="10" width="3" height="2" fill="#4f8a2a"/><rect x="15" y="8" width="2" height="2" fill="#4f8a2a"/><rect x="12" y="13" width="10" height="1" fill="#f0f2da"/><rect x="11" y="14" width="12" height="2" fill="#f0f2da"/><rect x="12" y="16" width="10" height="1" fill="#f0f2da"/><rect x="13" y="17" width="8" height="1" fill="#f0f2da"/><rect x="14" y="18" width="6" height="1" fill="#f0f2da"/><rect x="4" y="14" width="3" height="2" fill="#ef9ab0"/><rect x="27" y="14" width="3" height="2" fill="#ef9ab0"/><rect x="12" y="15" width="10" height="1" fill="#22301a"/><rect x="13" y="16" width="8" height="2" fill="#22301a"/><rect x="15" y="17" width="4" height="1" fill="#ec6f86"/><rect x="11" y="14" width="2" height="1" fill="#22301a"/><rect x="21" y="14" width="2" height="1" fill="#22301a"/><rect x="0" y="17" width="7" height="4" fill="#74b843"/><rect x="27" y="17" width="7" height="4" fill="#74b843"/><rect x="0" y="20" width="7" height="1" fill="#4f8a2a"/><rect x="27" y="20" width="7" height="1" fill="#4f8a2a"/><rect x="2" y="18" width="1" height="3" fill="#4f8a2a"/><rect x="4" y="18" width="1" height="3" fill="#4f8a2a"/><rect x="29" y="18" width="1" height="3" fill="#4f8a2a"/><rect x="31" y="18" width="1" height="3" fill="#4f8a2a"/><g class="frog-throat"><rect x="13" y="18" width="8" height="1" fill="#9ed363"/><rect x="15" y="19" width="4" height="1" fill="#9ed363"/></g><rect x="3" y="0" width="7" height="1" fill="#74b843"/><rect x="2" y="1" width="9" height="6" fill="#74b843"/><rect x="3" y="7" width="7" height="1" fill="#74b843"/><g class="frog-eye frog-eye-l"><rect x="4" y="1" width="5" height="1" fill="#ffffff"/><rect x="3" y="2" width="7" height="2" fill="#ffffff"/><rect x="4" y="4" width="5" height="1" fill="#ffffff"/><rect x="5" y="2" width="3" height="3" fill="#22301a"/><rect x="5" y="2" width="2" height="1" fill="#ffffff"/><rect x="7" y="4" width="1" height="1" fill="#ffffff"/></g><rect x="23" y="0" width="7" height="1" fill="#74b843"/><rect x="22" y="1" width="9" height="6" fill="#74b843"/><rect x="23" y="7" width="7" height="1" fill="#74b843"/><g class="frog-eye frog-eye-r"><rect x="24" y="1" width="5" height="1" fill="#ffffff"/><rect x="23" y="2" width="7" height="2" fill="#ffffff"/><rect x="24" y="4" width="5" height="1" fill="#ffffff"/><rect x="25" y="2" width="3" height="3" fill="#22301a"/><rect x="25" y="2" width="2" height="1" fill="#ffffff"/><rect x="27" y="4" width="1" height="1" fill="#ffffff"/></g></svg></span>
-          <h2 class="post-list-title" id="title-vibe-coding">Vibe coding</h2>
-          <ul class="project-list" id="vibe-list">
-            <li class="project-item" data-preview="./images/photos/ai-01.webp">
-              <div class="project-year"><span>2026</span></div>
-              <div class="project-body">
-                <h3 class="project-title">
-                  <a
-                    class="project-title-link"
-                    href="https://3d-bag-customizer.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><span class="project-title-text">3D Bag Customizer</span
-                    ><span class="project-title-arrow" aria-hidden="true"
-                      ><svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                      ><use href="#i-arrow" fill="var(--grey1)"/></svg></span
-                  ></a>
-                </h3>
-                <p class="project-description">
-                  A real-time 3D bag customizer.
-                </p>
-              </div>
-            </li>
-            <li class="project-item" data-preview="./images/photos/ai-02.webp">
-              <div class="project-year"><span>2026</span></div>
-              <div class="project-body">
-                <h3 class="project-title">
-                  <a
-                    class="project-title-link"
-                    href="https://creative-devportfolio.lovable.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><span class="project-title-text">Developer Portfolio</span
-                    ><span class="project-title-arrow" aria-hidden="true"
-                      ><svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                      ><use href="#i-arrow" fill="var(--grey1)"/></svg></span
-                  ></a>
-                </h3>
-                <p class="project-description">
-                  A clean, creative developer portfolio template.
-                </p>
-              </div>
-            </li>
-            <li class="project-item" data-preview="./images/photos/ai-03.webp">
-              <div class="project-year"><span>2026</span></div>
-              <div class="project-body">
-                <h3 class="project-title">
-                  <a
-                    class="project-title-link"
-                    href="https://creative-style.lovable.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><span class="project-title-text">Glass Creative Site</span
-                    ><span class="project-title-arrow" aria-hidden="true"
-                      ><svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                      ><use href="#i-arrow" fill="var(--grey1)"/></svg></span
-                  ></a>
-                </h3>
-                <p class="project-description">
-                  A modern creative site with a glassmorphism aesthetic.
-                </p>
-              </div>
-            </li>
-            <li class="project-item" data-preview="./images/photos/ai-04.webp">
-              <div class="project-year"><span>2026</span></div>
-              <div class="project-body">
-                <h3 class="project-title">
-                  <a
-                    class="project-title-link"
-                    href="https://digital-company-portfolio.lovable.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><span class="project-title-text">Agency Portfolio</span
-                    ><span class="project-title-arrow" aria-hidden="true"
-                      ><svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                      ><use href="#i-arrow" fill="var(--grey1)"/></svg></span
-                  ></a>
-                </h3>
-                <p class="project-description">
-                  A creative digital agency portfolio.
-                </p>
-              </div>
-            </li>
-            <li class="project-item" data-preview="./images/photos/ai-05.webp">
-              <div class="project-year"><span>2026</span></div>
-              <div class="project-body">
-                <h3 class="project-title">
-                  <a
-                    class="project-title-link"
-                    href="https://funa-ethereal.lovable.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><span class="project-title-text">Flaura</span
-                    ><span class="project-title-arrow" aria-hidden="true"
-                      ><svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                      ><use href="#i-arrow" fill="var(--grey1)"/></svg></span
-                  ></a>
-                </h3>
-                <p class="project-description">
-                  An ethereal 3D botanical website.
-                </p>
-              </div>
-            </li>
-            <li class="project-item" data-preview="./images/photos/ai-06.webp">
-              <div class="project-year"><span>2026</span></div>
-              <div class="project-body">
-                <h3 class="project-title">
-                  <a
-                    class="project-title-link"
-                    href="https://wander-tribe-now.lovable.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    ><span class="project-title-text">Trip Landing</span
-                    ><span class="project-title-arrow" aria-hidden="true"
-                      ><svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                      ><use href="#i-arrow" fill="var(--grey1)"/></svg></span
-                  ></a>
-                </h3>
-                <p class="project-description">
-                  A travel and trip-discovery landing page.
-                </p>
-              </div>
-            </li>
-          </ul>
-          <button
-            class="show-more-btn"
-            type="button"
-            hidden
-            data-visible="2"
-            aria-expanded="false"
-            aria-controls="vibe-list"
-          >
-            <span class="show-more-label">View all</span>
-            <svg
-              class="chev"
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 4.5 6 7.5 9 4.5"
-                stroke="currentColor"
-                stroke-width="1.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              ></path>
-            </svg>
-          </button>
-        </section>
-
         <!-- Open source: hidden for now. Remove this comment wrapper to bring it back.
         <section class="post-list" aria-labelledby="title-open-source">
           <h2 class="post-list-title" id="title-open-source">Open source</h2>
@@ -3100,7 +2870,7 @@
               class="project-item"
               data-preview="./images/photos/design.md.webp"
             >
-              <div class="project-year"><span>68 stars</span></div>
+              <div class="project-year"><span>76 stars</span></div>
               <div class="project-body">
                 <h3 class="project-title">
                   <a
@@ -3226,8 +2996,6 @@
             <p class="cb cb-them">yes, that’s exactly what i’m looking for 🎯</p>
             <p class="cb cb-them">you’d get both in one person: the design eye and the code to back
               it up.</p>
-            <p class="cb cb-them">and i care about the last 5%: speed, accessibility, the small
-              details.</p>
             <p class="cb cb-you">that’s sick. how do i reach you?</p>
             <p class="cb cb-them">fastest way is email, keep it short 👇</p>
             <div class="chat-panel">
@@ -3406,7 +3174,7 @@
             <li class="contact-item">
               <a
                 class="chip-link"
-                href="https://twitter.com/atishaytuli07"
+                href="https://x.com/atishaytuli07"
                 target="_blank"
                 rel="noopener noreferrer"
                 ><span class="chip-link__text">X</span
@@ -3444,8 +3212,18 @@
 
     <div class="tree tree-2" aria-hidden="true"></div>
     <div class="tree tree-1" aria-hidden="true"></div>
+    <!-- Dress-up doll: stands where the trees are, Creative mode only. Built by play.js. -->
+    <div class="dz" role="group" aria-label="Dress-up doll: tap a piece to change it" hidden>
+      <div class="dz-stage"></div>
+    </div>
     <div class="cloud cloud-1" aria-hidden="true"></div>
     <div class="cloud cloud-2" aria-hidden="true"></div>
+    <!-- A small plane towing my motto across the sky, behind the clouds; play.js adds the cloth ripple -->
+    <div class="tow" role="img" aria-label="A plane towing a banner: Creativity is the actual skill. Tech is just the tool.">
+      <div class="tow-fly" aria-hidden="true">
+        <span class="tow-craft"><span class="tow-prop"></span><span class="tow-rotor"><i></i><i></i></span><svg class="tow-plane" viewBox="0 0 64 22" width="64" height="22" aria-hidden="true"><defs><linearGradient id="tp-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdfe"/><stop offset=".38" stop-color="#dde1e7"/><stop offset=".72" stop-color="#a9b0b9"/><stop offset="1" stop-color="#7c848e"/></linearGradient><linearGradient id="tp-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5d72"/><stop offset="1" stop-color="#1f2833"/></linearGradient></defs><path d="M50.5 8.6 54.6 2.4h4.6l1.2 7.6z" fill="url(#tp-metal)" stroke="#7c848e" stroke-width=".4"/><rect x="51.5" y="9.4" width="10" height="1.3" rx=".65" fill="#9aa2ac"/><path d="M27.5 14.4 29.4 17.6M9.2 13.6v3.4" stroke="#8b929c" stroke-width=".7"/><circle cx="29.6" cy="18.9" r="1.25" fill="#2b2f36"/><circle cx="9.2" cy="18.3" r="1.05" fill="#2b2f36"/><path d="M27.4 18.9a2.3 1.35 0 0 1 4.6 0z" fill="url(#tp-metal)" stroke="#7c848e" stroke-width=".3"/><path d="M7.4 18.3a1.9 1.15 0 0 1 3.8 0z" fill="url(#tp-metal)" stroke="#7c848e" stroke-width=".3"/><path d="M5 8.6C8.5 7 14 6.4 22 6.4l18 .5c6.5.3 12.5 1.6 18.5 2.7l2 .7-2 1.3c-8 1.3-14 2.3-20.5 2.6l-18 .5C13.5 15 8.5 14.2 5 13z" fill="url(#tp-metal)" stroke="#6f7781" stroke-width=".4"/><path d="M6.5 11.4c10 .6 32 .3 52.5-1" stroke="#3b5bff" stroke-width=".7" fill="none"/><path d="M7 8.3c6-1.2 16-1.4 33-.8" stroke="#fff" stroke-width=".6" stroke-opacity=".9" fill="none"/><path d="M15.5 7.4 26.5 7l1.6 2.7-13.4.3z" fill="url(#tp-glass)"/><path d="M21 7.2v2.7" stroke="#cfd5dc" stroke-width=".5"/><path d="M24 13.6 30.5 6" stroke="#8b929c" stroke-width=".6"/><rect x="14" y="4.4" width="21" height="1.9" rx=".95" fill="url(#tp-metal)" stroke="#7c848e" stroke-width=".3"/><ellipse cx="4.4" cy="10.8" rx="2.3" ry="2.5" fill="#59606a"/><path d="M23.4 4.6V1.9h1.4v2.7z" fill="#59606a"/><rect x="22.6" y="1.2" width="3" height="1.1" rx=".55" fill="#3d424a"/></svg></span><svg class="tow-line" viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><path d="M0 9.6 15 9M15 9 22 1M15 9 22 17" fill="none" stroke="currentColor" stroke-width=".55"/></svg><span class="tow-banner"><span class="tow-text">Creativity is the actual skill. Tech is just the tool.</span></span>
+      </div>
+    </div>
     <button class="theme-toggle" aria-label="Toggle dark mode" type="button">
       <svg class="icon-sun" viewBox="0 0 128 128" aria-hidden="true"><path d="M37.41 41.95c-9.71 12.48-9.54 34.65 2.87 45.64c14.09 12.47 33.92 12.34 46.39.87c14.95-13.76 14.09-36.66.87-49.63c-13.29-13.04-37.04-13.72-50.13 3.12z" fill="#fcc11a"/><path d="M53 37.67c-3.84-1.7-8.04 2.93-9.87 6.09c-1.83 3.17-3.53 9.38.37 10.97c3.9 1.58 6.7-1.1 9.51-5.73c2.79-4.63 4.38-9.38-.01-11.33z" fill="#fee269"/><path d="M63 20.27c-.93 1.74-.62 3.08 1.23 3.52c1.85.44 13.36 2.31 14.33 2.37c1.41.09 1.93-.97 1.76-2.2c-.18-1.23-2.99-18.46-3.25-20.04S75.14.76 73.55 2.87S63.7 18.96 63 20.27z" fill="#ffa722"/><path d="M92.8 32.23c-1.81.56-1.76 1.67-.79 3.08c.97 1.41 7.65 11.6 8.26 12.31c.62.7 1.67.88 2.55-.18c.88-1.05 11.86-16.45 12.66-17.41c1.32-1.58.53-3.25-1.49-2.73c-1.54.41-20.05 4.58-21.19 4.93z" fill="#ffa722"/><path d="M106.6 61.86c-1.3-.74-2.99-.53-3.43 1.14c-.44 1.67-2.37 13.8-2.55 14.86s.62 2.11 1.93 1.85s19.45-2.95 20.66-3.25c2.11-.53 2.81-2.64.62-4.22c-1.42-1.03-16-9.68-17.23-10.38z" fill="#ffa722"/><path d="M92.09 90.6c1.4-.75 2.64-.18 2.99 1.41c.35 1.58 4.22 17.76 4.84 20.75c.31 1.5-1.41 2.73-2.81 1.85c-1.41-.88-16.69-11.53-17.67-12.4c-1.41-1.23-.43-2.51.26-3.16c1.4-1.33 11.07-7.74 12.39-8.45z" fill="#ffa722"/><path d="M49.54 99.48c-1.77-.17-2.29 1.41-2.02 2.81c.26 1.41 2.9 19.24 3.08 20.57c.26 1.93 2.29 2.73 3.6.79s10.35-16.4 11.08-17.76c1.32-2.46.35-2.99-.97-3.6c-1.31-.61-12.92-2.63-14.77-2.81z" fill="#ffa722"/><path d="M24.23 79c1.23-2.02 2.81-1.49 3.96.44c.78 1.32 7.38 10.2 8 11.16c.62.97.88 2.81-1.05 3.25c-1.95.45-17.68 4.58-20.14 5.02c-2.46.44-3.87-1.49-2.29-3.6c.92-1.24 10.82-15.12 11.52-16.27z" fill="#ffa722"/><path d="M20.89 63.7c2.25 1 3.31.64 3.78-.97c.62-2.11 2.46-11.78 2.55-13.98c.06-1.43-.53-2.81-2.73-2.46S6.47 48.85 4.45 49.55c-2.35.82-2.18 3.4-.62 4.22c1.85.97 15.47 9.23 17.06 9.93z" fill="#ffa722"/><path d="M48.23 26.78c1.27-1.01.88-2.46-.26-3.25c-1.14-.79-15.26-11-17.05-12.4c-1.58-1.23-3.52-.79-2.99 2.02c.38 2.02 4.88 19.7 5.19 20.92c.35 1.41 1.41 2.11 2.64 1.23c1.21-.87 11.15-7.46 12.47-8.52z" fill="#ffa722"/></svg>
       <svg class="icon-moon" viewBox="0 0 200 200" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true"><circle cx="100" cy="100" r="94.147" fill="#e4e2dc"/><clipPath id="tm-moon-clip"><circle cx="100" cy="100" r="94.147"/></clipPath><g clip-path="url(#tm-moon-clip)"><path d="M173.111-46.282l59.723 39.66 25.005 67.189-19.264 69.056-56.174 44.544-71.628 3.018-59.723-39.66-25.005-67.189L45.308 1.28l56.174-44.544 71.629-3.018z" fill="#f6f4ef"/></g><path d="M158.551 135.006l-4.072 2.503 6.822 5.83 1.8-4.404-4.55-3.929zM116.907 69.037l-6.653 4.089 11.145 9.525 2.941-7.195-7.433-6.419zM67.138 119.523l-4.542 2.791 7.61 6.503 2.007-4.912-5.075-4.382zM80.286 37.068l4.825-3.028-8.193-6.873-2.097 5.268 5.465 4.633zM143.466 148.273l5.198-3.261-8.826-7.403-2.259 5.674 5.887 4.99z" fill="#e4e2dc" fill-rule="nonzero"/><path d="M163.108 73.155l2.628 13.525-12.051 6.679-10.076-9.398 5.824-12.486 13.675 1.68zM83.672 53.684l-7.194 20.408-21.332-.919-5.99-20.976 17.63-12.045 16.886 13.532zM91.359 125.589l-5.626-25.934 22.927-13.364 19.794 17.674-10.692 24.288-26.403-2.664zM35.02 112.946l-3.955-14.875 12.902-8.012 11.929 9.923-5.53 14.145-15.346-1.181zM104.602 180.886l-15.004-13.214 8.155-17.962 20.044 2.111 4.233 19.268-17.428 9.797z" fill="#e4e2dc"/></svg>
@@ -3461,6 +3239,10 @@
     </div>
     <div class="garden" aria-hidden="true">
       <span class="butterfly"><span class="bf-inner"><span class="bf-layer bf-wl"><svg viewBox="0 0 17 14"><rect x="5" y="1" width="3" height="1" fill="#ef8f2e"/><rect x="3" y="2" width="5" height="1" fill="#ef8f2e"/><rect x="2" y="3" width="6" height="1" fill="#ef8f2e"/><rect x="1" y="4" width="7" height="1" fill="#ef8f2e"/><rect x="1" y="5" width="7" height="1" fill="#ef8f2e"/><rect x="2" y="6" width="6" height="1" fill="#ef8f2e"/><rect x="3" y="7" width="4" height="1" fill="#ef8f2e"/><rect x="3" y="8" width="5" height="1" fill="#ef8f2e"/><rect x="2" y="9" width="5" height="1" fill="#ef8f2e"/><rect x="3" y="10" width="4" height="1" fill="#ef8f2e"/><rect x="4" y="11" width="3" height="1" fill="#ef8f2e"/><rect x="1" y="4" width="1" height="1" fill="#d2701d"/><rect x="1" y="5" width="1" height="1" fill="#d2701d"/><rect x="2" y="3" width="1" height="1" fill="#d2701d"/><rect x="2" y="6" width="1" height="1" fill="#d2701d"/><rect x="2" y="9" width="1" height="1" fill="#d2701d"/><rect x="3" y="8" width="1" height="1" fill="#d2701d"/><rect x="3" y="10" width="1" height="1" fill="#d2701d"/><rect x="6" y="3" width="1" height="1" fill="#9c4f15"/><rect x="6" y="9" width="1" height="1" fill="#9c4f15"/><rect x="5" y="6" width="1" height="1" fill="#9c4f15"/><rect x="3" y="4" width="1" height="1" fill="#fff"/><rect x="3" y="9" width="1" height="1" fill="#fff"/></svg></span><span class="bf-layer bf-wr"><svg viewBox="0 0 17 14"><rect x="9" y="1" width="3" height="1" fill="#ef8f2e"/><rect x="9" y="2" width="5" height="1" fill="#ef8f2e"/><rect x="9" y="3" width="6" height="1" fill="#ef8f2e"/><rect x="9" y="4" width="7" height="1" fill="#ef8f2e"/><rect x="9" y="5" width="7" height="1" fill="#ef8f2e"/><rect x="9" y="6" width="6" height="1" fill="#ef8f2e"/><rect x="10" y="7" width="4" height="1" fill="#ef8f2e"/><rect x="9" y="8" width="5" height="1" fill="#ef8f2e"/><rect x="10" y="9" width="5" height="1" fill="#ef8f2e"/><rect x="10" y="10" width="4" height="1" fill="#ef8f2e"/><rect x="10" y="11" width="3" height="1" fill="#ef8f2e"/><rect x="15" y="4" width="1" height="1" fill="#d2701d"/><rect x="15" y="5" width="1" height="1" fill="#d2701d"/><rect x="14" y="3" width="1" height="1" fill="#d2701d"/><rect x="14" y="6" width="1" height="1" fill="#d2701d"/><rect x="14" y="9" width="1" height="1" fill="#d2701d"/><rect x="13" y="8" width="1" height="1" fill="#d2701d"/><rect x="13" y="10" width="1" height="1" fill="#d2701d"/><rect x="10" y="3" width="1" height="1" fill="#9c4f15"/><rect x="10" y="9" width="1" height="1" fill="#9c4f15"/><rect x="11" y="6" width="1" height="1" fill="#9c4f15"/><rect x="13" y="4" width="1" height="1" fill="#fff"/><rect x="13" y="9" width="1" height="1" fill="#fff"/></svg></span><span class="bf-layer bf-body"><svg viewBox="0 0 17 14"><rect x="8" y="2" width="1" height="10" fill="#2e2418"/><rect x="8" y="1" width="1" height="1" fill="#2e2418"/><rect x="7" y="0" width="1" height="1" fill="#2e2418"/><rect x="9" y="0" width="1" height="1" fill="#2e2418"/><rect x="6" y="0" width="1" height="1" fill="#9c4f15"/><rect x="10" y="0" width="1" height="1" fill="#9c4f15"/></svg></span></span></span>
+      <!-- Minimal footer: a red pixel jeep drives from the trees to the sunflower and back (play.js) -->
+      <span class="sunflower"><svg viewBox="0 0 7 15"><rect x="2" y="0" width="3" height="1" fill="#f6c21c"/><rect x="1" y="1" width="1" height="1" fill="#f6c21c"/><rect x="2" y="1" width="1" height="1" fill="#e39b12"/><rect x="3" y="1" width="1" height="1" fill="#f6c21c"/><rect x="4" y="1" width="1" height="1" fill="#e39b12"/><rect x="5" y="1" width="1" height="1" fill="#f6c21c"/><rect x="0" y="2" width="2" height="1" fill="#f6c21c"/><rect x="2" y="2" width="3" height="1" fill="#6b3e1e"/><rect x="5" y="2" width="2" height="1" fill="#f6c21c"/><rect x="0" y="3" width="1" height="1" fill="#f6c21c"/><rect x="1" y="3" width="1" height="1" fill="#e39b12"/><rect x="2" y="3" width="1" height="1" fill="#6b3e1e"/><rect x="3" y="3" width="1" height="1" fill="#8a5528"/><rect x="4" y="3" width="1" height="1" fill="#6b3e1e"/><rect x="5" y="3" width="1" height="1" fill="#e39b12"/><rect x="6" y="3" width="1" height="1" fill="#f6c21c"/><rect x="0" y="4" width="2" height="1" fill="#f6c21c"/><rect x="2" y="4" width="3" height="1" fill="#6b3e1e"/><rect x="5" y="4" width="2" height="1" fill="#f6c21c"/><rect x="1" y="5" width="1" height="1" fill="#f6c21c"/><rect x="2" y="5" width="1" height="1" fill="#e39b12"/><rect x="3" y="5" width="1" height="1" fill="#f6c21c"/><rect x="4" y="5" width="1" height="1" fill="#e39b12"/><rect x="5" y="5" width="1" height="1" fill="#f6c21c"/><rect x="2" y="6" width="3" height="1" fill="#f6c21c"/><rect x="3" y="7" width="1" height="1" fill="#4f9a3a"/><rect x="3" y="8" width="1" height="1" fill="#4f9a3a"/><rect x="5" y="8" width="1" height="1" fill="#6cbf4a"/><rect x="2" y="9" width="1" height="1" fill="#3f7d2d"/><rect x="3" y="9" width="1" height="1" fill="#4f9a3a"/><rect x="4" y="9" width="2" height="1" fill="#6cbf4a"/><rect x="1" y="10" width="2" height="1" fill="#6cbf4a"/><rect x="3" y="10" width="1" height="1" fill="#4f9a3a"/><rect x="3" y="11" width="1" height="1" fill="#4f9a3a"/><rect x="3" y="12" width="1" height="1" fill="#4f9a3a"/><rect x="4" y="12" width="1" height="1" fill="#6cbf4a"/><rect x="3" y="13" width="1" height="1" fill="#4f9a3a"/><rect x="3" y="14" width="1" height="1" fill="#4f9a3a"/></svg></span>
+      <span class="grass"><svg viewBox="0 0 30 6"><rect x="6" y="0" width="1" height="1" fill="#9bdc6a"/><rect x="19" y="0" width="1" height="1" fill="#9bdc6a"/><rect x="2" y="1" width="1" height="1" fill="#9bdc6a"/><rect x="6" y="1" width="1" height="1" fill="#6cbf4a"/><rect x="7" y="1" width="1" height="1" fill="#9bdc6a"/><rect x="12" y="1" width="1" height="1" fill="#9bdc6a"/><rect x="18" y="1" width="1" height="1" fill="#9bdc6a"/><rect x="19" y="1" width="1" height="1" fill="#6cbf4a"/><rect x="23" y="1" width="1" height="1" fill="#9bdc6a"/><rect x="2" y="2" width="1" height="1" fill="#6cbf4a"/><rect x="3" y="2" width="1" height="1" fill="#9bdc6a"/><rect x="5" y="2" width="1" height="1" fill="#9bdc6a"/><rect x="6" y="2" width="1" height="1" fill="#6cbf4a"/><rect x="7" y="2" width="1" height="1" fill="#4e9e36"/><rect x="8" y="2" width="1" height="1" fill="#9bdc6a"/><rect x="11" y="2" width="1" height="1" fill="#9bdc6a"/><rect x="12" y="2" width="1" height="1" fill="#6cbf4a"/><rect x="15" y="2" width="1" height="1" fill="#9bdc6a"/><rect x="18" y="2" width="1" height="1" fill="#6cbf4a"/><rect x="19" y="2" width="1" height="1" fill="#4e9e36"/><rect x="20" y="2" width="1" height="1" fill="#9bdc6a"/><rect x="23" y="2" width="1" height="1" fill="#6cbf4a"/><rect x="24" y="2" width="1" height="1" fill="#9bdc6a"/><rect x="27" y="2" width="1" height="1" fill="#9bdc6a"/><rect x="1" y="3" width="1" height="1" fill="#9bdc6a"/><rect x="2" y="3" width="1" height="1" fill="#4e9e36"/><rect x="3" y="3" width="1" height="1" fill="#6cbf4a"/><rect x="5" y="3" width="1" height="1" fill="#6cbf4a"/><rect x="6" y="3" width="2" height="1" fill="#4e9e36"/><rect x="8" y="3" width="1" height="1" fill="#6cbf4a"/><rect x="10" y="3" width="1" height="1" fill="#9bdc6a"/><rect x="11" y="3" width="1" height="1" fill="#4e9e36"/><rect x="12" y="3" width="1" height="1" fill="#6cbf4a"/><rect x="14" y="3" width="1" height="1" fill="#9bdc6a"/><rect x="15" y="3" width="1" height="1" fill="#6cbf4a"/><rect x="17" y="3" width="1" height="1" fill="#6cbf4a"/><rect x="18" y="3" width="2" height="1" fill="#4e9e36"/><rect x="20" y="3" width="1" height="1" fill="#6cbf4a"/><rect x="22" y="3" width="1" height="1" fill="#9bdc6a"/><rect x="23" y="3" width="1" height="1" fill="#4e9e36"/><rect x="24" y="3" width="1" height="1" fill="#6cbf4a"/><rect x="26" y="3" width="1" height="1" fill="#9bdc6a"/><rect x="27" y="3" width="1" height="1" fill="#4e9e36"/><rect x="28" y="3" width="1" height="1" fill="#9bdc6a"/><rect x="0" y="4" width="1" height="1" fill="#9bdc6a"/><rect x="1" y="4" width="3" height="1" fill="#4e9e36"/><rect x="4" y="4" width="1" height="1" fill="#6cbf4a"/><rect x="5" y="4" width="4" height="1" fill="#4e9e36"/><rect x="9" y="4" width="1" height="1" fill="#9bdc6a"/><rect x="10" y="4" width="3" height="1" fill="#4e9e36"/><rect x="13" y="4" width="1" height="1" fill="#6cbf4a"/><rect x="14" y="4" width="2" height="1" fill="#4e9e36"/><rect x="16" y="4" width="1" height="1" fill="#6cbf4a"/><rect x="17" y="4" width="4" height="1" fill="#4e9e36"/><rect x="21" y="4" width="1" height="1" fill="#6cbf4a"/><rect x="22" y="4" width="3" height="1" fill="#4e9e36"/><rect x="25" y="4" width="1" height="1" fill="#6cbf4a"/><rect x="26" y="4" width="3" height="1" fill="#4e9e36"/><rect x="29" y="4" width="1" height="1" fill="#9bdc6a"/><rect x="0" y="5" width="1" height="1" fill="#3b7f2a"/><rect x="1" y="5" width="1" height="1" fill="#4e9e36"/><rect x="2" y="5" width="1" height="1" fill="#3b7f2a"/><rect x="3" y="5" width="2" height="1" fill="#4e9e36"/><rect x="5" y="5" width="1" height="1" fill="#3b7f2a"/><rect x="6" y="5" width="2" height="1" fill="#4e9e36"/><rect x="8" y="5" width="1" height="1" fill="#3b7f2a"/><rect x="9" y="5" width="2" height="1" fill="#4e9e36"/><rect x="11" y="5" width="1" height="1" fill="#3b7f2a"/><rect x="12" y="5" width="3" height="1" fill="#4e9e36"/><rect x="15" y="5" width="1" height="1" fill="#3b7f2a"/><rect x="16" y="5" width="2" height="1" fill="#4e9e36"/><rect x="18" y="5" width="1" height="1" fill="#3b7f2a"/><rect x="19" y="5" width="3" height="1" fill="#4e9e36"/><rect x="22" y="5" width="1" height="1" fill="#3b7f2a"/><rect x="23" y="5" width="2" height="1" fill="#4e9e36"/><rect x="25" y="5" width="1" height="1" fill="#3b7f2a"/><rect x="26" y="5" width="3" height="1" fill="#4e9e36"/><rect x="29" y="5" width="1" height="1" fill="#3b7f2a"/></svg></span>
+      <span class="jeep"><span class="jeep-car"><span class="jeep-body"><svg viewBox="0 0 40 10"><use href="#car-jeep"/></svg></span><span class="jeep-wheel jeep-wheel-r"><i><svg viewBox="0 0 7 7"><use href="#jw-a"/></svg></i><i><svg viewBox="0 0 7 7"><use href="#jw-b"/></svg></i></span><span class="jeep-wheel jeep-wheel-f"><i><svg viewBox="0 0 7 7"><use href="#jw-a"/></svg></i><i><svg viewBox="0 0 7 7"><use href="#jw-b"/></svg></i></span></span></span>
     </div>
 
     <script src="./scripts/lenis.min.js" defer></script>

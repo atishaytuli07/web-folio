@@ -1,27 +1,35 @@
 # Atishay Tuli, Design Engineer
 
-> Atishay Tuli is a design engineer from India. Atishay designs interfaces in Figma, then builds them in React and Next.js, with motion in GSAP, Framer Motion, and Lenis: one person covering the whole pipeline, design to deploy. Atishay works as a Jr. Frontend Developer at Designing Solutions (joined as an intern in January 2025), has shipped 15+ client sites there, and takes on freelance design and development for clients like Studio Morpheus, Traya International, and Mountain Bird Bagpackers. Products Atishay has designed and built are used by 95,000+ people.
+> Atishay Tuli is a design engineer from India. Atishay designs interfaces in Figma, then builds them in React and Next.js, with motion in GSAP, Framer Motion, and Lenis: one person covering the whole pipeline, design to deploy. Atishay works as a Design Engineer at Designing Solutions (joined as an intern in January 2025), has shipped 15+ client sites there, and takes on freelance design and development for clients like Studio Morpheus, Traya International, and Mountain Bird Bagpackers, with clients across the US, UAE, Australia, and India. Products Atishay has designed and built are used by 95,000+ people.
 
 Portfolio: https://www.creativeatishay.in
 
 ## Products
 
-- MakeMyAISite (https://www.makemyaisite.com): turns a LinkedIn profile or resume PDF into a live portfolio website in about 30 seconds, with a jobs tab that matches users to real openings. 40,000+ visitors, 6,500+ users, ranks #2 on Google for "linkedin to portfolio maker". Atishay designed and built the marketing site and all 10 portfolio templates, designed the product flow, and ran SEO and AEO.
-- Woblo (https://woblo.in): a free Chrome extension that extracts any website's colors, fonts, and images as ready-to-copy code for Tailwind, CSS, or Figma. 30,000+ users, 4.9 stars on the Chrome Web Store.
+- MakeMyAISite (https://www.makemyaisite.com): turns a LinkedIn profile or resume into a live portfolio website in 30 seconds, with a jobs tab that matches users to real openings. 40,000+ visitors, 6,500+ users, ranks #2 on Google for "linkedin to portfolio maker". Atishay designed and built the marketing site and all 10 portfolio templates, designed the product flow, and ran SEO and AEO.
+- Woblo (https://woblo.in): a free Chrome extension that extracts any website's colors, fonts, and images as ready-to-copy code for Tailwind, CSS, or Figma. 35,000+ downloads, rated 4.9 stars on the Chrome Web Store, featured on Refs.gallery, One Page Love, and Landingfolio.
 - Will You Be My Valentine (https://willyoubmyvalentine.vercel.app): a playful interactive experience that went viral with 37.5k+ visitors, no ads, no budget. Top 10 trending on Muzli.
-- AI Best Prompts (https://www.aibestprompts.in): a free copy-paste prompt library for Claude, ChatGPT, Gemini, and more. 28.4k+ Google impressions, launched on Product Hunt and Peerlist.
+- design.md (https://github.com/sunil-dsb/design.md): an open-source design-token extractor, 76 GitHub stars.
+- AI Best Prompts (https://aibestprompts.in): a free copy-paste prompt library for Claude, ChatGPT, Gemini, and more. 79.7k+ Google impressions and 5.4k+ clicks from search, launched on Product Hunt and Peerlist.
+
+## More selected work
+
+- Studio Morpheus (https://studio-morpheus.vercel.app/): website for a branding and design studio in Ahmedabad. Design and development.
+- Baysics (https://www.baysics.app/): a training app for restaurant teams. Design, SEO, and marketing.
+- Shave to Pay (https://dribbble.com/shots/27902185-Shave-to-pay-Razorpay-checkout-concept, live at https://payforrazor.netlify.app/): a fun Razorpay checkout concept. Concept and design.
 
 ## Case studies
 
 - MakeMyAISite: https://app.notion.com/p/MakeMyAISite-36dc31e57d75803dae3cc619b7e62f1b
-- RoofBros Smart Quote (iOS and Android app design for an Australian roofing supplier, 74 screens): https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a
+- RoofBros Smart Quote (iOS and Android app design for Australian roofers, 74 screens): https://roofbros-casestudy.notion.site/RoofBros-Smart-Quote-3abc31e57d7581ac9eccc9cb0a0de23a
 - HKL Community App: https://app.notion.com/p/HKL-Community-App-36bc31e57d7580fe9792c6db688af87b
 - DSOL (internal operations app): https://app.notion.com/p/roofbros-casestudy/DSOL-APP-36dc31e57d7580798bf3fd164c374610
 
 ## Recognition
 
+- Portfolio nominated for Muzli Picks, WD Awards (Creative Portfolio), and Top Design King.
 - Portfolio of the Day on Designer Daily Report; portfolio trending on Muzli.
-- Work featured on One Page Love, Muzli, Savee, and Super Site Hunt, all organic.
+- Work featured on One Page Love, Muzli, Savee, Super Site Hunt, and 15+ other platforms, all organic.
 
 ## Skills
 

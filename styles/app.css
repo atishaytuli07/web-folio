@@ -6,17 +6,6 @@
       .project-item {
         opacity: 1;
       }
-      .project-status {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 10px;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--grey3);
-        white-space: nowrap;
-      }
 
       /* Hover preview image that follows the cursor */
       .hover-preview {
@@ -215,11 +204,6 @@
       .case-study-link:hover {
         border-bottom-color: var(--accent);
       }
-      .case-study-link.is-soon {
-        color: var(--grey3);
-        font-weight: 400;
-        pointer-events: none;
-      }
       .os-links {
         position: relative;
         z-index: 1;
@@ -261,6 +245,200 @@
         .cloud-2 {
           display: none;
         }
+      }
+
+      /* ============ TOW PLANE ============
+         A small silver plane pulls my motto across the top of the page, in
+         the Minimal/Creative switch's row, right to left, behind the clouds
+         and the sun (z 10-11); play.js trims it at the switch so it seems to
+         pass behind it. It takes no layout space. The
+         banner is drawn as off-white cloth on a V bridle; play.js slices it
+         into strips so a ripple can run down it. Transforms and opacity
+         only; play.js pauses it all while the top is off screen. */
+      .tow {
+        position: absolute;
+        top: 18px;
+        left: 0;
+        width: 100%;
+        height: 36px;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 9; /* above the page's top fade; play.js clips it at the switch */
+        /* the flight is measured in the band's own width (cqw), so it stays
+           right when big screens zoom the band (see the zoom rules) */
+        container-type: inline-size;
+        color: #a3a8b0; /* tow line */
+      }
+      .tow-fly {
+        position: absolute;
+        top: 7px;
+        left: 100%; /* waiting just past the right edge */
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+        will-change: transform;
+        /* three passes per visit, then play.js takes the whole tow away */
+        animation: towFly var(--tow-dur, 38s) linear 0.6s 3 backwards;
+      }
+      .tow.is-done {
+        display: none;
+      }
+      /* wait off screen until play.js has trimmed the band at the switch,
+         so the first pass never flies over the toggle */
+      .tow:not(.is-clipped) .tow-fly {
+        animation-play-state: paused;
+      }
+      /* duration per screen width, so it crosses at roughly the same
+         reading speed (~50px/s) on a phone and on a 4K monitor */
+      @media (max-width: 600px) { .tow { --tow-dur: 16s; } }
+      @media (min-width: 601px) and (max-width: 1100px) { .tow { --tow-dur: 26s; } }
+      @media (min-width: 1700px) { .tow { --tow-dur: 48s; } }
+      @media (min-width: 2300px) { .tow { --tow-dur: 60s; } }
+      @keyframes towFly {
+        from { transform: translateX(0); }
+        90%, to { transform: translateX(calc(-100cqw - 100%)); }
+      }
+      .tow-craft {
+        position: relative;
+        flex-shrink: 0;
+        will-change: transform;
+        animation: towBob 3.2s ease-in-out infinite;
+      }
+      .tow-plane {
+        display: block;
+        overflow: visible;
+      }
+      /* propeller: a blurred disc that flickers on the compositor */
+      .tow-prop {
+        position: absolute;
+        left: 1px;
+        top: 3px;
+        width: 2px;
+        height: 16px;
+        border-radius: 2px;
+        background: linear-gradient(rgba(80, 86, 96, 0), rgba(80, 86, 96, 0.55) 30% 70%, rgba(80, 86, 96, 0));
+        will-change: transform;
+        animation: towProp 0.09s steps(1) infinite;
+      }
+      @keyframes towProp { 0% { transform: scaleY(1); } 50% { transform: scaleY(0.55); } }
+      /* rotor on top, seen side-on: a faint blur line, and two crossed
+         blades whose visible length shrinks as they turn edge-on */
+      .tow-rotor {
+        position: absolute;
+        left: 2px; /* centred on the mast at x 24 of the 64px plane */
+        top: 0.6px;
+        width: 44px;
+        height: 1.3px;
+        border-radius: 1px;
+        background: linear-gradient(90deg, rgba(70, 75, 84, 0), rgba(70, 75, 84, 0.2) 14% 86%, rgba(70, 75, 84, 0));
+      }
+      .tow-rotor > i {
+        position: absolute;
+        inset: 0;
+        border-radius: 1px;
+        background: #474c55;
+        will-change: transform;
+        animation: towRotor 0.26s linear infinite;
+      }
+      .tow-rotor > i + i { animation-delay: -0.065s; }
+      @keyframes towRotor {
+        0%, 50%, 100% { transform: scaleX(1); }
+        25%, 75% { transform: scaleX(0.06); }
+      }
+      .tow-line {
+        flex-shrink: 0;
+        display: block;
+        margin-left: -3px;
+        margin-top: -1px;
+      }
+      /* the cloth. Static version (before play.js, or reduced motion); the
+         rippling strips replace its look but keep its exact size. */
+      .tow-banner {
+        position: relative;
+        flex-shrink: 0;
+        display: block;
+        height: 17px;
+        padding: 0 11px 0 10px; /* right padding widened below for the cut */
+        background: linear-gradient(#fbf9f4, #ece7dc);
+        box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.05), inset 0 -1px 0 rgba(0, 0, 0, 0.07);
+        color: #23222a;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-weight: 600;
+        font-size: 10.5px;
+        line-height: 17px;
+        letter-spacing: 0.01em;
+        /* swallowtail cut at the trailing end (static banner only; the
+           rippling cloth has the cut drawn into its image) */
+        clip-path: polygon(-2px -2px, 100% -2px, calc(100% - 8px) 50%, 100% calc(100% + 2px), -2px calc(100% + 2px));
+        padding-right: 15px;
+        will-change: transform;
+        transform-origin: 0 50%;
+        animation: towSag 3.2s ease-in-out -1.1s infinite;
+      }
+      /* the leading pole the bridle clips to */
+      .tow-banner::before {
+        content: "";
+        position: absolute;
+        left: -1px;
+        top: -1px;
+        bottom: -1px;
+        width: 2px;
+        border-radius: 1px;
+        background: #6b7079;
+        z-index: 2;
+      }
+      .tow-banner.is-cloth {
+        background: none;
+        box-shadow: none;
+        color: transparent;
+        clip-path: none; /* the cut is drawn into the cloth image instead */
+      }
+      .tow-cloth {
+        position: absolute;
+        inset: 0;
+        display: flex;
+      }
+      /* backing behind the strips (colour set by play.js per theme); inset
+         by more than the ripple moves so it never peeks out */
+      .tow-base {
+        position: absolute;
+        top: 0.9px;
+        bottom: 0.9px;
+        left: 0;
+        right: 10px;
+      }
+      /* one slice of the cloth; play.js animates each with the Web
+         Animations API (transform + a shade child's opacity) */
+      .tow-strip {
+        position: relative;
+        flex-shrink: 0;
+        height: 100%;
+        background-repeat: no-repeat;
+        transform-origin: 50% 50%;
+        will-change: transform;
+      }
+      .tow-strip > b {
+        position: absolute;
+        inset: 0;
+        background: #000;
+        opacity: 0;
+        will-change: opacity;
+      }
+      @keyframes towBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+      @keyframes towSag {
+        0%, 100% { transform: translateY(0) rotate(0.4deg); }
+        50% { transform: translateY(-1.5px) rotate(-0.3deg); }
+      }
+      .tow.is-still * { animation-play-state: paused; }
+      [data-theme="dark"] .tow { color: #7d828b; }
+      [data-theme="dark"] .tow-banner:not(.is-cloth) { filter: brightness(0.86); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .tow { color: #7d828b; }
+        :root:not([data-theme="light"]) .tow-banner:not(.is-cloth) { filter: brightness(0.86); }
+      }
+      /* reduced motion: no plane at all (parked, it would sit on the switch) */
+      @media (prefers-reduced-motion: reduce) {
+        .tow { display: none; }
       }
 
       /* No content-visibility on the page sections, on purpose.
@@ -421,8 +599,18 @@
         animation: birdOrbit 1.8s linear infinite;
         animation-name: none; /* no idle layers; the orbit is named while perched */
       }
+      /* script.js: drops finished loops for one frame to replay them */
+      .anim-reset,
+      .anim-reset *,
+      .anim-reset::before,
+      .anim-reset::after,
+      .anim-reset *::before,
+      .anim-reset *::after {
+        animation: none !important;
+      }
       .bird.is-sitting .star {
         animation-name: birdOrbit;
+        animation-iteration-count: 3; /* a dazed moment, then still */
       }
       .star:nth-child(2) {
         animation-delay: -0.6s;
@@ -489,7 +677,7 @@
           display: none;
         }
       }
-      /* A butterfly fluttering around the trees (both modes) */
+      /* A butterfly fluttering around the trees (Minimal only) */
       .garden > * {
         position: absolute;
         bottom: 0;
@@ -508,6 +696,76 @@
         animation: bfFlight 11s ease-in-out infinite;
       }
       .bf-inner { display: block; width: 100%; height: 100%; position: relative; animation: bfBob 0.9s ease-in-out infinite; }
+      /* Minimal footer scene, all pixel art at 2px a pixel: a grass patch
+         with one sunflower, and a red jeep that drives out from the trees
+         to the sunflower and back (play.js runs the trips). Transforms and
+         opacity only; everything pauses off screen. */
+      .grass {
+        left: calc(50% - 262px);
+        width: 60px;
+        height: 12px;
+        z-index: 11;
+      }
+      .sunflower {
+        left: calc(50% - 246px);
+        bottom: 6px;
+        width: 14px;
+        height: 30px;
+        z-index: 11;
+        transform-origin: 50% 100%;
+        animation: sfSway 4.5s ease-in-out infinite;
+      }
+      .sunflower.is-nod { animation: sfNod 1s ease-in-out; }
+      @keyframes sfSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+      @keyframes sfNod { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-9deg); } 70% { transform: rotate(4deg); } }
+      .jeep {
+        left: calc(50% - 205px); /* its stop by the sunflower */
+        width: 80px;
+        height: 32px;
+        z-index: 10; /* behind the tree trunks and the grass (11) */
+        will-change: transform;
+        visibility: hidden; /* play.js parks it by the trees, then shows it */
+      }
+      .jeep.is-ready { visibility: visible; }
+      .jeep::after { /* soft ground shadow */
+        content: "";
+        position: absolute;
+        left: 6px;
+        right: 6px;
+        bottom: -2px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.14);
+      }
+      .jeep-car { position: absolute; inset: 0; transform: scaleX(-1); } /* the art faces right */
+      .jeep.is-right .jeep-car { transform: none; }
+      .jeep-body { position: absolute; left: 0; top: 0; width: 80px; height: 20px; }
+      .jeep-wheel { position: absolute; top: 18px; width: 14px; height: 14px; }
+      .jeep-wheel-r { left: 12px; }
+      .jeep-wheel-f { left: 58px; }
+      .jeep-wheel i { position: absolute; inset: 0; }
+      .jeep-wheel i + i { opacity: 0; }
+      /* only while driving: hubs flicker between two frames, body bumps 1px */
+      .jeep.is-driving .jeep-wheel i + i { animation: jwSpin 0.18s steps(1) infinite; }
+      .jeep.is-driving .jeep-body { animation: jeepBump 0.32s steps(1) infinite; }
+      @keyframes jwSpin { 0% { opacity: 0; } 50%, 100% { opacity: 1; } }
+      @keyframes jeepBump { 0% { transform: translateY(0); } 50%, 100% { transform: translateY(-1px); } }
+      [data-theme="dark"] .jeep::after { background: rgba(0, 0, 0, 0.4); }
+      /* phones and tablets: the trees move to the bottom-right corner at
+         ~0.8x, so the scene follows: grass at the left edge, same scale */
+      @media (max-width: 900px) {
+        .grass,
+        .sunflower,
+        .jeep { zoom: 0.8; }
+        .grass { left: 16px; }
+        .sunflower { left: 30px; }
+        .jeep { left: 66px; }
+      }
+      /* reduced motion: parked by the sunflower, facing it, nothing moves */
+      @media (prefers-reduced-motion: reduce) {
+        .sunflower { animation: none; }
+        .jeep { visibility: visible; }
+      }
       /* Wings are separate stacked layers (same viewBox) so the flap is a
          plain HTML transform  it runs on the compositor. Animating the paths
          INSIDE one svg forced style+layout on the main thread every frame,
@@ -698,11 +956,6 @@
         text-transform: uppercase;
         color: var(--grey3);
       }
-      .photo-scroller-caption {
-        font-size: 13px;
-        color: var(--grey3);
-        margin: -8px 0 16px;
-      }
       /* hero metrics: mono + cobalt */
       .project-year {
         font-family: "JetBrains Mono", ui-monospace, monospace;
@@ -858,9 +1111,6 @@
       }
       .badge:hover .badge-arrow {
         transform: translate(1px, -1px);
-      }
-      .badge--pink {
-        --c: #ec4899;
       }
       .badge--red {
         --c: #f43f5e;
@@ -1345,6 +1595,18 @@
       }
 
       /* ============ MODE SWITCHING ============ */
+      /* visually hidden, still read by screen readers */
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
       .creative-only {
         display: none;
       }
@@ -1390,214 +1652,845 @@
         line-height: 1.5;
         color: var(--grey2);
       }
-      .ch-name {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0 0.3em;
-        margin: 40px 0 0;
-        font-family: "Bricolage Grotesque", sans-serif;
-        font-weight: 700;
-        font-size: clamp(40px, 9vw, 84px);
-        line-height: 0.95;
-        letter-spacing: -0.035em;
-        color: var(--accent);
-      }
-      .ch-tag {
-        margin-top: 16px;
-        font-family: "Bricolage Grotesque", sans-serif;
-        font-size: clamp(16px, 2.4vw, 22px);
-        font-weight: 500;
-        color: var(--grey1);
-      }
 
-      /* ============ FOLDERS ============ */
-      /* Folder cards, exact bricx-style: the white surface is a FOLDER-TAB
-         silhouette - a raised tab (holding project-favicon chips) joined to
-         the body by a concave fillet - with the category screenshots fanned
-         out of the top-right opening behind it. Surface colour is one var
-         (--fcard) so the tab, fillet and body always match; it reads as a
-         card on both themes without new tokens. Favicon chips mirror bricx
-         tool chips: rounded squares, faint fill, hairline border. */
-      .folders {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        grid-auto-rows: 1fr; /* every folder the same height */
-        gap: 8px 20px;
-        margin-top: 28px;
-        padding-top: 8px;
+      /* ============ SELECTED WORK ============ */
+      /* The highlights, two across, before the folders (the full archive).
+         Each card: a landscape scene with a framed screenshot of the site,
+         the title with a short line, and hairline tag pills. */
+      .sw {
+        margin-top: 64px;
       }
-      .folder {
-        --fcard: color-mix(in srgb, var(--grey1) 2.5%, var(--body-bg));
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        text-align: left;
-        /* full button reset (there must be exactly ONE .folder block that
-           touches padding - a duplicate reset once collapsed the stage) */
-        -webkit-appearance: none;
-        appearance: none;
-        border: none;
-        background: none;
-        font: inherit;
-        cursor: pointer;
-        padding: 94px 0 0; /* stage: what shows of the sheets above the mouth */
-        text-decoration: none;
-        /* drop-shadow follows the tab silhouette (box-shadow would draw a
-           rectangle straight through the notch) */
-        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05))
-          drop-shadow(0 10px 22px rgba(0, 0, 0, 0.07));
-        transition: transform 0.28s cubic-bezier(0.34, 1.2, 0.64, 1);
+      /* The folders below are the archive: same label style, so the page
+         reads as highlights first, then everything else. */
+      .sw-label.sw-label--rest {
+        margin: 80px 0 14px;
       }
-      .folder:hover {
-        transform: translateY(-4px);
+      .sw-label--rest + .folders {
+        margin-top: 2px;
       }
-      .folder-sheets {
-        position: absolute;
-        top: 0;
-        left: 13%;
-        right: 2px;
-        height: 94px;
-        z-index: 0;
+      .sw-label--rest:has(+ .folders[hidden]) {
+        display: none;
       }
-      .fsheet {
-        position: absolute;
-        bottom: 6px;
-        width: 84%;
-        aspect-ratio: 16/11;
-        border-radius: 12px;
-        border: 3px solid #fff;
-        background: #fff center 28% / cover no-repeat;
-        /* per-sheet depth-graded shadow set on -1/-2/-3 below */
-        transform-origin: bottom center;
-        transition: transform 0.42s cubic-bezier(0.34, 1.3, 0.64, 1);
-      }
-      /* Deep tuck: bottoms sit far down behind the pocket so only the papers'
-         tops peek above the folder mouth - the rest lives inside. */
-      .fsheet-1 { background-image: var(--img1); left: 1%; bottom: -94px; transform: rotate(-5deg) scale(0.93); box-shadow: 0 10px 22px rgba(0,0,0,0.12); z-index: 1; }
-      .fsheet-2 { background-image: var(--img2); left: 14%; bottom: -102px; transform: rotate(4deg) scale(0.965); box-shadow: 0 7px 16px rgba(0,0,0,0.13); z-index: 2; }
-      .fsheet-3 { background-image: var(--img3); left: 7%; bottom: -110px; transform: rotate(-1deg); box-shadow: 0 4px 12px rgba(0,0,0,0.16); z-index: 3; }
-      /* fan by rotation, small lift: the papers stay inside the folder's
-         own outline, so the folder never looks bigger on hover */
-      .folder:hover .fsheet-1 { transform: rotate(-9deg) scale(0.9) translateY(-12px); }
-      .folder:hover .fsheet-2 { transform: rotate(6deg) scale(0.92) translateY(-16px); }
-      .folder:hover .fsheet-3 { transform: rotate(-2deg) scale(0.97) translateY(-20px); }
-      /* The front (tab + label) is one flap: on hover it tips open toward
-         you from its bottom edge, so the papers behind it show more. */
-      .folder-front {
-        position: relative;
-        z-index: 1;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        transform-origin: 50% 100%;
-        transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
-      }
-      /* scale(0.96) cancels the perspective growth, so the flap's top edge
-         ends exactly as wide as the folder at rest */
-      .folder:hover .folder-front {
-        transform: perspective(700px) rotateX(-8deg) scale(0.96);
-      }
-      /* The raised tab: chips live here, like bricx notch chips. It hugs the
-         chips (fit-content, doesn't stretch to card width) so the curve
-         starts right after them instead of after a wide empty bar. */
-      .folder-tabzone {
-        position: relative;
-        z-index: 2;
-        align-self: flex-start;
-        display: flex;
-        align-items: flex-end; /* chips sit low in the tab, near the body seam */
-        gap: 7px;
-        width: fit-content;
-        height: 66px;
-        padding: 0 15px 9px 11px; /* 9px bottom lifts them off the seam; the
-                                     taller tab leaves real breathing room above */
-        background: var(--fcard);
-        border-radius: 18px 18px 0 0;
-        box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent);
-      }
-      /* Concave fillet: the signature folder-tab curve. A generous 26px
-         quarter-circle carved from a box at the tab's bottom-right so the
-         raised tab sweeps smoothly down into the body. The 1px feather
-         (25px->26px) keeps the arc crisp but anti-aliased, no jaggies. */
-      .folder-tabzone::after {
-        content: "";
-        position: absolute;
-        left: 100%;
-        bottom: 0;
-        width: 26px;
-        height: 26px;
-        background: radial-gradient(
-          circle 26px at 100% 0%,
-          transparent 0 25px,
-          var(--fcard) 26px
-        );
-      }
-      .fchip {
-        width: 46px;
-        height: 46px;
-        display: grid;
-        place-items: center;
-        border-radius: 13px;
-        background: color-mix(in srgb, var(--grey1) 5%, var(--body-bg));
-        border: 1px solid var(--border);
-      }
-      .fchip img {
-        width: 25px;
-        height: 25px;
-        border-radius: 6px;
-        display: block;
-      }
-      /* The card body: name + count, continuing the tab surface */
-      .folder-label {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        background: var(--fcard);
-        flex: 1; /* fills the equal-height folder */
-        border-radius: 0 16px 16px 16px;
-        padding: 14px 16px 20px;
-        box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent);
-      }
-      .folder-name {
-        font-family: "Bricolage Grotesque", sans-serif;
-        font-weight: 600;
-        font-size: 19px;
-        color: var(--grey1);
-      }
-      /* Visual order is name -> desc -> count, while the DOM keeps the old
-         name/sub sequence (flex order does the swap - no markup churn for
-         anything that reads .folder-sub). */
-      .folder-desc {
-        order: 2;
-        margin-top: 3px;
+      .sw-label {
+        margin: 0 0 14px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
         font-size: 13px;
-        line-height: 1.5;
-        letter-spacing: -0.01em;
+        font-weight: 400;
         color: var(--grey2);
       }
-      .folder-sub {
-        order: 3;
-        /* pinned to the bottom, so counts line up across equal-height folders */
-        margin-top: auto;
-        padding-top: 7px;
-        font-size: 11.5px;
-        color: var(--grey3);
+      /* Two independent columns with mixed shapes, so the cards stagger
+         instead of sitting in a strict grid. */
+      .sw-grid {
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      .sw-col {
+        display: flex;
+        flex: 1 1 0;
+        min-width: 0;
+        flex-direction: column;
+        gap: 44px;
+      }
+      .sw-card {
+        position: relative;
+        display: block;
+        color: inherit;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* One warm neutral for every tile: the colour comes from the work
+         itself, not from the frame. */
+      .sw-media {
+        --t: #f3f1ec;
+        position: relative;
+        display: block; /* a <span>: inline would drop the aspect-ratio */
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-radius: 8px;
+        background: var(--t);
+      }
+      .sw-media--square { aspect-ratio: 1 / 1; }
+      /* the scene behind each project: fills the tile, drifts in a touch on hover */
+      .sw-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .sw-card:hover .sw-bg {
+        transform: scale(1.04);
+      }
+      /* on hover a soft shade settles over the scene (under the frame),
+         so the site itself comes forward */
+      .has-shot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(12, 16, 34, 0.18), rgba(12, 16, 34, 0.42));
+        opacity: 0;
+        transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .sw-card:hover .has-shot::after {
+        opacity: 1;
+      }
+      /* the live site in a glass bezel, rising out of the scene to near the
+         top of the tile; the bottom runs off the edge */
+      .sw-frame {
+        position: absolute;
+        z-index: 1;
+        left: 8%;
+        right: 8%;
+        bottom: calc(-6% - 4px);
+        aspect-ratio: 6 / 5;
+        padding: 4px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.42);
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+          0 18px 40px -12px rgba(15, 25, 60, 0.45);
+        transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .sw-media--square .sw-frame {
+        aspect-ratio: 9 / 10;
+        bottom: calc(-6% - 8px);
+      }
+      .sw-shot {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 8px;
+      }
+      .sw-card:hover .sw-frame {
+        transform: translateY(-4px);
       }
       @media (prefers-reduced-motion: reduce) {
-        .folder,
-        .folder:hover,
-        .folder:hover .fsheet-1,
-        .folder:hover .fsheet-2,
-        .folder:hover .fsheet-3,
-        .folder-front,
-        .folder:hover .folder-front {
-          transform: none;
+        .sw-bg,
+        .sw-frame,
+        .has-shot::after {
           transition: none;
         }
       }
+      .sw-title {
+        display: block;
+        margin-top: 14px;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 17px;
+        line-height: 1.4;
+        letter-spacing: -0.005em;
+        color: var(--grey1);
+      }
+      .sw-title strong {
+        font-weight: 700;
+        color: var(--grey1);
+        transition: color 0.18s ease;
+      }
+      .sw-card:hover .sw-title strong {
+        color: var(--accent);
+      }
+      /* Small hairline pills (after Henning Birgersson's tags), in the site's
+         own font and greys */
+      .sw-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 10px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .sw-tags li {
+        padding: 0 7px 0.5px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--wash1) 28%, var(--body-bg));
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--grey2);
+      }
+      .sw-card:focus-visible {
+        outline: none;
+      }
+      .sw-card:focus-visible .sw-media {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      /* The open slot: the duck card (its line is drawn into the art), and
+         under it a plain "Let's collaborate now" line like the other cards'
+         titles. */
+      .sw-you {
+        --t: #fbf5d6;
+        aspect-ratio: 800 / 465;
+      }
+      .sw-you-row {
+        display: block;
+        margin-top: 14px;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: -0.005em;
+        color: var(--grey1);
+        transition: color 0.18s ease;
+      }
+      .sw-you-row span {
+        display: inline-block;
+        transition: transform 0.25s ease;
+      }
+      .sw-card--you:hover .sw-you-row {
+        color: var(--accent);
+      }
+      .sw-card--you:hover .sw-you-row span {
+        transform: translateX(3px);
+      }
+      /* The pixel nest perches on the GitHub heading in Minimal, like the
+         dog over Client works. */
+      .gh-head {
+        position: relative;
+      }
+      .gh-head > .birds-nest {
+        position: absolute;
+        left: -14px;
+        bottom: calc(100% - 8px);
+        z-index: 5;
+        margin: 0;
+      }
+      [data-theme="dark"] .sw-media {
+        background: color-mix(in srgb, var(--t) 7%, var(--body-bg));
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .sw-media {
+          background: color-mix(in srgb, var(--t) 7%, var(--body-bg));
+        }
+      }
+      @media (max-width: 600px) {
+        /* One column in reading order: the two columns dissolve and the
+           cards sort by their --o. */
+        .sw-grid {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 36px;
+        }
+        .sw-col {
+          display: contents;
+        }
+        .sw-card {
+          order: var(--o);
+        }
+        .sw-title {
+          font-size: 16px;
+        }
+        .creative-hero .ch-blurb {
+          font-size: 16px;
+          line-height: 1.6;
+        }
+      }
 
+      /* ============ FOLDERS ============ */
+      /* A desktop-style folder: a back panel with its tab, the category's
+         screenshot tucked inside like a paper, and a frosted glass front
+         carrying the name. Both panels are SVG masks over one 300x240 box
+         (the art keeps that ratio, so the shapes never stretch); their
+         fills are tokens, so dark mode is a palette swap. Everything that
+         moves is transform-only. */
+      .folders {
+        display: grid;
+        /* three across on a six-track grid, so a folder left alone on the
+           last row can sit centred instead of stranded on the left */
+        grid-template-columns: repeat(6, 1fr);
+        gap: 0 6px;
+        /* narrower than the text column, so the folders read as objects
+           on the page rather than filling it; still three across. The -6px
+           cancels the button padding so the first folder lines up with
+           the text above it. */
+        max-width: 501px; /* 3 x (151px folder + 12px padding) + 2 x 6px gap */
+        margin: 28px 0 0 -6px;
+        padding-top: 8px;
+      }
+      .folders > .folder {
+        grid-column: span 2;
+      }
+      .folders > .folder:last-child:nth-child(3n + 1) {
+        grid-column: 3 / span 2;
+      }
+      .folder {
+        /* Jelly folders. One base colour per category (--c); every tone is
+           mixed from it, using the ratios measured off the reference: the
+           front runs from ~75% white at the top to the pure colour near the
+           bottom, the sides glow saturated, and both panels carry a light
+           rim. */
+        /* default: neutral frosted glass. Only three folders get colour
+           (below), so they stand out. */
+        --c: #c9ccd4;
+        --tint: 18%;
+        --rim: #ffffff;
+        --sheen: 0.5; /* white sheen on the glass */
+        --paper: #fff;
+        --ink: #2b2b31;
+        --ink-shadow: none;
+        --line: rgba(20, 20, 40, 0.09); /* etched rules on the front */
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* full button reset (there must be exactly ONE .folder block that
+           touches padding) */
+        -webkit-appearance: none;
+        appearance: none;
+        border: none;
+        background: transparent;
+        font: inherit;
+        cursor: pointer;
+        padding: 10px 6px 6px;
+        border-radius: 16px;
+        text-decoration: none;
+        transition: transform 0.28s cubic-bezier(0.34, 1.2, 0.64, 1);
+      }
+      /* the three highlights: Case studies (deep blue), Products (blue),
+         Achievements (gold) */
+      .folder[data-cat="cases"],
+      .folder[data-cat="products"],
+      .folder[data-cat="wins"] {
+        --tint: 46%;
+        --rim: color-mix(in srgb, var(--c) 45%, #fff);
+        --ink: #fff;
+        --ink-shadow: 0 1px 2px color-mix(in srgb, var(--c) 55%, #000 10%);
+        --line: rgba(255, 255, 255, 0.3);
+      }
+      .folder[data-cat="cases"] { --c: #2f74ff; }
+      .folder[data-cat="products"] { --c: #4f95f6; }
+      .folder[data-cat="wins"] { --c: #f0ad1c; }
+      /* Dark: deeper colours, a dimmed paper behind the glass and half
+         the sheen, so nothing glares; neutrals turn graphite. */
+      [data-theme="dark"] .folder {
+        --c: #45474f;
+        --tint: 62%;
+        --rim: #5a5c66;
+        --sheen: 0.14;
+        --paper: #e4e5ea;
+        --ink: #e6e7ec;
+        --line: rgba(255, 255, 255, 0.1);
+      }
+      [data-theme="dark"] .folder[data-cat="cases"],
+      [data-theme="dark"] .folder[data-cat="products"],
+      [data-theme="dark"] .folder[data-cat="wins"] {
+        --tint: 46%;
+        --rim: color-mix(in srgb, var(--c) 70%, #fff);
+        --ink: #fff;
+      }
+      [data-theme="dark"] .folder[data-cat="cases"] { --c: #2a50c2; }
+      [data-theme="dark"] .folder[data-cat="products"] { --c: #3a68b0; }
+      [data-theme="dark"] .folder[data-cat="wins"] { --c: #ad8420; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .folder {
+          --c: #45474f;
+          --tint: 62%;
+          --rim: #5a5c66;
+          --sheen: 0.14;
+          --paper: #e4e5ea;
+          --ink: #e6e7ec;
+          --line: rgba(255, 255, 255, 0.1);
+        }
+        :root:not([data-theme="light"]) .folder[data-cat="cases"],
+        :root:not([data-theme="light"]) .folder[data-cat="products"],
+        :root:not([data-theme="light"]) .folder[data-cat="wins"] {
+          --tint: 46%;
+          --rim: color-mix(in srgb, var(--c) 70%, #fff);
+          --ink: #fff;
+        }
+        :root:not([data-theme="light"]) .folder[data-cat="cases"] { --c: #2a50c2; }
+        :root:not([data-theme="light"]) .folder[data-cat="products"] { --c: #3a68b0; }
+        :root:not([data-theme="light"]) .folder[data-cat="wins"] { --c: #ad8420; }
+      }
+      .folder:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .folder-art {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 300 / 240;
+        margin-top: 2px;
+        filter: drop-shadow(0 14px 18px color-mix(in srgb, var(--c) 22%, transparent))
+          drop-shadow(0 2px 3px rgba(20, 20, 40, 0.06));
+      }
+      /* rear panel with its tab: the rim colour, with the body one step
+         inside it (both use the same mask, so the rim follows the tab) */
+      .folder-back,
+      .folder-back::after {
+        position: absolute;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 240'%3E%3Cpath d='M0 22Q0 4 18 4H94Q107 4 115 13L124 23Q132 32 145 32H282Q300 32 300 50V222Q300 240 282 240H18Q0 240 0 222Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 240'%3E%3Cpath d='M0 22Q0 4 18 4H94Q107 4 115 13L124 23Q132 32 145 32H282Q300 32 300 50V222Q300 240 282 240H18Q0 240 0 222Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+      }
+      .folder-back {
+        inset: 0;
+        background: var(--rim);
+      }
+      .folder-back::after {
+        content: "";
+        inset: 1.5px;
+        background: linear-gradient(
+          180deg,
+          color-mix(in srgb, var(--c) 88%, #fff),
+          var(--c) 40%
+        );
+      }
+      .folder-sheets {
+        position: absolute;
+        inset: 0;
+      }
+      /* one wide sheet of paper with a real screenshot of the work on it.
+         The top of it peeks out at rest; on hover the sheet slides up. */
+      .fpaper {
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        top: 21%;
+        height: 58%;
+        border-radius: 8px;
+        background: var(--paper);
+        box-shadow: 0 -1px 3px rgba(20, 20, 40, 0.08);
+        transition: transform 0.5s cubic-bezier(0.34, 1.3, 0.64, 1);
+      }
+      .fpaper::after {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border-radius: 5px;
+        background: var(--img1) center top / cover no-repeat;
+      }
+      .folder:hover .fpaper {
+        transform: translateY(-30%);
+      }
+      /* Case studies holds three Figma-style cards: a violet swatch, a
+         type specimen and a yellow swatch, fanned like the reference. */
+      .fsheet {
+        position: absolute;
+        top: 8%;
+        width: 34%;
+        aspect-ratio: 1;
+        border-radius: 10px;
+        border: 3px solid #fff;
+        box-shadow: 0 6px 12px -6px rgba(20, 20, 40, 0.35);
+        transform-origin: 50% 100%;
+        transition: transform 0.5s cubic-bezier(0.34, 1.3, 0.64, 1);
+      }
+      .fsheet-1 { left: 9%; background: #6d5cff; transform: rotate(-12deg); }
+      .fsheet-2 { left: 57%; background: #ffc93c; transform: rotate(11deg); }
+      .fsheet-3 {
+        left: 33%;
+        top: 4%;
+        display: grid;
+        place-items: center;
+        background: #eef3ff;
+        transform: rotate(-2deg);
+      }
+      .fsheet-3::after {
+        content: "Aa";
+        font-family: "Hanken Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 21px;
+        letter-spacing: -0.03em;
+        color: #1f3f8f;
+      }
+      .folder:hover .fsheet-1 { transform: translate(-8%, -14%) rotate(-17deg); }
+      .folder:hover .fsheet-2 { transform: translate(8%, -14%) rotate(16deg); }
+      .folder:hover .fsheet-3 { transform: translateY(-18%) rotate(-2deg); }
+      /* the front: jelly glass, measured off the reference */
+      .folder-front {
+        position: absolute;
+        inset: 0;
+        transform-origin: 50% 100%;
+        transition: transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+      }
+      .ff-shape {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: 30%;
+        border-radius: 13px;
+        border: 1.5px solid var(--rim);
+        /* Frosted glass, not paint: a light tint over a real blur. The
+           white paper behind bleeds through as the light top; the coloured
+           back panel behind the sides and bottom gives the saturated edge
+           glow. A soft white sheen sits on top. */
+        background:
+          linear-gradient(
+            180deg,
+            rgb(255 255 255 / var(--sheen)) 0%,
+            rgb(255 255 255 / calc(var(--sheen) * 0.18)) 62%,
+            rgb(255 255 255 / calc(var(--sheen) * 0.47)) 100%
+          ),
+          color-mix(in srgb, var(--c) var(--tint), transparent);
+        -webkit-backdrop-filter: blur(9px) saturate(1.5);
+        backdrop-filter: blur(9px) saturate(1.5);
+        box-shadow:
+          inset 0 2px 0 rgb(255 255 255 / calc(var(--sheen) * 1.75)),
+          inset 12px 0 16px -10px color-mix(in srgb, var(--c) 70%, transparent),
+          inset -12px 0 16px -10px color-mix(in srgb, var(--c) 70%, transparent),
+          inset 0 -2px 6px rgba(255, 255, 255, 0.18);
+      }
+      /* Case studies blue: deeper, saturated, with etched rules */
+      .folder[data-cat="cases"] .ff-shape {
+        background:
+          linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--c) 72%, #fff) 0%,
+            var(--c) 46%,
+            color-mix(in srgb, var(--c) 86%, #000) 100%
+          );
+        border-color: color-mix(in srgb, var(--c) 60%, #fff);
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.45),
+          inset 0 14px 22px rgba(255, 255, 255, 0.1);
+      }
+      /* two etched rules along the bottom of the front */
+      .folder[data-cat="cases"] .ff-shape::after,
+      .folder[data-cat="clientworks"] .ff-shape::after,
+      .folder[data-cat="wins"] .ff-shape::after {
+        content: "";
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        bottom: 7%;
+        height: 5px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        opacity: 0.85;
+      }
+      .folder:hover .folder-front {
+        transform: perspective(700px) rotateX(-6deg) scale(0.985);
+      }
+      /* the label, centred low on the front, as in the reference */
+      .ff-name {
+        position: absolute;
+        left: 5%;
+        right: 5%;
+        bottom: 17%;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-weight: 500;
+        font-size: 15px;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        text-align: center;
+        text-shadow: var(--ink-shadow);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* the big embossed quote mark on the Case studies front */
+      .ff-glyph {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 34%;
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 700;
+        font-size: 50px;
+        line-height: 0.8;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.8);
+        text-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.35),
+          0 -1px 0 rgba(10, 40, 160, 0.3);
+      }
+      /* Achievements: colourful butterflies circling the folder (built by
+         play.js after load). Each one: a flight path, a gentle bob, and
+         two wings that flap on the compositor. */
+      .wbf {
+        position: absolute;
+        width: 20px;
+        height: 18px;
+        z-index: 2;
+        pointer-events: none;
+        will-change: transform;
+      }
+      .wbf-bob {
+        position: absolute;
+        inset: 0;
+        animation: wbfBob 0.8s ease-in-out infinite;
+      }
+      .wbf svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .wbf-wl,
+      .wbf-wr {
+        transform-origin: 50% 50%;
+        animation: wbfFlap 0.18s ease-in-out infinite alternate;
+      }
+      /* play.js sets .is-still while the folder is off screen */
+      .folder.is-still .wbf,
+      .folder.is-still .wbf-bob,
+      .folder.is-still .wbf-wl,
+      .folder.is-still .wbf-wr {
+        animation-play-state: paused;
+      }
+      @keyframes wbfFlap { from { transform: scaleX(1); } to { transform: scaleX(0.2); } }
+      @keyframes wbfBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+      /* Paths are relative to the folder: each one swoops down past the
+         paper into the opening (behind the glass, top at 30%), then back
+         out above the tab, so they keep visiting the folder. */
+      .wbf-1 { left: 18%; top: 2%; animation: wbfA 6.5s ease-in-out infinite; }
+      .wbf-2 { left: 66%; top: -2%; animation: wbfB 7.5s ease-in-out -2.5s infinite; }
+      .wbf-3 { left: 44%; top: -8%; width: 15px; height: 13px; animation: wbfC 7s ease-in-out -4.5s infinite; }
+      .wbf-3 .wbf-wl, .wbf-3 .wbf-wr { animation-duration: 0.15s; }
+      @keyframes wbfA {
+        0%, 100% { transform: translate(0, -6px) rotate(-12deg); }
+        30% { transform: translate(14px, 30px) rotate(14deg); }
+        45% { transform: translate(22px, 40px) rotate(6deg); }
+        70% { transform: translate(32px, 6px) rotate(-10deg); }
+      }
+      @keyframes wbfB {
+        0%, 100% { transform: translate(0, 0) rotate(10deg); }
+        35% { transform: translate(-14px, 34px) rotate(-14deg); }
+        50% { transform: translate(-22px, 42px) rotate(-6deg); }
+        75% { transform: translate(-30px, 8px) rotate(12deg); }
+      }
+      @keyframes wbfC {
+        0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+        40% { transform: translate(8px, 44px) rotate(10deg); }
+        55% { transform: translate(2px, 50px) rotate(-4deg); }
+        80% { transform: translate(-14px, 14px) rotate(-12deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .folder,
+        .fpaper,
+        .fsheet,
+        .folder-front {
+          transition: none;
+        }
+        .folder:hover .folder-front,
+        .folder:hover .fpaper {
+          transform: none;
+        }
+        .folder:hover .fsheet-1 { transform: rotate(-12deg); }
+        .folder:hover .fsheet-2 { transform: rotate(11deg); }
+        .folder:hover .fsheet-3 { transform: rotate(-2deg); }
+        .wbf,
+        .wbf-bob,
+        .wbf-wl,
+        .wbf-wr { animation: none; }
+      }
+
+      /* ============ DRESS-UP DOLL (Creative mode) ============
+         Stands on the page's ground where the pixel trees are in Minimal
+         mode. Drawn on a 480x675 stage and scaled by --s, so the whole doll
+         is one CSS size. Built by play.js; hidden without JS. */
+      body.creative-mode .tree,
+      body.creative-mode .garden {
+        display: none;
+      }
+      .dz {
+        --s: 0.46;
+        --z: 1; /* the page's big-screen zoom, mirrored below */
+        position: absolute;
+        bottom: calc(36px * var(--z)); /* on the cars' ground line */
+        left: calc(50% + 196px);
+        z-index: 11;
+        width: calc(480px * var(--s));
+        height: calc(675px * var(--s));
+        contain: layout style; /* his changes never re-layout the page */
+      }
+      body:not(.creative-mode) .dz {
+        display: none;
+      }
+      /* Creative ends just under the footer: the doll and the cars share
+         one ground line 36px above the page end. */
+      body.creative-mode .page-shell {
+        padding-bottom: 36px;
+      }
+      .dz-stage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 480px;
+        height: 675px;
+        transform: scale(var(--s));
+        transform-origin: 0 0;
+      }
+      /* One die-cut sticker: a white outline around the whole doll and a
+         soft shadow under it. Nothing animates at rest, so the filter only
+         repaints when a piece changes. */
+      .dz-body {
+        position: absolute;
+        inset: 0;
+        filter:
+          drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff)
+          drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
+          drop-shadow(0 14px 18px rgba(20, 20, 40, 0.18));
+      }
+      .dz-body.is-spinning {
+        filter: drop-shadow(0 14px 18px rgba(20, 20, 40, 0.18));
+      }
+      .dz-ground {
+        position: absolute;
+        left: 50%;
+        bottom: 2px;
+        width: 260px;
+        height: 22px;
+        margin-left: -130px;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(20, 20, 40, 0.16), transparent);
+      }
+      .dz-part {
+        position: absolute;
+        display: block;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dz-part:focus-visible {
+        outline: 4px solid var(--accent);
+        outline-offset: 4px;
+        border-radius: 8px;
+      }
+      .dz-part.is-flip {
+        transform: scaleX(-1);
+      }
+      .dz-idle,
+      .dz-part img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .dz-part img {
+        -webkit-user-drag: none;
+        user-select: none;
+        pointer-events: none;
+      }
+      @media (max-width: 1100px) {
+        /* Not enough room beside the footer text: the doll stands at the
+           column's right edge, in the empty space beside the links and the
+           sound toggle, clear of the heading. */
+        .dz {
+          left: auto;
+          right: max(4vw, calc(50% - 300px));
+        }
+        body.creative-mode .creative-footer {
+          padding-bottom: 160px;
+        }
+      }
+      @media (max-width: 900px) {
+        .dz {
+          --s: 0.32;
+        }
+        body.creative-mode .creative-footer {
+          padding-bottom: 64px;
+        }
+        /* Keep the links out of the doll's column (154px doll + 8px air),
+           so it can stand right beside them at any width. */
+        .creative-footer .cf-links {
+          row-gap: 12px;
+          padding-right: 162px;
+        }
+      }
+      /* First-visit hint: a small blue pulse on the shirt, poked by a pointing
+         hand. It goes for good after the first tap (play.js remembers it). */
+      .dz-tap {
+        position: absolute;
+        left: 240px;
+        top: 255px;
+        z-index: 6;
+        width: 16px;
+        height: 16px;
+        margin: -8px 0 0 -8px;
+        border-radius: 50%;
+        background: var(--accent, #3b5bff);
+        box-shadow: 0 0 0 3px #fff;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      .dz-tap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: var(--accent, #3b5bff);
+        animation: dzTap 1.6s ease-out infinite;
+      }
+      .dz-hand {
+        position: absolute;
+        left: 0;
+        top: 9px;
+        width: 26px;
+        height: 30px;
+        overflow: visible;
+        fill: #fff;
+        stroke: #111;
+        stroke-width: 1.4;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+        animation: dzPoke 1.6s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+      }
+      .dz-tap.is-gone {
+        opacity: 0;
+        transform: scale(0.4);
+      }
+      @keyframes dzTap {
+        0%, 20% { transform: scale(1); opacity: 0; }
+        22% { opacity: 0.55; }
+        100% { transform: scale(3); opacity: 0; }
+      }
+      /* the finger presses in just as the ring starts to spread */
+      @keyframes dzPoke {
+        0%, 100% { transform: translate(5px, 6px); }
+        20% { transform: translate(0, 0) scale(0.94); }
+        34% { transform: translate(1px, 1px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dz-tap::after,
+        .dz-hand {
+          animation: none;
+        }
+      }
+      /* Shuffle: a blue button right after the footer's links */
+      .dz-shuffle {
+        position: relative;
+        z-index: 12;
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--accent, #3b5bff);
+        color: #fff;
+        cursor: pointer;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .dz-shuffle[hidden] {
+        display: none;
+      }
+      body:not(.creative-mode) .dz-shuffle {
+        display: none;
+      }
+      .dz-shuffle svg {
+        width: 15px;
+        height: 15px;
+      }
+      .dz-shuffle:hover { transform: rotate(-14deg) scale(1.08); }
+      .dz-shuffle:active { transform: scale(0.92); }
+      .dz-shuffle:focus-visible {
+        outline: 2px solid var(--accent, #3b5bff);
+        outline-offset: 3px;
+      }
       /* ============ CREATIVE FOOTER ============ */
       .creative-footer {
         margin-top: 88px;
@@ -1623,7 +2516,9 @@
         inset: 0;
         border-radius: 50%;
         background: rgba(34, 197, 94, 0.45);
-        animation: nowPulse 2s ease-out infinite;
+        /* a few pulses, then rest; script.js replays them when the
+           footer scrolls back into view */
+        animation: nowPulse 2s ease-out 4;
       }
       /* Ring expands via transform/opacity only (GPU)  no box-shadow paint. */
       @keyframes nowPulse {
@@ -1638,10 +2533,12 @@
         }
       }
       .cf-name {
+        /* two lines ("Let's build / something real."), so the doll has room */
+        max-width: 8em;
         margin: 12px 0 18px;
         font-family: "Bricolage Grotesque", sans-serif;
         font-weight: 700;
-        font-size: clamp(34px, 7vw, 72px);
+        font-size: clamp(32px, 6.4vw, 64px);
         letter-spacing: -0.03em;
         line-height: 1;
         color: var(--grey1);
@@ -1649,6 +2546,7 @@
       .cf-links {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: 20px;
       }
       .cf-links a {
@@ -1676,13 +2574,104 @@
         }
       }
 
-      .fv-videos {
-        margin-left: 0;
-        margin-right: 0;
-        padding-left: 0;
-        padding-right: 0;
-        margin-top: 4px;
+      /* Creative footer: the red jeep and a black pickup butt heads beside
+         two rocks. Pixel art at 2x on a 2px grid; one 3.2s loop, two rounds,
+         each car wins one. Transforms and opacity only, paused off screen. */
+      .cf-fight {
+        position: relative;
+        width: 220px;
+        height: 32px;
+        margin-top: 28px;
+        contain: layout style;
       }
+      .cf-fight svg {
+        position: absolute;
+        display: block;
+        shape-rendering: crispEdges;
+      }
+      .cff-rock { bottom: 0; }
+      .cff-rock-a { left: 0; width: 28px; height: 14px; }
+      .cff-rock-b { left: 22px; width: 18px; height: 10px; } /* leans on the big one */
+      .cff-car {
+        position: absolute;
+        bottom: 0;
+        height: 32px;
+        animation: 3.2s 5 both; /* five rounds, then rest; replayed on re-entry or hover */
+      }
+      .cff-car::after { /* contact shadow on the ground */
+        content: "";
+        position: absolute;
+        left: 6px;
+        right: 6px;
+        bottom: -2px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.14);
+      }
+      [data-theme="dark"] .cff-car::after { background: rgba(0, 0, 0, 0.45); }
+      .cff-red { left: 42px; width: 80px; animation-name: cffRed; }
+      .cff-black { left: 128px; width: 92px; animation-name: cffBlack; }
+      .cff-body {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 20px;
+        animation: cffJolt 3.2s 5;
+      }
+      .cff-wheel { top: 18px; width: 14px; height: 14px; }
+      .cff-red .cff-w1 { left: 12px; }
+      .cff-red .cff-w2 { left: 58px; }
+      .cff-black .cff-w1 { left: 10px; }
+      .cff-black .cff-w2 { left: 66px; }
+      .cff-spark {
+        left: 120px;
+        top: 4px;
+        width: 10px;
+        height: 10px;
+        opacity: 0;
+        animation: cffSpark 3.2s 5;
+      }
+      /* Rest gap is 6px; the bumpers touch when red - black = 6px.
+         Round one: red shoves, black is knocked 4px back. Round two: black
+         shoves, red is knocked 4px back. Both roll back to rest. */
+      @keyframes cffRed {
+        0%, 44%, 90%, 100% { transform: translateX(0); animation-timing-function: ease-in; }
+        13% { transform: translateX(3px); animation-timing-function: linear; }
+        16% { transform: translateX(5px); animation-timing-function: ease-out; }
+        26% { transform: translateX(2px); animation-timing-function: ease-in-out; }
+        58% { transform: translateX(3px); animation-timing-function: linear; }
+        61% { transform: translateX(1px); animation-timing-function: ease-out; }
+        71% { transform: translateX(-4px); animation-timing-function: ease-in-out; }
+      }
+      @keyframes cffBlack {
+        0%, 44%, 90%, 100% { transform: translateX(0); animation-timing-function: ease-in; }
+        13% { transform: translateX(-3px); animation-timing-function: linear; }
+        16% { transform: translateX(-1px); animation-timing-function: ease-out; }
+        26% { transform: translateX(4px); animation-timing-function: ease-in-out; }
+        58% { transform: translateX(-3px); animation-timing-function: linear; }
+        61% { transform: translateX(-5px); animation-timing-function: ease-out; }
+        71% { transform: translateX(2px); animation-timing-function: ease-in-out; }
+      }
+      /* the bodies jump one pixel on each hit, over the wheels */
+      @keyframes cffJolt {
+        0%, 12.9%, 18%, 57.9%, 63%, 100% { transform: translateY(0); }
+        13%, 15.9%, 58%, 60.9% { transform: translateY(-2px); }
+      }
+      @keyframes cffSpark {
+        0%, 12.9%, 20%, 57.9%, 65%, 100% { opacity: 0; transform: scale(0.6); }
+        13%, 58% { opacity: 1; transform: scale(1.15); }
+        16% { opacity: 0.9; transform: translateX(2px) scale(1); }
+        61% { opacity: 0.9; transform: translateX(-2px) scale(1); }
+      }
+      @media (max-width: 900px) {
+        .cf-fight { zoom: 0.8; margin-top: 22px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cff-car,
+        .cff-body,
+        .cff-spark { animation: none; }
+      }
+
       /* Achievement screenshots: landscape tiles inside the photo scroller */
       .shots-scroller img {
         width: 300px;
@@ -1690,13 +2679,78 @@
         object-fit: cover;
         object-position: center top;
       }
+      /* The intro as one sentence with inline product chips: an icon, the
+         name, and sometimes a tiny proof badge. */
       .ch-blurb {
-        margin-top: 14px;
-        max-width: 60ch;
+        margin-top: 40px;
+        max-width: 31.5em;
+        text-wrap: pretty; /* no lone last word */
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 15px;
+        font-size: 17px;
+        line-height: 1.62;
+        letter-spacing: -0.005em;
+        color: var(--grey1);
+      }
+      /* the same hairline pill as the Selected work tags, at sentence size */
+      .chip {
+        display: inline-block;
+        margin: 0 1px;
+        padding: 0 8px 0 3px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--wash1) 28%, var(--body-bg));
+        color: var(--grey1);
+        font-size: 0.88em;
         line-height: 1.5;
-        color: var(--grey2);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.18s ease, border-color 0.18s ease;
+      }
+      .chip img {
+        display: inline-block;
+        margin-right: 4px;
+        vertical-align: -2px;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 0 1px rgba(20, 20, 40, 0.06);
+      }
+      .chip svg {
+        display: inline-block;
+        margin-right: 4px;
+        vertical-align: -2px;
+        width: 15px;
+        height: 15px;
+        padding: 2px;
+        border-radius: 50%;
+        background: #20232a;
+      }
+      /* A little sticker of me waving, after my name. It stays still; same
+         white die-cut edge as the doll. */
+      .ch-wave {
+        display: inline-block;
+        width: 40px;
+        height: 33px;
+        margin: -14px 2px 0 6px;
+        vertical-align: -3px;
+        filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+          drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+          drop-shadow(0 3px 5px rgba(20, 20, 40, 0.18));
+      }
+      .chip svg.chip-next {
+        padding: 0;
+        border-radius: 50%;
+        background: none;
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--grey2) 45%, transparent);
+      }
+      a.chip:hover {
+        border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+        background: color-mix(in srgb, var(--accent) 8%, var(--body-bg));
+      }
+      .chip:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
       /* open-in-place views */
       .folders[hidden] {
@@ -1740,9 +2794,10 @@
         cursor: default;
       }
       .fv-card--nolink:hover {
-        transform: none;
         border-color: var(--surface-border, #e7e7ec);
-        box-shadow: none;
+      }
+      .fv-card--nolink:hover .fv-card-icon {
+        transform: none;
       }
       @keyframes fvIn {
         from {
@@ -1754,59 +2809,119 @@
           transform: none;
         }
       }
-      .fv-back {
+      /* An open folder is a page of its own: the hero and Selected work
+         step aside, leaving its cards and the footer. */
+      body.fv-open .creative-hero,
+      body.fv-open .sw {
+        display: none;
+      }
+      body.fv-open .folder-view {
+        margin-top: 56px; /* clear of the sun and clouds up top */
+      }
+      /* Back on the left, the next folder on the right */
+      .fv-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .fv-back,
+      .fv-next {
         -webkit-appearance: none;
         appearance: none;
-        border: none;
-        background: none;
-        cursor: pointer;
-        padding: 0;
-        font-family: "Hanken Grotesk", sans-serif;
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--grey3);
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        transition: color 0.18s ease;
+        gap: 7px;
+        height: 34px;
+        padding: 0 14px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--wash1) 28%, var(--body-bg));
+        cursor: pointer;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 13.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        color: var(--grey1);
       }
-      .fv-back:hover {
-        color: var(--accent);
+      .fv-next-label {
+        font-weight: 500;
+        color: var(--grey3);
+      }
+      .fv-back > span,
+      .fv-next > span:last-child {
+        display: inline-block;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @media (hover: hover) {
+        .fv-back:hover,
+        .fv-next:hover {
+          border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+          color: var(--accent);
+        }
+        .fv-back:hover > span { transform: translateX(-3px); }
+        .fv-next:hover > span:last-child { transform: translateX(3px); }
+      }
+      @media (max-width: 420px) {
+        .fv-next-label { display: none; }
+      }
+      .fv-back:focus-visible,
+      .fv-next:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
       .fv-head {
-        margin: 22px 0 24px;
+        margin: 28px 0 22px;
       }
       .fv-title {
         font-family: "Bricolage Grotesque", sans-serif;
         font-weight: 700;
-        font-size: 26px;
-        letter-spacing: -0.02em;
+        font-size: 30px;
+        letter-spacing: -0.025em;
         color: var(--grey1);
         outline: none;
       }
       .fv-desc {
-        margin-top: 7px;
-        font-size: 14px;
+        margin-top: 8px;
+        font-size: 14.5px;
+        line-height: 1.55;
         color: var(--grey2);
         max-width: 56ch;
       }
       .fv-grid {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
       }
-      /* A card paired with its own case-study link (kept grouped in the grid). */
+      /* A card paired with its own case-study link: the link rides on the
+         card's bottom-right corner as a pill. */
       .fv-card-group {
+        position: relative;
         display: flex;
         flex-direction: column;
         gap: 7px;
       }
-      .fv-case-study {
-        margin-top: 0;
-        padding-left: 4px;
+      .fv-card-group > .fv-case-study {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        z-index: 1;
+        margin: 0;
+        padding: 0 10px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--accent) 10%, var(--body-bg));
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .fv-card-group:has(> .fv-case-study) .fv-card-meta {
+        padding-right: 110px;
       }
       /* Sibling links that belong to one archive card (e.g. the four pages of
-         the desi series) sit under it, aligned with the case-study link. */
+         the desi series) sit under it. */
       .fv-card-group .os-links {
         margin-top: 0;
         padding-left: 4px;
@@ -1814,79 +2929,123 @@
         gap: 14px;
       }
       .fv-card {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 13px 15px;
-        border: 1px solid var(--surface-border, rgba(0, 0, 0, 0.08));
-        border-radius: 12px;
-        background: var(--chat-surface, #fafafa);
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: start;
+        gap: 14px;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--body-bg);
         text-decoration: none;
         transition:
-          transform 0.16s ease,
-          border-color 0.16s ease,
-          background 0.16s ease,
-          box-shadow 0.16s ease;
+          border-color 0.25s ease,
+          background-color 0.25s ease;
       }
-      .fv-card:hover {
-        transform: translateY(-2px);
-        border-color: color-mix(in srgb, var(--accent) 42%, transparent);
-        background: var(--chat-surface-hover, #fff);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      /* Hover is quiet: the card takes a faint wash, a hairline draws under
+         the name and the arrow turns to point out. Nothing lifts. */
+      @media (hover: hover) {
+        .fv-card:hover {
+          border-color: color-mix(in srgb, var(--grey1) 14%, transparent);
+          background-color: color-mix(in srgb, var(--wash1) 26%, var(--body-bg));
+        }
+        .fv-card:hover .fv-card-name {
+          background-size: 100% 1px;
+        }
       }
       .fv-card:active {
-        transform: scale(0.985);
+        transform: scale(0.99);
       }
       .fv-card-text {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 5px;
         min-width: 0;
-        flex: 1;
       }
       .fv-card-name {
-        font-family: "Bricolage Grotesque", sans-serif;
+        align-self: flex-start;
+        width: fit-content;
+        font-family: "Hanken Grotesk", sans-serif;
         font-weight: 600;
-        font-size: 14.5px;
+        font-size: 15.5px;
+        line-height: 1.35;
         color: var(--grey1);
+        background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+        transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .fv-card-desc {
-        font-size: 13px;
-        line-height: 1.4;
+        font-size: 13.5px;
+        line-height: 1.5;
         color: var(--grey2);
       }
+      /* "Agency · dev + design" as the same pills as Selected work's tags */
       .fv-card-meta {
-        margin-top: 3px;
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 10.5px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 6px;
+      }
+      .fv-card-meta > span {
+        padding: 0 7px 0.5px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--wash1) 28%, var(--body-bg));
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 11px;
+        line-height: 20px;
         letter-spacing: 0.02em;
-        color: var(--grey3);
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--grey2);
       }
       .fv-card-arrow {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
         color: var(--grey3);
-        flex-shrink: 0;
         transition:
-          color 0.16s ease,
-          transform 0.16s ease;
+          color 0.2s ease,
+          transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .fv-card:hover .fv-card-arrow {
-        color: var(--accent);
-        transform: translate(1px, -1px);
+      @media (hover: hover) {
+        .fv-card:hover .fv-card-arrow {
+          color: var(--grey1);
+          transform: rotate(-45deg);
+        }
+      }
+      /* phones: icon and arrow share the top row, the text runs full width
+         under them, and the case-study pill drops below the card */
+      @media (max-width: 600px) {
+        .fv-card {
+          row-gap: 12px;
+        }
+        .fv-card-text {
+          grid-column: 1 / -1;
+          grid-row: 2;
+        }
+        .fv-card-arrow {
+          grid-column: 3;
+          grid-row: 1;
+        }
+        .fv-card-group > .fv-case-study {
+          position: static;
+          align-self: flex-start;
+          margin-left: 2px;
+        }
+        .fv-card-group:has(> .fv-case-study) .fv-card-meta {
+          padding-right: 0;
+        }
       }
 
-      /* (Stack tech-badge styles removed with the Stack section.) */
-
-      /* Pixel birds' nest, a hero easter egg. The babies are the same
-         sparrow sprite (runner.png) shrunk down, so they read as its chicks. */
+      /* Pixel birds' nest, an easter egg on the GitHub heading. The babies
+         are the same sparrow sprite (runner.png) shrunk down, so they read
+         as its chicks. */
       .birds-nest {
         position: relative;
-        display: block; /* own its 84x46 box + reserve vertical space so the
-                           nest sits BELOW the blurb instead of overlapping it
-                           (it used to rely on the removed .ch-skills block) */
+        display: block;
         width: 84px;
         height: 46px;
-        margin: 46px 0 0 0;
       }
       .birds-nest > * {
         position: absolute;
@@ -1981,22 +3140,6 @@
       .folder-view .gold-mine {
         margin-top: 4px;
       }
-      .gm-head {
-        margin-bottom: 20px;
-      }
-      .gm-title {
-        font-family: "Bricolage Grotesque", sans-serif;
-        font-weight: 700;
-        font-size: 26px;
-        letter-spacing: -0.02em;
-        color: var(--grey1);
-      }
-      .gm-sub {
-        margin-top: 3px;
-        font-family: "Hanken Grotesk", sans-serif;
-        font-size: 13.5px;
-        color: var(--grey3);
-      }
       .gold-mine .chat {
         max-width: 460px;
       }
@@ -2088,6 +3231,7 @@
       .show-more-btn,
       .mode-btn,
       .fv-back,
+      .fv-next,
       .gh-link,
       .case-study-link {
         transition-property:
@@ -2101,64 +3245,32 @@
       .show-more-btn:active,
       .mode-btn:active,
       .fv-back:active,
+      .fv-next:active,
       .gh-link:active,
       .case-study-link:active {
         transform: scale(0.97);
       }
-      /* Compress the existing hover-lift on press instead of fighting it. */
-      .fv-card:active {
-        transform: translateY(-1px) scale(0.985);
-      }
       .folder:active {
-        transform: translateY(-4px) scale(0.99);
+        transform: scale(0.98);
       }
 
-      /* Don't leave hover-lifts stuck on touch devices (where :hover sticks
-         after a tap). Only fine-pointer devices keep the lift. */
+      /* Touch: :hover sticks after a tap, so the hover poses (front tipped,
+         paper raised) stay off there. */
       @media (hover: none) {
-        .folder:hover,
         .fv-card:hover,
-        .folder:hover .fsheet-1,
-        .folder:hover .fsheet-2,
-        .folder:hover .fsheet-3,
-        .folder:hover .folder-front {
+        .folder:hover .folder-front,
+        .folder:hover .fpaper {
           transform: none;
         }
-        /* a tap presses in; no lift under the finger */
-        .folder:active {
-          transform: scale(0.98);
-        }
+        .folder:hover .fsheet-1 { transform: rotate(-12deg); }
+        .folder:hover .fsheet-2 { transform: rotate(11deg); }
+        .folder:hover .fsheet-3 { transform: rotate(-2deg); }
       }
 
-      /* signature reveal: name letters + tagline animate in on Creative */
-      .ch-name > span {
-        overflow: hidden;
-        padding-bottom: 0.14em;
-        margin-bottom: -0.14em;
-      }
-      .rv-char {
-        display: inline-block;
-        transform: translateY(115%);
-        /* No will-change here: the rvUp animation promotes each letter while
-           it runs; permanent hints kept dozens of layers alive forever and
-           taxed every compositor commit. */
-      }
-      body.creative-mode .ch-name .rv-char {
-        animation: rvUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        animation-delay: calc(var(--i) * 0.035s);
-      }
-      body.creative-mode .ch-tag {
-        opacity: 0;
-        animation: rvFade 0.6s ease 0.5s forwards;
-      }
+      /* the intro sentence fades up on Creative */
       body.creative-mode .ch-blurb {
         opacity: 0;
-        animation: rvFade 0.6s ease 0.62s forwards;
-      }
-      @keyframes rvUp {
-        to {
-          transform: translateY(0);
-        }
+        animation: rvFade 0.6s ease 0.1s forwards;
       }
       @keyframes rvFade {
         from {
@@ -2171,8 +3283,6 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        body.creative-mode .ch-name .rv-char,
-        body.creative-mode .ch-tag,
         body.creative-mode .ch-blurb {
           animation: none;
           opacity: 1;
@@ -2208,19 +3318,20 @@
       /* favicon tile on each card */
       .fv-card-icon {
         flex-shrink: 0;
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
         display: grid;
         place-items: center;
         border-radius: 10px;
         background: #fff;
         border: 1px solid #ececf0;
         overflow: hidden;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .fv-card-icon img,
       .fv-card-icon svg {
-        width: 22px;
-        height: 22px;
+        width: 24px;
+        height: 24px;
         object-fit: contain;
         display: block;
       }
@@ -2251,17 +3362,21 @@
          centered so a full-width folder reads as a card, not a billboard. */
       @media (max-width: 600px) {
         .folders {
-          grid-template-columns: 1fr;
-          gap: 18px;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 0 6px;
         }
-        .folders .folder {
-          width: 100%;
-          max-width: 360px;
-          margin-inline: auto;
+        .folders > .folder:last-child:nth-child(3n + 1) {
+          grid-column: span 2;
+        }
+        .folders > .folder:last-child:nth-child(odd) {
+          grid-column: 2 / span 2;
+        }
+        .ff-name {
+          font-size: 14px;
         }
       }
 
-      /* Section mascots: a dog perched over Client works, a frog over Vibe coding */
+      /* Section mascots: a dog perched over Client works, a frog over Creative coding */
       .has-mascot { position: relative; }
       .section-mascot {
         position: absolute;
@@ -2307,17 +3422,28 @@
       html.is-scrolling .frog-eye,
       html.is-scrolling .frog-throat,
       html.is-scrolling .bn-worm,
+      /* !important: some sprite rules use the animation shorthand with a
+         higher specificity, which would quietly reset play-state to running */
       .anim-paused,
-      .anim-paused * {
-        animation-play-state: paused;
+      .anim-paused *,
+      .anim-paused::before,
+      .anim-paused::after,
+      .anim-paused *::before,
+      .anim-paused *::after {
+        animation-play-state: paused !important;
       }
 
       /* Scale the whole layout up on large desktops so the 540px column isn't
          lost in whitespace. zoom keeps proportions + line-length intact (vs just
          widening, which would make text lines too long to read comfortably). */
-      @media (min-width: 1600px) { .page-shell, .cloud, .tree, .theme-toggle { zoom: 1.15; } }
-      @media (min-width: 1920px) { .page-shell, .cloud, .tree, .theme-toggle { zoom: 1.3; } }
-      @media (min-width: 2560px) { .page-shell, .cloud, .tree, .theme-toggle { zoom: 1.55; } }
+      @media (min-width: 1600px) { .page-shell, .cloud, .tree, .theme-toggle, .tow, .garden > * { zoom: 1.15; } }
+      @media (min-width: 1920px) { .page-shell, .cloud, .tree, .theme-toggle, .tow, .garden > * { zoom: 1.3; } }
+      @media (min-width: 2560px) { .page-shell, .cloud, .tree, .theme-toggle, .tow, .garden > * { zoom: 1.55; } }
+      /* The doll is sized and placed in CSS px, so scale it with the page:
+         it then stands beside the footer text exactly as it does at 1440. */
+      @media (min-width: 1600px) { .dz { --z: 1.15; --s: calc(0.46 * 1.15); left: calc(50% + 196px * 1.15); } }
+      @media (min-width: 1920px) { .dz { --z: 1.3; --s: calc(0.46 * 1.3); left: calc(50% + 196px * 1.3); } }
+      @media (min-width: 2560px) { .dz { --z: 1.55; --s: calc(0.46 * 1.55); left: calc(50% + 196px * 1.55); } }
 
       /* Lenis smooth scroll  while active, it owns scrolling, so turn off the
          native smooth-scroll to avoid double-easing. (Reduced-motion users get
@@ -2370,24 +3496,6 @@
         background: color-mix(in srgb, var(--c) 24%, #17171c);
         box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
       }
-      /* Dark folders: the real fix is the SURFACE, not the sheen. In light
-         mode the card works via white surface + real shadows; in dark, black
-         shadows vanish and the 2.5% surface mix is invisible against the page,
-         so the card had no elevation cues at all (which is why any sheen value
-         looked wrong  it was the only "card" signal left). Dark elevation =
-         lighter surface: step the card up to a real surface tone and deepen
-         the drop-shadows so the sheet stack seats. Sheen stays quiet (8%). */
-      [data-theme="dark"] .folder {
-        --fcard: color-mix(in srgb, var(--grey1) 7.5%, var(--body-bg));
-        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45))
-          drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
-      }
-      /* No top-sheen in dark: the lifted surface carries the card now, and
-         any inset highlight reads as a separator line across the label. */
-      [data-theme="dark"] .folder-tabzone,
-      [data-theme="dark"] .folder-label {
-        box-shadow: none;
-      }
       /* Mode toggle, dark: inactive label steps up to grey2 so it reads as a
          tappable second option, not a disabled ghost. Active stays grey1. */
       [data-theme="dark"] .mode-btn:not(.is-active) {
@@ -2411,15 +3519,6 @@
         :root:not([data-theme="light"]) .badge:hover {
           background: color-mix(in srgb, var(--c) 24%, #17171c);
           box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
-        }
-        :root:not([data-theme="light"]) .folder {
-          --fcard: color-mix(in srgb, var(--grey1) 7.5%, var(--body-bg));
-          filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45))
-            drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
-        }
-        :root:not([data-theme="light"]) .folder-tabzone,
-        :root:not([data-theme="light"]) .folder-label {
-          box-shadow: none;
         }
         :root:not([data-theme="light"]) .mode-btn:not(.is-active) {
           color: var(--grey2);
@@ -2464,6 +3563,9 @@
           --gh-empty: #1e1e26;
           color-scheme: dark;
         }
+      }
+      [data-theme="light"] {
+        color-scheme: light;
       }
       [data-theme="dark"] {
         --body-bg: #0e0e12;
@@ -3259,4 +4361,9 @@
       .photo-scroller > * {
         content-visibility: auto;
         contain-intrinsic-size: auto 300px auto 250px;
+      }
+      /* Video tiles are 300x169; a 250px placeholder on off-screen ones
+         made the whole row taller and pushed the visible tiles down. */
+      .video-scroller > * {
+        contain-intrinsic-size: auto 300px auto 169px;
       }
