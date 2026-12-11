@@ -83,7 +83,8 @@
       var f = [closeBtn, prev, next, read];
       var at = f.indexOf(document.activeElement);
       if (e.shiftKey && at <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && at === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      // at -1: focus is on none of them (the image was clicked), so start over
+      else if (!e.shiftKey && (at === -1 || at === f.length - 1)) { e.preventDefault(); f[0].focus(); }
     }
   }
 

@@ -7,7 +7,8 @@
         opacity: 1;
       }
 
-      /* Hover preview image that follows the cursor */
+      /* Hover preview image that follows the cursor. Parked with the hidden
+         Open source section (its rows are the only ones with previews). */
       .hover-preview {
         position: fixed;
         top: 0;
@@ -61,7 +62,6 @@
       html,
       body {
         scrollbar-width: none; /* Firefox */
-        -ms-overflow-style: none; /* old Edge/IE */
       }
       /* The page-shell zoom scales the fixed top-gradient past the edge, so
          clip sideways. On <body> only: the browser hands <body>'s overflow to
@@ -168,9 +168,6 @@
           color 0.12s ease,
           transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
       }
-      .show-more-btn:active {
-        transform: scale(0.97);
-      }
       .show-more-btn:focus-visible {
         outline: 2px solid var(--focus-color);
         outline-offset: 3px;
@@ -187,6 +184,7 @@
         text-underline-offset: 3px;
         text-decoration-thickness: 1px;
       }
+      /* parked with the hidden Open source section, like .os-links */
       #opensource-list .project-body {
         gap: 12px;
       }
@@ -222,10 +220,10 @@
       }
 
       /* Pixel clouds (top-right). Their layer clips them at the screen edge:
-         the scroll drift carries them right, and as children of the page
-         itself they sit outside <body>'s sideways clip, so unclipped they
-         widened the page and let phones pan sideways. No z-index or
-         transform here, so the clouds keep their own place in the stack. */
+         the scroll drift carries them right, and unclipped they widened the
+         page. <body>'s clip only stops the page scrolling sideways; phones
+         still panned onto the extra width. No z-index or transform here,
+         so the clouds keep their own place in the stack. */
       .clouds {
         position: absolute;
         inset: 0;
@@ -254,12 +252,6 @@
         left: calc(50% + 168px);
         width: 64px;
         height: 36px;
-      }
-      @media (max-width: 900px) {
-        .cloud-1,
-        .cloud-2 {
-          display: none;
-        }
       }
 
       /* ============ TOW PLANE ============
@@ -437,7 +429,6 @@
         inset: 0;
         background: #000;
         opacity: 0;
-        will-change: opacity;
       }
       @keyframes towBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
       @keyframes towSag {
@@ -686,12 +677,6 @@
         width: 50px;
         height: 80px;
       }
-      @media (max-width: 900px) {
-        .tree-1,
-        .tree-2 {
-          display: none;
-        }
-      }
       /* A butterfly fluttering around the trees (Minimal only) */
       .garden > * {
         position: absolute;
@@ -728,7 +713,7 @@
         height: 30px;
         z-index: 11;
         transform-origin: 50% 100%;
-        animation: sfSway 4.5s ease-in-out infinite;
+        animation: sfSway 4.5s ease-in-out 8 both; /* then rests; replays when back in view */
       }
       .sunflower.is-nod { animation: sfNod 1s ease-in-out; }
       @keyframes sfSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
@@ -899,9 +884,6 @@
         background: var(--chat-surface-hover, #fafbfc);
         box-shadow: inset 0 0 0 1px var(--surface-border-hover, rgba(0, 0, 0, 0.18));
       }
-      .chat-btn:active {
-        transform: scale(0.98);
-      }
       .chat-btn svg {
         flex-shrink: 0;
       }
@@ -999,7 +981,6 @@
       }
       .cb-them + .cb-you,
       .cb-you + .cb-them,
-      .cb-you + .chat-panel,
       .chat-panel + .cb-you,
       .chat-panel + .cb-them {
         margin-top: 13px;
@@ -1010,6 +991,12 @@
         gap: 15px 34px;
         margin-top: 16px;
       }
+      /* four columns need 344px: on the narrowest phones go 3 by 2 */
+      @media (max-width: 374px) {
+        .contact-list {
+          grid-template-columns: repeat(3, max-content);
+        }
+      }
       .contact-item {
         display: block;
       }
@@ -1019,7 +1006,6 @@
       }
       @media (max-width: 900px) {
         .cloud-1 {
-          display: block;
           left: auto;
           right: 8px;
           top: 14px;
@@ -1027,7 +1013,6 @@
           height: 40px;
         }
         .cloud-2 {
-          display: block;
           left: auto;
           right: 64px;
           top: 48px;
@@ -1035,14 +1020,12 @@
           height: 26px;
         }
         .tree-1 {
-          display: block;
           left: auto;
           right: 8px;
           width: 54px;
           height: 86px;
         }
         .tree-2 {
-          display: block;
           left: auto;
           right: 48px;
           width: 38px;
@@ -1351,7 +1334,6 @@
       /* The sheet is tinted from --accent, so it reads as part of the cobalt
          grid rather than a neutral box, and follows the theme on its own. */
       .gh-activity {
-        --gh-sheet: #eef1ff;
         --gh-sheet: color-mix(in srgb, var(--accent) 8%, var(--body-bg, #fff));
       }
       .gh-body {
@@ -1794,7 +1776,7 @@
         color: var(--grey1);
       }
       .sw-title strong {
-        font-weight: 700;
+        font-weight: 600; /* Hanken is declared 400-600; 700 rendered as 600 anyway */
         color: var(--grey1);
         transition: color 0.18s ease;
       }
@@ -3354,8 +3336,7 @@
         overflow: hidden;
         transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
-      .fv-card-icon img,
-      .fv-card-icon svg {
+      .fv-card-icon img {
         width: 24px;
         height: 24px;
         object-fit: contain;
@@ -3481,14 +3462,8 @@
       html.lenis {
         scroll-behavior: auto !important;
       }
-      .lenis.lenis-smooth [data-lenis-prevent] {
-        overscroll-behavior: contain;
-      }
       .lenis.lenis-stopped {
         overflow: clip;
-      }
-      .lenis.lenis-smooth iframe {
-        pointer-events: none;
       }
 
       /* === RACE TRACK  pixel tortoise & hare on a top-down oval (canvas) === */
@@ -3565,7 +3540,6 @@
           --wash1: #2a2a32;
           --wash2: #1c1c22;
           --border: #2a2a32;
-          --border-rule: #2a2a32;
           --selection-color: #f0f0f0;
           --selection-bg: #2a2a3a;
           --focus-color: rgba(255, 255, 255, 0.5);
@@ -3587,7 +3561,7 @@
         }
       }
       [data-theme="light"] {
-        color-scheme: light;
+        color-scheme: light only;
       }
       [data-theme="dark"] {
         --body-bg: #0e0e12;
@@ -3598,7 +3572,6 @@
         --wash1: #2a2a32;
         --wash2: #1c1c22;
         --border: #2a2a32;
-        --border-rule: #2a2a32;
         --selection-color: #f0f0f0;
         --selection-bg: #2a2a3a;
         --focus-color: rgba(255, 255, 255, 0.5);

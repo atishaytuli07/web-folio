@@ -176,9 +176,10 @@ window.folioSound = (function () {
   // samples - is built while the browser is idle after this layer loads,
   // in small slices that stop as soon as the idle period runs out, so it
   // never blocks a frame or an input, even on a slow phone; and the first
-  // click doesn't pay for it. Made at 48 kHz; the AudioContext resamples if
-  // its own rate differs. A sound needed before its buffer is finished just
-  // completes it on the spot.
+  // click doesn't pay for it. Made at 48 kHz; buffer sources are resampled
+  // if the device runs at another rate, but the reverb must match it (see
+  // ensure()). A sound needed before its buffer is finished just completes
+  // it on the spot.
   var RATE = 48000, JOBS = {};
   function job(kind) {
     if (JOBS[kind]) return JOBS[kind];
@@ -248,15 +249,21 @@ window.folioSound = (function () {
       out.gain.value = 0.55;
       out.connect(comp);
       comp.connect(ctx.destination);
-      var v = raw("verb"), ir = ctx.createBuffer(2, v[0].length, RATE);
-      ir.getChannelData(0).set(v[0]);
-      ir.getChannelData(1).set(v[1]);
-      verb = ctx.createConvolver();
-      verb.buffer = ir;
-      var wet = ctx.createGain();
-      wet.gain.value = 0.35;
-      verb.connect(wet);
-      wet.connect(out);
+      // A convolver only takes a buffer at the device's own rate (a 44.1 kHz
+      // device threw here and lost its reverb). The tail is decaying noise,
+      // so the same samples at that rate just ring a touch longer or shorter.
+      try {
+        var v = raw("verb"), ir = ctx.createBuffer(2, v[0].length, ctx.sampleRate);
+        ir.getChannelData(0).set(v[0]);
+        ir.getChannelData(1).set(v[1]);
+        var cv = ctx.createConvolver();
+        cv.buffer = ir;
+        var wet = ctx.createGain();
+        wet.gain.value = 0.35;
+        cv.connect(wet);
+        wet.connect(out);
+        verb = cv;
+      } catch (e) {}
     }
     // "suspended" before the first gesture, "interrupted" after iOS locks
     // the phone or takes the audio session: try to resume either way.
@@ -307,7 +314,7 @@ window.folioSound = (function () {
       node = p;
     }
     node.connect(out);
-    if (o.send) {
+    if (o.send && verb) {
       var s = ctx.createGain();
       s.gain.value = o.send;
       node.connect(s);
@@ -1584,7 +1591,8 @@ window.folioSound = (function () {
 /* ----------------------------------------------------------------
    Minimal footer jeep (hidden in Creative): parked among the trees, it drives over to the
    sunflower (which nods hello), turns round and drives back, then
-   waits and goes again. One transform animation per trip; the wheel
+   waits and goes again: three rounds, then it rests until the footer
+   scrolls out of view and back in. One transform animation per trip; the wheel
    flicker and bump are CSS, on only while it moves. Every step waits
    while the jeep is off screen or hidden (Creative mode), so nothing
    runs that nobody can see.
@@ -1596,14 +1604,18 @@ window.folioSound = (function () {
   if (!jeep || !tree || !jeep.animate || !("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var flower = document.querySelector(".sunflower");
-  var visible = false, wake = null, trip = null, atTrees = false;
+  var visible = false, wake = null, leave = null, trip = null, atTrees = false, D = 0, rounds = 0;
   new IntersectionObserver(function (es) {
     visible = es[es.length - 1].isIntersecting;
     if (trip) { if (visible) trip.play(); else trip.pause(); }
     if (visible && wake) { var w = wake; wake = null; w(); }
+    if (!visible && leave) { var l = leave; leave = null; l(); }
   }).observe(jeep);
   function seen() {
     return visible ? Promise.resolve() : new Promise(function (r) { wake = r; });
+  }
+  function gone() {
+    return visible ? new Promise(function (r) { leave = r; }) : Promise.resolve();
   }
   function wait(ms) {
     return new Promise(function (r) { setTimeout(r, ms); }).then(seen);
@@ -1611,7 +1623,8 @@ window.folioSound = (function () {
   function place(x) { jeep.style.transform = "translateX(" + x + "px)"; }
   // Park it among the tree trunks: the distance from its stop by the
   // sunflower, in the jeep's own px (big and small screens zoom the
-  // scene, so measure rather than hard-code). Skipped while hidden.
+  // scene, so measure rather than hard-code). Kept in D, so a resize while
+  // it waits also moves where the next drive starts. Skipped while hidden.
   function parkAtTrees() {
     if (!jeep.getClientRects().length) return 0;
     place(0);
@@ -1622,6 +1635,7 @@ window.folioSound = (function () {
     place(d);
     atTrees = true;
     jeep.classList.add("is-ready");
+    D = d;
     return d;
   }
   function drive(from, to) {
@@ -1645,15 +1659,18 @@ window.folioSound = (function () {
     setTimeout(function () { flower.classList.remove("is-nod"); }, 1000);
   }
   function loop() {
-    var D;
     seen()
-      .then(function () { D = parkAtTrees(); return wait(2500); })
+      .then(function () { parkAtTrees(); return wait(2500); })
       .then(function () { return drive(D, 0); })
       .then(function () { nod(); return wait(1600); })
       .then(function () { jeep.classList.add("is-right"); return wait(500); })
       .then(function () { return drive(0, D); })
       .then(function () { return wait(600); })
-      .then(function () { jeep.classList.remove("is-right"); loop(); })
+      .then(function () {
+        jeep.classList.remove("is-right");
+        if (++rounds % 3) loop();
+        else gone().then(loop); // rest; seen() in loop waits for the comeback
+      })
       .catch(function () { // never let one bad step end the show
         if (trip) { trip.cancel(); trip = null; }
         jeep.classList.remove("is-driving", "is-right");

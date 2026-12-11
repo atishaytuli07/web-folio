@@ -203,6 +203,7 @@
 
   function render() {
     var items = visible();
+    if (io) io.disconnect(); // the old rows are about to go; the new ones are observed below
     list.innerHTML = items.map(rowHTML).join("");
 
     var rows = list.querySelectorAll(".row");

@@ -141,7 +141,7 @@
     return;
   // lerp-based smoothing: the scroll tracks input with a short per-frame
   // catch-up (0.1 = ~snappy but still smooth), instead of a fixed 1.15s glide
-  // that read as floaty. Exposed on window for future use (scrollTo etc.).
+  // that read as floaty. On window: the folder views and the gallery use it.
   var lenis = (window.lenis = new Lenis({ lerp: 0.1 }));
 
   // Lenis is driven only while it is actually gliding. Its stock autoRaf
@@ -262,8 +262,9 @@
   )
     return;
 
-  // Wiring ~30 items + building the preview node isn't needed for first
-  // paint; defer it off the entrance animation's critical path.
+  // Only the open-source rows carry previews, and that section is hidden
+  // for now, so this finds nothing until it's back. Wiring them isn't
+  // needed for first paint either: defer it off the critical path.
   const idle = window.requestIdleCallback || function (f) { setTimeout(f, 80); };
   idle(init);
 
@@ -578,11 +579,14 @@
     return window.innerWidth + 150; // -70px start to 100vw+80px end
   }
 
+  // Where it is, worked out from the clock: the glide is linear, so no
+  // getComputedStyle (that forced a style recalc as every scroll began).
+  // The animation runs on the document timeline, so read that clock.
+  const tl = document.timeline;
+  function now() { return (tl && tl.currentTime) || performance.now(); }
+  let x = -70, t0 = 0, dur = 1, w = 1;
   function currentX() {
-    const m = getComputedStyle(bird).transform;
-    if (!m || m === "none") return -70;
-    const parts = m.split(",");
-    return parseFloat(parts[4]) || -70;
+    return -70 + (((now() - t0) % dur) / dur) * w;
   }
 
   function startFly() {
@@ -591,10 +595,12 @@
     bird.classList.remove("is-sitting");
     lift.classList.add("is-up");
     sprite.classList.add("is-flying");
-    const dur = span() / SPEED;
-    const x = currentX();
+    w = span();
+    dur = w / SPEED;
+    const into = Math.min(Math.max((x + 70) / w, 0), 1) * dur;
+    t0 = now() - into;
     bird.style.setProperty("--glide-dur", dur + "ms");
-    bird.style.animationDelay = (-((x + 70) / span()) * dur).toFixed(0) + "ms";
+    bird.style.animationDelay = (-into).toFixed(0) + "ms";
     bird.style.transform = "";
     bird.classList.add("is-gliding");
     laps = 0;
@@ -605,7 +611,8 @@
     flying = false;
     // Freeze in place: pin the animated position as an inline transform
     // before removing the animation, so the bird doesn't snap back.
-    bird.style.transform = "translate3d(" + currentX() + "px,0,0)";
+    x = currentX();
+    bird.style.transform = "translate3d(" + x + "px,0,0)";
     bird.classList.remove("is-gliding");
     lift.classList.remove("is-up");
     sprite.classList.remove("is-flying");
@@ -1248,7 +1255,8 @@
       pending = null;
       apply(mode);
       requestAnimationFrame(function () {
-        shell.classList.remove("is-switching");
+        // a click in between has started a new fade: leave it be
+        if (!pending) shell.classList.remove("is-switching");
       });
     }, 250);
   }
@@ -1336,6 +1344,9 @@
       // showFolders but must not focus a folder that's about to hide.
       if (lastFolder) {
         if (window.lenis) {
+          // Lenis re-measures the page on a 250ms debounce; without this its
+          // limit is still the short folder view's, and the scroll is cut off.
+          window.lenis.resize();
           const r = lastFolder.getBoundingClientRect();
           window.lenis.scrollTo(window.scrollY + r.top - (window.innerHeight - r.height) / 2, { immediate: true, force: true });
         } else lastFolder.scrollIntoView({ block: "center", behavior: "instant" });
@@ -1382,7 +1393,8 @@
 
 /* ----------------------------------------------------------------
    Decorative loops (dog, frog, birds' nest, footer butterfly, clock
-   colon, sunflower, jeep, the footer status dot, the doll's tap hint)
+   colon, sunflower, jeep, the footer status dot, the doll's tap hint,
+   the car fight, the mono folder-card icons)
    pause their CSS animations while off-screen.
    Several animate SVG internals, which run on the main thread every
    frame: no reason to pay that for pixels nobody can see.
@@ -1578,7 +1590,7 @@
   var ctx = canvas.getContext("2d");
   var bg = document.createElement("canvas");
   var bgc = bg.getContext("2d");
-  var W = 0, H = 0, dpr = 1, geom = {}, SC = 1.4, raf = null, running = false, lastDraw = 0;
+  var W = 0, H = 0, dpr = 1, geom = {}, SC = 1.4, raf = null, running = false, tick = 0;
   var SPEED = 0.045, seed = 1;
   var reduce =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1776,15 +1788,15 @@
       }
     }
   }
+  // ~30fps: the racers crawl (22s/lap), so 30 looks identical to 60. A
+  // timer between draws, so the page isn't woken 60 times a second only to
+  // skip every other frame.
   function frame(t) {
+    raf = null;
     if (!running) return;
-    raf = requestAnimationFrame(frame);
-    // Cap to ~30fps: the racers crawl (22s/lap), so 30 looks identical to 60
-    // and halves the per-frame blit + fill work while the track is on screen.
-    if (t - lastDraw < 32) return;
-    lastDraw = t;
     var sec = t / 1000, ph = (sec * SPEED) % 1;
     draw(ph, rabT(ph), sec, isNapPhase(ph));
+    tick = setTimeout(function () { if (running) raf = requestAnimationFrame(frame); }, 25);
   }
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1812,7 +1824,7 @@
   // state  hence napping is passed explicitly rather than derived.
   function staticFrame() { draw(0.86, NAP_SPOT, 0.4, true); }
   function start() { if (reduce || running || W <= 0) return; running = true; raf = requestAnimationFrame(frame); }
-  function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = null; }
+  function stop() { running = false; clearTimeout(tick); if (raf) cancelAnimationFrame(raf); raf = null; }
 
   // Paint the offscreen field/track buffer (~8k fillRects) only when it's not
   // already sized to the element. First call builds; later calls are no-ops
@@ -1869,7 +1881,15 @@
   var rz = null;
   window.addEventListener(
     "resize",
-    function () { if (rz) clearTimeout(rz); rz = setTimeout(function () { resize(); if (!running) staticFrame(); }, 160); },
+    function () {
+      if (rz) clearTimeout(rz);
+      rz = setTimeout(function () {
+        // phones fire resize as the URL bar slides; the track keeps its size
+        if (wrap.clientWidth === W && wrap.clientHeight === H && Math.min(window.devicePixelRatio || 1, 1.5) === dpr) return;
+        resize();
+        if (!running) staticFrame();
+      }, 160);
+    },
     { passive: true }
   );
 })();
