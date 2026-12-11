@@ -31,6 +31,7 @@
   document.body.appendChild(root);
 
   var card = root.querySelector(".cg-card");
+  var stage = root.querySelector(".cg-stage");
   var img = root.querySelector(".cg-img");
   var count = root.querySelector(".cg-count");
   var read = root.querySelector(".cg-read");
@@ -42,6 +43,20 @@
 
   function src(k, n) {
     return "./images/case-studies/" + k + "/" + CASES[k].slides[n][0];
+  }
+  // A transparent pixel: an <img> with no src draws the browser's grey
+  // "missing image" border over the shimmer.
+  var BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  var shown = false; // has this opening put a real picture up yet?
+  function hold(s) {
+    var box = stage.getBoundingClientRect(), cs = getComputedStyle(card);
+    var pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.borderLeftWidth) || 0);
+    var k = Math.min(1, (box.width - 2 * pad) / s[1], (box.height - 2 * pad) / s[2]);
+    img.src = BLANK;
+    img.style.width = Math.round(s[1] * k) + "px";
+    img.style.height = Math.round(s[2] * k) + "px";
+    img.classList.add("is-loading");
+    count.textContent = i + 1 + " / " + CASES[cur].slides.length;
   }
   function warm(n) {
     if (!cur) return;
@@ -56,8 +71,14 @@
     var s = c.slides[i], t = ++token;
     var pre = new Image();
     pre.src = src(cur, i);
+    // The first picture has nothing to stay on screen while it decodes:
+    // hold its final size with the loading shimmer instead of a blank card.
+    if (!shown) hold(s);
     var swap = function () {
       if (t !== token) return;
+      shown = true;
+      img.style.width = img.style.height = "";
+      img.classList.remove("is-loading");
       img.width = s[1];
       img.height = s[2];
       img.src = pre.src;
@@ -92,8 +113,10 @@
   function open(k, from) {
     var c = CASES[k];
     if (!c) return false;
-    // A reopen inside close()'s 220ms fade must not be hidden by it.
+    // A reopen inside close()'s 220ms fade must not be hidden by it, nor
+    // show the last case's picture: start from the placeholder.
     clearTimeout(closeT);
+    shown = false;
     cur = k;
     opener = from || null;
     root.setAttribute("aria-label", c.title + " case study");
@@ -126,7 +149,7 @@
   closeBtn.addEventListener("click", close);
   root.querySelector(".cg-backdrop").addEventListener("click", close);
   // the empty space around the card closes too, like the backdrop
-  root.querySelector(".cg-stage").addEventListener("click", function (e) {
+  stage.addEventListener("click", function (e) {
     if (e.target === e.currentTarget) close();
   });
 

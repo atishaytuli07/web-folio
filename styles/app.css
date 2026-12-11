@@ -1759,6 +1759,23 @@
       .sw-card:hover .sw-frame {
         transform: translateY(-4px);
       }
+      /* the product's demo, played in the bezel on hover (script.js), over
+         the screenshot; it fades in only once it's really playing */
+      .sw-vid {
+        position: absolute;
+        inset: 4px;
+        width: calc(100% - 8px);
+        height: calc(100% - 8px);
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 8px;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+      }
+      .sw-card.is-playing .sw-vid {
+        opacity: 1;
+      }
       @media (prefers-reduced-motion: reduce) {
         .sw-bg,
         .sw-frame,
@@ -1879,8 +1896,8 @@
           font-size: 16px;
         }
         .creative-hero .ch-blurb {
-          font-size: 16px;
-          line-height: 1.6;
+          font-size: 14px;
+          line-height: 1.65;
         }
       }
 
@@ -1917,7 +1934,7 @@
            front runs from ~75% white at the top to the pure colour near the
            bottom, the sides glow saturated, and both panels carry a light
            rim. */
-        /* default: neutral frosted glass. Only three folders get colour
+        /* default: neutral frosted glass. Only two folders get colour
            (below), so they stand out. */
         --c: #c9ccd4;
         --tint: 18%;
@@ -1944,11 +1961,9 @@
         text-decoration: none;
         transition: transform 0.28s cubic-bezier(0.34, 1.2, 0.64, 1);
       }
-      /* the three highlights: Case studies (deep blue), Products (blue),
-         Achievements (gold) */
+      /* the two highlights: Case studies (deep blue) and Products (blue) */
       .folder[data-cat="cases"],
-      .folder[data-cat="products"],
-      .folder[data-cat="wins"] {
+      .folder[data-cat="products"] {
         --tint: 46%;
         --rim: color-mix(in srgb, var(--c) 45%, #fff);
         --ink: #fff;
@@ -1957,7 +1972,6 @@
       }
       .folder[data-cat="cases"] { --c: #2f74ff; }
       .folder[data-cat="products"] { --c: #4f95f6; }
-      .folder[data-cat="wins"] { --c: #f0ad1c; }
       /* Dark: deeper colours, a dimmed paper behind the glass and half
          the sheen, so nothing glares; neutrals turn graphite. */
       [data-theme="dark"] .folder {
@@ -1970,15 +1984,13 @@
         --line: rgba(255, 255, 255, 0.1);
       }
       [data-theme="dark"] .folder[data-cat="cases"],
-      [data-theme="dark"] .folder[data-cat="products"],
-      [data-theme="dark"] .folder[data-cat="wins"] {
+      [data-theme="dark"] .folder[data-cat="products"] {
         --tint: 46%;
         --rim: color-mix(in srgb, var(--c) 70%, #fff);
         --ink: #fff;
       }
       [data-theme="dark"] .folder[data-cat="cases"] { --c: #2a50c2; }
       [data-theme="dark"] .folder[data-cat="products"] { --c: #3a68b0; }
-      [data-theme="dark"] .folder[data-cat="wins"] { --c: #ad8420; }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) .folder {
           --c: #45474f;
@@ -1990,15 +2002,13 @@
           --line: rgba(255, 255, 255, 0.1);
         }
         :root:not([data-theme="light"]) .folder[data-cat="cases"],
-        :root:not([data-theme="light"]) .folder[data-cat="products"],
-        :root:not([data-theme="light"]) .folder[data-cat="wins"] {
+        :root:not([data-theme="light"]) .folder[data-cat="products"] {
           --tint: 46%;
           --rim: color-mix(in srgb, var(--c) 70%, #fff);
           --ink: #fff;
         }
         :root:not([data-theme="light"]) .folder[data-cat="cases"] { --c: #2a50c2; }
         :root:not([data-theme="light"]) .folder[data-cat="products"] { --c: #3a68b0; }
-        :root:not([data-theme="light"]) .folder[data-cat="wins"] { --c: #ad8420; }
       }
       .folder:focus-visible {
         outline: 2px solid var(--accent);
@@ -2695,14 +2705,14 @@
          name, and sometimes a tiny proof badge. */
       .ch-blurb {
         margin-top: 40px;
-        max-width: 31.5em;
+        max-width: 535px; /* the column's width, whatever the text size */
         /* plain wrapping: Safari's "pretty" evens out every line, and with
            the no-break chips it left them all well short of the edge. The
            last two words are joined in the HTML so none sits alone. */
         text-wrap: wrap;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 17px;
-        line-height: 1.62;
+        font-size: 15px;
+        line-height: 1.7;
         letter-spacing: -0.005em;
         color: var(--grey1);
       }
@@ -2710,7 +2720,7 @@
       .chip {
         display: inline-block;
         margin: 0 1px;
-        padding: 0 8px 0 3px;
+        padding: 0 0.55em 0 0.2em;
         border: 1px solid var(--border);
         border-radius: 999px;
         background: color-mix(in srgb, var(--wash1) 28%, var(--body-bg));
@@ -2721,23 +2731,24 @@
         white-space: nowrap;
         transition: background-color 0.18s ease, border-color 0.18s ease;
       }
+      /* icon sizes in em: they scale with the sentence, as one line of type */
       .chip img {
         display: inline-block;
-        margin-right: 4px;
-        vertical-align: -2px;
-        width: 15px;
-        height: 15px;
+        margin-right: 0.27em;
+        vertical-align: -0.14em;
+        width: 1em;
+        height: 1em;
         border-radius: 50%;
         background: #fff;
         box-shadow: 0 0 0 1px rgba(20, 20, 40, 0.06);
       }
       .chip svg {
         display: inline-block;
-        margin-right: 4px;
-        vertical-align: -2px;
-        width: 15px;
-        height: 15px;
-        padding: 2px;
+        margin-right: 0.27em;
+        vertical-align: -0.14em;
+        width: 1em;
+        height: 1em;
+        padding: 0.13em;
         border-radius: 50%;
         background: #20232a;
       }
@@ -2745,10 +2756,10 @@
          white die-cut edge as the doll. */
       .ch-wave {
         display: inline-block;
-        width: 40px;
-        height: 33px;
-        margin: -14px 2px 0 6px;
-        vertical-align: -3px;
+        width: 2.35em; /* 40px at the old 17px; scales with the sentence */
+        height: 1.94em;
+        margin: -0.82em 0.12em 0 0.35em;
+        vertical-align: -0.18em;
         filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
           drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
           drop-shadow(0 3px 5px rgba(20, 20, 40, 0.18));
@@ -4357,4 +4368,41 @@
          made the whole row taller and pushed the visible tiles down. */
       .video-scroller > * {
         contain-intrinsic-size: auto 300px auto 169px;
+      }
+
+      /* ============ LOADING SHIMMER ============
+         While a screenshot, photo or video poster is on its way, the box it
+         will fill shows a soft band of light sweeping across. script.js sets
+         .is-loading only while the box is on screen and drops it the moment
+         the picture lands. Cut-outs and icons never get it: a box behind a
+         transparent picture would show. Last in the file, so it outranks
+         the tiles' own backgrounds. */
+      img.is-loading,
+      video.is-loading {
+        --sweep: rgba(255, 255, 255, 0.75); /* lighter than the base */
+        background-color: var(--wash2);
+        background-image: linear-gradient(100deg, transparent 30%, var(--sweep) 50%, transparent 70%);
+        background-size: 220% 100%;
+        background-repeat: no-repeat;
+        animation: loadSweep 1.4s ease-in-out infinite;
+      }
+      [data-theme="dark"] img.is-loading,
+      [data-theme="dark"] video.is-loading {
+        --sweep: rgba(255, 255, 255, 0.05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) img.is-loading,
+        :root:not([data-theme="light"]) video.is-loading {
+          --sweep: rgba(255, 255, 255, 0.05);
+        }
+      }
+      @keyframes loadSweep {
+        from { background-position: 100% 0; }
+        to { background-position: 0 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        img.is-loading,
+        video.is-loading {
+          animation: none;
+        }
       }

@@ -1123,17 +1123,17 @@ window.folioSound = (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DIR = "./images/dressup/";
   // [width, height] on the 480px stage; arms add the shoulder point (0-1).
-  var SZ = {"face-smile":[90,150],"face-wink":[85,143],"face-glasses":[85,143],"face-hearteyes":[90,150],"face-dizzy":[95,143],"face-hearts":[91,150],"top-tee-black":[260,253],"top-hoodie-charcoal":[199,303],"top-denim-blue":[164,245],"top-bomber":[177,290],"top-blazer":[179,304],"top-tee-red":[260,251],"pants-jeans-baggy":[120,280],"pants-jeans-light":[119,280],"pants-jeans-black":[100,280],"pants-jeans-grey":[139,280],"pants-track":[142,280],"pants-trousers":[102,280],"shoe-nike":[120,53],"shoe-boots":[120,70],"shoe-oxford":[120,46],"shoe-slides":[120,41],"shoe-spikes":[120,56],"shoe-wrogn":[120,37],"arm-reach":[114,156,0.908,0.06],"arm-phone":[93,127,0.72,0.06],"arm-wave":[59,94,0.93,0.478],"arm-gun":[53,250,0.7,-0.12],"arm-gun-tee":[53,220,0.79,-0.15],"arm-relaxed":[46,186,0.911,0.04],"arm-thumbs":[62,89,0.93,0.441],"arm-peace":[56,93,0.93,0.475],"arm-hip":[86,124,0.584,0.04],"top-tee-corporate":[248,269],"top-tank-blue":[179,317]};
+  var SZ = {"face-smile":[90,150],"face-wink":[85,143],"face-glasses":[85,143],"face-hearteyes":[90,150],"face-dizzy":[95,143],"face-hearts":[91,150],"top-tee-black":[260,253],"top-hoodie-charcoal":[199,303],"top-denim-blue":[164,245],"top-bomber":[177,290],"top-blazer":[179,304],"top-tee-red":[260,251],"pants-jeans-baggy":[120,280],"pants-jeans-light":[119,280],"pants-jeans-black":[100,280],"pants-jeans-grey":[139,280],"pants-track":[142,280],"pants-trousers":[102,280],"shoe-nike":[120,53],"shoe-boots":[120,70],"shoe-oxford":[120,46],"shoe-slides":[120,41],"shoe-spikes":[120,56],"shoe-wrogn":[120,37],"arm-reach":[114,156,0.908,0.06],"arm-wave":[59,94,0.93,0.478],"arm-gun":[53,250,0.7,-0.12],"arm-gun-tee":[53,220,0.79,-0.15],"arm-relaxed":[46,186,0.911,0.04],"arm-thumbs":[62,89,0.93,0.441],"arm-peace":[56,93,0.93,0.475],"arm-hip":[86,124,0.584,0.04],"top-tee-corporate":[248,269],"top-tank-blue":[179,317]};
   var SET = {
     face: ["smile", "wink", "glasses", "hearteyes", "dizzy", "hearts"],
     top: ["tee-black", "hoodie-charcoal", "denim-blue", "bomber", "blazer", "tee-red", "tank-blue", "tee-corporate"],
     pants: ["jeans-baggy", "jeans-light", "jeans-black", "jeans-grey", "track", "trousers"],
     shoe: ["nike", "boots", "oxford", "slides", "spikes", "wrogn"],
-    arm: ["reach", "phone", "relaxed", "wave", "thumbs", "peace", "hip", "gun"]
+    arm: ["reach", "relaxed", "wave", "thumbs", "peace", "hip", "gun"]
   };
   var K = { face: 1.12, top: 1, pants: 1.18, shoe: 0.86, arm: 1.32 };
   // a few pieces were cut smaller than the rest
-  var KX = { "arm-phone": 1.45, "arm-relaxed": 1.32, "arm-wave": 1.22, "arm-thumbs": 1.25, "arm-peace": 1.25,
+  var KX = { "arm-relaxed": 1.32, "arm-wave": 1.22, "arm-thumbs": 1.25, "arm-peace": 1.25,
     // and three tops came out a touch too bulky
     "top-tank-blue": 0.94, "top-hoodie-charcoal": 0.94, "top-blazer": 0.94, "arm-gun-tee": 1.06 };
   // tilt (deg) around the shoulder for poses drawn hanging straight down;
@@ -1283,13 +1283,13 @@ window.folioSound = (function () {
   // of shoes, arms that suit it, and a face for the mood.
   var LOOKS = [
     { face: "smile", top: "tee-black", pants: "jeans-baggy", shoe: "nike", armL: "reach", armR: "reach" },
-    { face: "dizzy", top: "hoodie-charcoal", pants: "track", shoe: "slides", armL: "phone", armR: "phone" },
+    { face: "dizzy", top: "hoodie-charcoal", pants: "track", shoe: "slides", armL: "hip", armR: "relaxed" },
     { face: "wink", top: "denim-blue", pants: "jeans-light", shoe: "boots", armL: "relaxed", armR: "wave" },
     { face: "hearteyes", top: "bomber", pants: "jeans-black", shoe: "nike", armL: "thumbs", armR: "peace" },
-    { face: "glasses", top: "blazer", pants: "trousers", shoe: "oxford", armL: "reach", armR: "phone" },
+    { face: "glasses", top: "blazer", pants: "trousers", shoe: "oxford", armL: "reach", armR: "wave" },
     { face: "hearts", top: "tee-red", pants: "jeans-grey", shoe: "wrogn", armL: "reach", armR: "reach" },
     { face: "wink", top: "tank-blue", pants: "jeans-light", shoe: "slides", armL: "relaxed", armR: "peace" },
-    { face: "glasses", top: "tee-corporate", pants: "jeans-black", shoe: "nike", armL: "relaxed", armR: "phone" }
+    { face: "glasses", top: "tee-corporate", pants: "jeans-black", shoe: "nike", armL: "relaxed", armR: "thumbs" }
   ];
   var lastLook = 0;
   function pick(look, slot) {

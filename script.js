@@ -715,6 +715,105 @@
 })();
 
 /* ----------------------------------------------------------------
+   Loading shimmer: until a screenshot, photo or video poster arrives,
+   its box shows a soft sweep of light (CSS: img/video.is-loading). On
+   only while the box is on screen, since an animation off screen still
+   costs every frame, and off the moment the picture lands. Cut-outs and
+   icons are skipped: a box behind a transparent picture would show.
+   The video tiles and the case-study gallery call it too.
+---------------------------------------------------------------- */
+(function () {
+  "use strict";
+  if (!("IntersectionObserver" in window)) return;
+  const waiting = new Set();
+  const io = new IntersectionObserver(function (entries) {
+    for (let i = 0; i < entries.length; i++) {
+      const el = entries[i].target;
+      if (waiting.has(el)) el.classList.toggle("is-loading", entries[i].isIntersecting);
+    }
+  });
+  function done(el) {
+    waiting.delete(el);
+    io.unobserve(el);
+    el.classList.remove("is-loading");
+  }
+  function watch(el) {
+    waiting.add(el);
+    io.observe(el);
+  }
+  window.folioLoading = { watch: watch, done: done };
+  Array.prototype.forEach.call(document.querySelectorAll(".sw-bg, .sw-shot, .shots-scroller img"), function (img) {
+    if (img.complete) return; // loaded, or already failed: either way, no shimmer
+    watch(img);
+    const end = function () { done(img); };
+    img.addEventListener("load", end, { once: true });
+    img.addEventListener("error", end, { once: true });
+  });
+})();
+
+/* ----------------------------------------------------------------
+   Selected work demos: a card whose frame has data-video plays that
+   demo in its glass bezel while pointed at or focused. Hover devices
+   only, never for reduced motion, and nothing downloads until the
+   pointer first reaches the card; the screenshot stays underneath until
+   the video is really playing, so there's never a blank frame.
+---------------------------------------------------------------- */
+(function () {
+  "use strict";
+  if (
+    !window.matchMedia ||
+    !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    return;
+  Array.prototype.forEach.call(document.querySelectorAll(".sw-frame[data-video]"), function (frame) {
+    const card = frame.closest(".sw-card");
+    if (!card) return;
+    let vid = null, on = false, intent = 0;
+    function make() {
+      vid = document.createElement("video");
+      vid.className = "sw-vid";
+      vid.muted = true; // before src, or autoplay rules refuse it
+      vid.setAttribute("muted", "");
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.setAttribute("aria-hidden", "true");
+      vid.src = frame.getAttribute("data-video");
+      vid.addEventListener("playing", function () {
+        if (on) card.classList.add("is-playing");
+      });
+      frame.appendChild(vid);
+    }
+    function play() {
+      on = true;
+      if (!vid) make();
+      const p = vid.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    // A short pause first: cards scrolling under a resting mouse also get
+    // pointerenter, and shouldn't each start a download.
+    function start() {
+      clearTimeout(intent);
+      intent = setTimeout(play, 140);
+    }
+    function stop() {
+      clearTimeout(intent);
+      on = false;
+      card.classList.remove("is-playing");
+      if (vid) vid.pause();
+    }
+    card.addEventListener("pointerenter", start);
+    card.addEventListener("pointerleave", stop);
+    // keyboard focus only: a click focuses the link too, and coming back
+    // from the tab it opened would otherwise start the demo by itself
+    card.addEventListener("focus", function () {
+      if (card.matches(":focus-visible")) start();
+    });
+    card.addEventListener("blur", stop);
+  });
+})();
+
+/* ----------------------------------------------------------------
    Creative-coding video tiles: play muted and inline (needed for
    reliable autoplay), pause off-screen, and honour reduced motion.
 ---------------------------------------------------------------- */
@@ -732,6 +831,16 @@
       if (v.dataset.poster) {
         v.poster = v.dataset.poster;
         v.removeAttribute("data-poster");
+        // black until the poster lands: shimmer instead (same URL, so the
+        // browser fetches it once)
+        if (window.folioLoading) {
+          window.folioLoading.watch(v);
+          const pic = new Image();
+          const end = function () { window.folioLoading.done(v); };
+          pic.onload = pic.onerror = end;
+          pic.src = v.poster;
+          v.addEventListener("loadeddata", end, { once: true }); // or it's already playing
+        }
       }
     });
   }
