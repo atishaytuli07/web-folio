@@ -1522,8 +1522,14 @@
   const clouds = document.querySelectorAll(".cloud");
   if (!clouds.length) return;
   let ticking = false;
+  let lastY = -1;
   function update() {
-    const y = window.scrollY || window.pageYOffset || 0;
+    ticking = false;
+    // The clouds have drifted off the top within the first screen, so stop
+    // there instead of restyling them on every scroll frame down the page.
+    const y = Math.min(window.scrollY || window.pageYOffset || 0, window.innerHeight);
+    if (y === lastY) return;
+    lastY = y;
     for (let i = 0; i < clouds.length; i++) {
       // Drift gently down and a touch to the right as you scroll. The second
       // cloud's larger x-factor lets it lead, so they separate a little.
@@ -1534,7 +1540,6 @@
         (y * (0.14 + i * 0.07)).toFixed(1) +
         "px,0)";
     }
-    ticking = false;
   }
   window.addEventListener(
     "scroll",

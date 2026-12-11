@@ -221,7 +221,18 @@
         z-index: 1;
       }
 
-      /* Pixel clouds (static, top-right) */
+      /* Pixel clouds (top-right). Their layer clips them at the screen edge:
+         the scroll drift carries them right, and as children of the page
+         itself they sit outside <body>'s sideways clip, so unclipped they
+         widened the page and let phones pan sideways. No z-index or
+         transform here, so the clouds keep their own place in the stack. */
+      .clouds {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        overflow: clip;
+        pointer-events: none;
+      }
       .cloud {
         position: absolute;
         top: 0;
@@ -1625,7 +1636,9 @@
         }
       }
       body.creative-mode .page-shell {
-        max-width: min(600px, 92vw);
+        /* the shell's own 16px padding is the phone gutter, as in Minimal; a
+           vw cap on top of it doubled the side margins on phones */
+        max-width: 600px;
         /* Width is intentionally not animated: layout sizing can't run on the
            GPU and a scale() would distort text. The content swap is instant,
            so the page snaps cleanly with it. */
@@ -2701,7 +2714,10 @@
       .ch-blurb {
         margin-top: 40px;
         max-width: 31.5em;
-        text-wrap: pretty; /* no lone last word */
+        /* plain wrapping: Safari's "pretty" evens out every line, and with
+           the no-break chips it left them all well short of the edge. The
+           last two words are joined in the HTML so none sits alone. */
+        text-wrap: wrap;
         font-family: "Hanken Grotesk", sans-serif;
         font-size: 17px;
         line-height: 1.62;

@@ -1,6 +1,6 @@
 # Atishay Tuli, Design Engineer
 
-> Atishay Tuli is a design engineer from India. Atishay designs interfaces in Figma, then builds them in React and Next.js, with motion in GSAP, Framer Motion, and Lenis: one person covering the whole pipeline, design to deploy. Atishay works as a Design Engineer at Designing Solutions (joined as an intern in January 2025), has shipped 15+ client sites there, and takes on freelance design and development for clients like Studio Morpheus, Traya International, and Mountain Bird Bagpackers, with clients across the US, UAE, Australia, and India. Products Atishay has designed and built are used by 95,000+ people.
+> Atishay Tuli is a design engineer, frontend developer, and creative developer from India. Atishay designs interfaces in Figma, then builds them in React and Next.js, with motion in GSAP, Framer Motion, and Lenis: one person covering the whole pipeline, design to deploy. Atishay works as a Design Engineer at Designing Solutions (joined as an intern in January 2025), has shipped 15+ client sites there, and takes on freelance design and development for clients like Studio Morpheus, Traya International, and Mountain Bird Bagpackers, with clients across the US, UAE, Australia, and India. Products Atishay has designed and built are used by 95,000+ people.
 
 Portfolio: https://www.creativeatishay.in
 

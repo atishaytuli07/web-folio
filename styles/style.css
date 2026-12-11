@@ -279,6 +279,11 @@ video {
   gap: 16px;
 }.homepage .article p {
   color: var(--grey1);
+}/* The intro wraps plainly: Safari's "pretty" evens out every line and
+   leaves them all short of the edge. A no-break space before the last
+   word in the HTML keeps a lone word off the last line instead. */
+.homepage > .article > p {
+  text-wrap: wrap;
 }.chip-link {
   color: inherit;
   text-decoration: none;

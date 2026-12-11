@@ -322,10 +322,15 @@
   /* The hover rules set the animation shorthand (which resets play-state)
      and outrank app.css's scroll pause, so restate it for hover: still
      frozen while the page scrolls. (Off-screen pausing uses !important
-     in app.css, so it needs no restating here.) */
-  html.is-scrolling .mascot-dog:hover *,
-  html.is-scrolling .mascot-frog:hover *,
-  html.is-scrolling .birds-nest:hover * {
+     in app.css, so it needs no restating here.) Name the parts, never *:
+     a trailing * makes every .is-scrolling toggle restyle the whole page. */
+  html.is-scrolling .mascot-dog:hover svg,
+  html.is-scrolling .mascot-dog:hover .dog-head,
+  html.is-scrolling .mascot-frog:hover svg,
+  html.is-scrolling .birds-nest:hover .bn-baby-1,
+  html.is-scrolling .birds-nest:hover .bn-baby-2,
+  html.is-scrolling .birds-nest:hover .bn-strip,
+  html.is-scrolling .birds-nest:hover .bn-worm {
     animation-play-state: paused;
   }
 }
