@@ -123,7 +123,8 @@
 })();
 
 /* ----------------------------------------------------------------
-   Lenis smooth scroll  buttery inertia. Skipped for reduced motion;
+   Lenis smooth scroll  buttery inertia. Skipped for reduced motion and on
+   touch-only devices (they scroll natively);
    native scroll events still fire, so the scroll-driven bird keeps working.
 ---------------------------------------------------------------- */
 (function () {
@@ -131,7 +132,11 @@
   if (typeof Lenis === "undefined") return;
   if (
     window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      // Touch-only devices (phones, tablets) scroll natively: Lenis doesn't
+      // smooth touch here, but its touch listeners are not passive, so every
+      // swipe would wait for the main thread before the page could move.
+      window.matchMedia("(hover: none) and (pointer: coarse)").matches)
   )
     return;
   // lerp-based smoothing: the scroll tracks input with a short per-frame
@@ -649,16 +654,15 @@
       toast.textContent = "";
     }, 1600);
   }
-  // Confirm only once the copy really worked; if the clipboard is
-  // unavailable or refuses, open the mail app instead.
-  function copyEmail() {
-    if (!navigator.clipboard || !navigator.clipboard.writeText) {
-      window.location.href = "mailto:" + EMAIL;
-      return;
-    }
-    navigator.clipboard.writeText(EMAIL).then(copied, function () {
-      window.location.href = "mailto:" + EMAIL;
-    });
+  // Confirm only once the copy really worked. If the clipboard is
+  // unavailable or refuses, the button opens the mail app instead; the "c"
+  // shortcut doesn't, so a stray key never navigates away.
+  function copyEmail(fromKey) {
+    const mail = function () {
+      if (fromKey !== true) window.location.href = "mailto:" + EMAIL;
+    };
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return mail();
+    navigator.clipboard.writeText(EMAIL).then(copied, mail);
   }
   let labelT;
   function copied() {
@@ -693,10 +697,12 @@
         tag === "input" ||
         tag === "textarea" ||
         tag === "select" ||
-        (t && t.isContentEditable)
+        (t && t.isContentEditable) ||
+        // the case-study viewer is open
+        document.documentElement.classList.contains("cg-lock")
       )
         return;
-      copyEmail();
+      copyEmail(true);
     }
   });
 })();
@@ -816,6 +822,11 @@
     .then(function (data) {
       const days = (data && data.contributions) || [];
       if (!days.length) throw 0;
+      return days;
+    })
+    // The failure handler covers only the request and its data, so a bug in
+    // drawing the graph surfaces in the console instead of hiding the graph.
+    .then(function (days) {
       const first = new Date(days[0].date + "T00:00:00");
       const pad = first.getDay();
       const frag = document.createDocumentFragment();
@@ -865,8 +876,7 @@
 
       sweep();
       tooltip();
-    })
-    .catch(function () {
+    }, function () {
       graph.style.display = "none";
       if (section) {
         section.classList.add("gh-no-repos");

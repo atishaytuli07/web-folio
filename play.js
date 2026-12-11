@@ -182,14 +182,14 @@ window.folioSound = (function () {
   var RATE = 48000, JOBS = {};
   function job(kind) {
     if (JOBS[kind]) return JOBS[kind];
-    var verb = kind === "verb", n = verb ? Math.floor(RATE * 2.4) : RATE * 3;
-    var chans = verb ? [new Float32Array(n), new Float32Array(n)] : [new Float32Array(n)];
+    var isVerb = kind === "verb", n = isVerb ? Math.floor(RATE * 2.4) : RATE * 3;
+    var chans = isVerb ? [new Float32Array(n), new Float32Array(n)] : [new Float32Array(n)];
     var c = 0, i = 0, b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, last = 0;
     var j = { chans: chans, done: false };
     j.run = function (count) {
       while (count-- > 0 && !j.done) {
         var w = Math.random() * 2 - 1, d = chans[c];
-        if (verb) { // a small outdoor-ish space: decaying stereo noise
+        if (isVerb) { // a small outdoor-ish space: decaying stereo noise
           var k = 1 - i / n;
           d[i] = w * k * k * k;
         } else if (kind === "white") {
@@ -1450,13 +1450,20 @@ window.folioSound = (function () {
   }
   if (sw) {
     clipAtSwitch();
-    window.addEventListener("resize", clipAtSwitch, { passive: true });
+    // Resizes and body class changes (mode switch, opening a folder) come in
+    // bursts: measure once, in the next frame.
+    var clipQ = 0;
+    var queueClip = function () {
+      if (!clipQ) clipQ = requestAnimationFrame(function () { clipQ = 0; clipAtSwitch(); });
+    };
+    window.addEventListener("resize", queueClip, { passive: true });
     // the switch moves when the mode changes (the columns differ in width)
-    var modeWatch = new MutationObserver(clipAtSwitch);
+    var modeWatch = new MutationObserver(queueClip);
     modeWatch.observe(document.body, { attributes: true, attributeFilter: ["class"] });
     watchers.push(function () {
-      window.removeEventListener("resize", clipAtSwitch);
+      window.removeEventListener("resize", queueClip);
       modeWatch.disconnect();
+      cancelAnimationFrame(clipQ);
     });
   }
   tow.classList.add("is-clipped"); // CSS holds the flight until now

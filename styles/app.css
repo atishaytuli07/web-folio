@@ -1,4 +1,4 @@
-/* Site styles + overrides for index.html (was inline). */
+/* Site styles for index.html: both modes, layout and the dark theme. */
       .profile-avatar {
         background-image: url("../images/01.webp");
         background-position: 0% 5%;
@@ -62,7 +62,14 @@
       body {
         scrollbar-width: none; /* Firefox */
         -ms-overflow-style: none; /* old Edge/IE */
-        overflow-x: clip; /* the page-shell zoom scales the fixed top-gradient past the edge */
+      }
+      /* The page-shell zoom scales the fixed top-gradient past the edge, so
+         clip sideways. On <body> only: the browser hands <body>'s overflow to
+         the page itself. Set on <html> too, it made <body> a scroll box of its
+         own, and iOS Safari sent swipes to that empty box first: the page
+         stretched and sprang back instead of scrolling. */
+      body {
+        overflow-x: clip;
       }
       html::-webkit-scrollbar,
       body::-webkit-scrollbar {
@@ -163,9 +170,6 @@
       }
       .show-more-btn:active {
         transform: scale(0.97);
-      }
-      .show-more-btn:hover {
-        color: var(--grey1);
       }
       .show-more-btn:focus-visible {
         outline: 2px solid var(--focus-color);
@@ -801,14 +805,6 @@
         .butterfly { bottom: 70px; }
       }
 
-      .project-year .metric-label {
-        top: 16px;
-        color: var(--grey3);
-        font-family: "Hanken Grotesk", sans-serif;
-        font-size: 10px;
-        font-weight: 400;
-        letter-spacing: 0;
-      }
       .profile-info h1 {
         display: inline-flex;
         align-items: center;
@@ -2495,6 +2491,19 @@
       .creative-footer {
         margin-top: 88px;
       }
+      /* Phones: the footer sits closer to the folders and the doll's feet
+         share the cars' ground line instead of floating on extra padding. */
+      @media (max-width: 600px) {
+        .creative-footer {
+          margin-top: 52px;
+        }
+        body.creative-mode .creative-footer {
+          padding-bottom: 8px;
+        }
+        .creative-footer .cf-links {
+          column-gap: 16px;
+        }
+      }
       .cf-status {
         display: inline-flex;
         align-items: center;
@@ -2665,6 +2674,14 @@
       }
       @media (max-width: 900px) {
         .cf-fight { zoom: 0.8; margin-top: 22px; }
+      }
+      /* The smallest phones: smaller cars, so the black one stays clear of
+         the doll's legs. */
+      @media (max-width: 359px) {
+        .cf-fight {
+          zoom: 0.62;
+          margin-top: 44px; /* zoomed too: keeps the footer, and the doll, where 0.8 had them */
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         .cff-car,
@@ -3140,9 +3157,6 @@
       .folder-view .gold-mine {
         margin-top: 4px;
       }
-      .gold-mine .chat {
-        max-width: 460px;
-      }
       /* Receipts: hard numbers in a tile grid. Each tile carries its own --i
          so the existing .is-revealed observer staggers them like the bubbles
          it replaced. */
@@ -3191,13 +3205,11 @@
         line-height: 1.55;
         color: var(--grey3);
       }
-      .gold-mine .cb,
       .gold-mine .gm-stat,
       .gold-mine .gm-note {
         opacity: 0;
         transform: translateY(10px);
       }
-      .gold-mine.is-revealed .cb,
       .gold-mine.is-revealed .gm-stat,
       .gold-mine.is-revealed .gm-note {
         animation: gmBubble 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -3210,13 +3222,11 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .gold-mine .cb,
         .gold-mine .gm-stat,
         .gold-mine .gm-note {
           opacity: 1;
           transform: none;
         }
-        .gold-mine.is-revealed .cb,
         .gold-mine.is-revealed .gm-stat,
         .gold-mine.is-revealed .gm-note {
           animation: none;
@@ -3543,14 +3553,11 @@
           --selection-color: #f0f0f0;
           --selection-bg: #2a2a3a;
           --focus-color: rgba(255, 255, 255, 0.5);
-          --color-gray-background: #0e0e12;
           --color-gray-1200: #eaeaea;
           --color-gray-1000: #94949d;
           --color-gray-900: #787880;
-          --color-gray-400: #2a2a32;
           --color-text-paragraph: #94949d;
           --accent: #6b8aff;
-          --transparentBorder: rgba(255, 255, 255, 0.06);
           --toggle-track: #23232c;
           --toggle-thumb: #3a3a48;
           --chat-bubble: #2a2a32;
@@ -3559,7 +3566,6 @@
           --surface-border: rgba(255, 255, 255, 0.12);
           --surface-border-hover: rgba(255, 255, 255, 0.22);
           --photo-frame: #2b2b33;
-          --sk-badge-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
           --gh-empty: #1e1e26;
           color-scheme: dark;
         }
@@ -3580,14 +3586,11 @@
         --selection-color: #f0f0f0;
         --selection-bg: #2a2a3a;
         --focus-color: rgba(255, 255, 255, 0.5);
-        --color-gray-background: #0e0e12;
         --color-gray-1200: #eaeaea;
         --color-gray-1000: #94949d;
         --color-gray-900: #787880;
-        --color-gray-400: #2a2a32;
         --color-text-paragraph: #94949d;
         --accent: #6b8aff;
-        --transparentBorder: rgba(255, 255, 255, 0.06);
         --toggle-track: #23232c;
         --toggle-thumb: #3a3a48;
         --chat-bubble: #2a2a32;
@@ -3596,7 +3599,6 @@
         --surface-border: rgba(255, 255, 255, 0.12);
         --surface-border-hover: rgba(255, 255, 255, 0.22);
         --photo-frame: #2b2b33;
-        --sk-badge-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
         --gh-empty: #1e1e26;
         color-scheme: dark;
       }
