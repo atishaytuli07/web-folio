@@ -1,0 +1,226 @@
+/* The Messages window (chat.js). It opens from the bubble beside the
+   photo (.say, in app.css) and shares its cloud blue. */
+.ask {
+  --win: #eef1f6;
+  --bar-1: #fbfbfc;
+  --bar-2: #d3d7de;
+  --win-line: #aab1bd;
+  --ink: #1d2733;
+  --ink-2: #566070;
+  --you-1: #ffffff;
+  --you-2: #e3e7ed;
+  --field: #fff;
+  font-family: "Hanken Grotesk", sans-serif;
+}
+[data-theme="dark"] .ask {
+  --win: #1b1c23;
+  --bar-1: #3d3f4a;
+  --bar-2: #2a2b34;
+  --win-line: #4a4d5a;
+  --ink: #eaeaea;
+  --ink-2: #a3a6b2;
+  --you-1: #4a4d5a;
+  --you-2: #363844;
+  --field: #14151a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ask {
+    --win: #1b1c23;
+    --bar-1: #3d3f4a;
+    --bar-2: #2a2b34;
+    --win-line: #4a4d5a;
+    --ink: #eaeaea;
+    --ink-2: #a3a6b2;
+    --you-1: #4a4d5a;
+    --you-2: #363844;
+    --field: #14151a;
+  }
+}
+.ask [hidden] { display: none; }
+
+.ask-panel {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  height: min(400px, calc(100vh - 24px));
+  overflow: hidden;
+  border: 1px solid var(--win-line);
+  border-radius: 12px;
+  background: var(--win);
+  color: var(--ink);
+  box-shadow: 0 14px 40px rgba(20, 30, 50, 0.28);
+  animation: ask-in 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ask-panel:focus { outline: none; }
+@keyframes ask-in { from { opacity: 0; transform: translateY(-4px); } }
+
+.ask-head {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: 32px;
+  border-bottom: 1px solid var(--win-line);
+  background: linear-gradient(var(--bar-1), var(--bar-2));
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.ask-head:active { cursor: grabbing; }
+.ask-head strong { font-size: 13px; font-weight: 600; }
+/* a 13px glossy button inside a full-height tap area */
+.ask-close {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: transparent;
+  cursor: pointer;
+}
+.ask-close svg {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 20%, #ffc0b8, #f0594c 55%, #d8382c);
+  box-shadow: 0 0 0 1px #b3362c, 0 1px 1px 1px rgba(255, 255, 255, 0.25);
+}
+.ask-close:hover, .ask-close:focus-visible { color: #5c0d07; }
+.ask-to {
+  flex: none;
+  margin: 0;
+  padding: 6px 13px;
+  border-bottom: 1px solid var(--win-line);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ask-to b { margin-left: 6px; color: var(--ink); font-weight: 500; }
+
+.ask-log {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ask-log .cb {
+  flex: none;
+  max-width: 84%;
+  padding: 6px 12px;
+  border: 1px solid;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  animation: ask-msg 0.2s ease-out;
+  overflow-wrap: anywhere;
+}
+.ask-log .cb-them {
+  border-color: #6fb0da;
+  border-bottom-left-radius: 4px;
+  background: linear-gradient(#e6f6ff, #b9e1fb 45%, #a6d8f9 55%, #c5e8fd);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 1px 1px rgba(20, 50, 80, 0.12);
+  color: #12344d;
+}
+.ask-log .cb-you {
+  border-color: var(--win-line);
+  border-bottom-right-radius: 4px;
+  background: linear-gradient(var(--you-1), var(--you-2));
+  box-shadow: 0 1px 1px rgba(20, 30, 50, 0.12);
+  color: var(--ink);
+}
+.ask-log .cb-you + .cb-them, .ask-log * + .cb-you { margin-top: 8px; }
+.ask-log .cb a { color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: #5f9ec7; }
+@keyframes ask-msg { from { opacity: 0; transform: translateY(4px); } }
+.ask-line { display: block; }
+.ask-line + .ask-line { margin-top: 7px; }
+
+.ask-log p.ask-dots { display: inline-flex; align-items: center; gap: 5px; height: 33px; }
+.ask-dots i { width: 7px; height: 7px; border-radius: 50%; background: #5b8cab; animation: say-dot 1s ease-in-out infinite; }
+.ask-dots i:nth-child(2) { animation-delay: 0.14s; }
+.ask-dots i:nth-child(3) { animation-delay: 0.28s; }
+
+/* white glossy buttons: suggestions and "email me" */
+.ask-chip, .ask-log .ask-mail {
+  border: 1px solid var(--win-line);
+  border-radius: 999px;
+  background: linear-gradient(var(--you-1), var(--you-2));
+  box-shadow: 0 1px 1px rgba(20, 30, 50, 0.1);
+  color: var(--ink);
+  font: 500 13px/1.3 "Hanken Grotesk", sans-serif;
+  cursor: pointer;
+}
+.ask-log .ask-mail { flex: none; align-self: flex-start; width: auto; padding: 7px 14px; }
+.ask-chips { display: flex; flex-wrap: wrap; flex: none; gap: 6px; padding-top: 6px; animation: ask-msg 0.2s ease-out; }
+.ask-chip { padding: 5px 11px; font-size: 13px; }
+.ask-chip:active, .ask-mail:active { background: var(--you-2); }
+
+.ask-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  flex: none;
+  gap: 6px 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--win-line);
+  background: linear-gradient(var(--bar-1), var(--bar-2));
+}
+.ask-input {
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--win-line);
+  border-radius: 999px;
+  background: var(--field);
+  box-shadow: inset 0 1px 3px rgba(20, 30, 50, 0.2);
+  color: var(--ink);
+  font: 400 14px/1.4 "Hanken Grotesk", sans-serif;
+  outline: none;
+}
+.ask-input::placeholder { color: var(--ink-2); opacity: 1; }
+.ask-input:focus { border-color: var(--accent); }
+.ask-send {
+  height: 32px;
+  padding: 0 15px;
+  border: 1px solid #1f3cc4;
+  border-radius: 999px;
+  background: linear-gradient(#5874ff, #3b5bff 48%, #2646e6 52%, #3b5bff);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 1px rgba(20, 30, 50, 0.2);
+  color: #fff;
+  font: 600 14px/1 "Hanken Grotesk", sans-serif;
+  cursor: pointer;
+}
+.ask-send:active { background: #2646e6; }
+.ask-note { grid-column: 1 / -1; margin: 0; color: var(--ink-2); font-size: 12px; line-height: 1.3; text-align: center; }
+.ask :is(.ask-close, .ask-chip, .ask-send, .ask-log, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ask .ask-log:focus-visible, .ask .ask-close:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 560px) {
+  .ask-panel {
+    left: 10px !important; /* over the desktop position set by chat.js */
+    top: auto !important;
+    right: 10px;
+    bottom: calc(10px + max(var(--ask-kb, 0px), env(safe-area-inset-bottom, 0px)));
+    width: auto;
+    height: min(440px, calc(var(--ask-vh, 100vh) - 20px));
+  }
+  .ask-head { height: 44px; cursor: default; }
+  .ask-close { width: 48px; }
+  .ask-close svg { width: 18px; height: 18px; }
+  .ask-input { font-size: 16px; } /* smaller makes iPhones zoom in */
+  .ask-input, .ask-send { height: 40px; }
+  .ask-log .cb { font-size: 14px; }
+  .ask-chip { padding: 9px 13px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-panel, .ask-dots i, .ask-log .cb, .ask-chips { animation: none; }
+}

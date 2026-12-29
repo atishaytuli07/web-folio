@@ -141,7 +141,7 @@
     return;
   // lerp-based smoothing: the scroll tracks input with a short per-frame
   // catch-up (0.1 = ~snappy but still smooth), instead of a fixed 1.15s glide
-  // that read as floaty. On window: the folder views and the gallery use it.
+  // that read as floaty. On window: the folder views use it.
   var lenis = (window.lenis = new Lenis({ lerp: 0.1 }));
 
   // Lenis is driven only while it is actually gliding. Its stock autoRaf
@@ -704,9 +704,7 @@
         tag === "input" ||
         tag === "textarea" ||
         tag === "select" ||
-        (t && t.isContentEditable) ||
-        // the case-study viewer is open
-        document.documentElement.classList.contains("cg-lock")
+        (t && t.isContentEditable)
       )
         return;
       copyEmail(true);
@@ -720,7 +718,7 @@
    only while the box is on screen, since an animation off screen still
    costs every frame, and off the moment the picture lands. Cut-outs and
    icons are skipped: a box behind a transparent picture would show.
-   The video tiles and the case-study gallery call it too.
+   The video tiles call it too.
 ---------------------------------------------------------------- */
 (function () {
   "use strict";
@@ -742,7 +740,7 @@
     io.observe(el);
   }
   window.folioLoading = { watch: watch, done: done };
-  Array.prototype.forEach.call(document.querySelectorAll(".sw-bg, .sw-shot, .shots-scroller img"), function (img) {
+  Array.prototype.forEach.call(document.querySelectorAll(".sw-bg, .sw-shot, .fv-shot > img, .cse-web img"), function (img) {
     if (img.complete) return; // loaded, or already failed: either way, no shimmer
     watch(img);
     const end = function () { done(img); };
@@ -940,6 +938,23 @@
       if (!days.length) throw 0;
       return days;
     })
+    // Drawing ~370 cells is wasted work at load for a section far below the
+    // fold, so it waits until the section comes within 800px of the screen
+    // (or is first shown, after loading in Creative mode).
+    .then(function (days) {
+      if (!section || !("IntersectionObserver" in window)) return days;
+      return new Promise(function (resolve) {
+        const near = new IntersectionObserver(
+          function (entries) {
+            if (!entries.some(function (e) { return e.isIntersecting; })) return;
+            near.disconnect();
+            resolve(days);
+          },
+          { rootMargin: "800px 0px" }
+        );
+        near.observe(section);
+      });
+    })
     // The failure handler covers only the request and its data, so a bug in
     // drawing the graph surfaces in the console instead of hiding the graph.
     .then(function (days) {
@@ -974,7 +989,9 @@
       const body = graph.parentElement;
       const fit = function (width) {
         graph.scrollLeft = graph.scrollWidth;
-        if (body) body.style.setProperty("--gh-cols", Math.max(1, Math.ceil(width / 10)));
+        const gs = getComputedStyle(graph);
+        const pitch = parseFloat(gs.gridAutoColumns) + parseFloat(gs.columnGap) || 10;
+        if (body) body.style.setProperty("--gh-cols", Math.max(1, Math.ceil(width / pitch)));
       };
       if ("ResizeObserver" in window) {
         new ResizeObserver(function (entries) {
@@ -1393,6 +1410,7 @@
   const viewOf = function (f) {
     return viewsEl.querySelector('.folder-view[data-cat="' + f.getAttribute("data-cat") + '"]');
   };
+  const SHORT = { cases: "Case studies", products: "Products", clientworks: "Clients", wins: "Wins" };
   const nameOf = function (f) {
     const t = viewOf(f) && viewOf(f).querySelector(".fv-title");
     return t ? t.textContent.trim() : "";
@@ -1402,9 +1420,17 @@
       v.setAttribute("hidden", "");
     });
   }
+  // The Case studies list has an address, /#case-studies, so Back on a case
+  // study (the link, or the browser's own button) returns to the list.
+  const HASH = "#case-studies";
+  function setHash(on) {
+    if (on === (location.hash === HASH)) return;
+    history.replaceState(history.state, "", location.pathname + location.search + (on ? HASH : ""));
+  }
   // An open folder is a page of its own: the hero and Selected work step
   // aside (body.fv-open), leaving its cards and the footer.
   function showFolders() {
+    setHash(false);
     hideViews();
     foldersEl.removeAttribute("hidden");
     document.body.classList.remove("fv-open");
@@ -1416,6 +1442,7 @@
     const view = viewOf(f);
     if (!view) return;
     lastFolder = f;
+    setHash(f.getAttribute("data-cat") === "cases");
     foldersEl.setAttribute("hidden", "");
     hideViews();
     document.body.classList.add("fv-open");
@@ -1429,38 +1456,56 @@
       t.setAttribute("tabindex", "-1");
       t.focus({ preventScroll: true });
     }
+    // on a phone the tab row scrolls sideways: bring the open tab into it
+    const strip = view.querySelector(".fv-tabs");
+    const cur = strip && strip.querySelector("[aria-current]");
+    if (cur && strip.scrollWidth > strip.clientWidth) {
+      strip.scrollLeft = 0;
+      const cr = cur.getBoundingClientRect(), sr = strip.getBoundingClientRect();
+      strip.scrollLeft = cr.left - sr.left - (strip.clientWidth - cr.width) / 2;
+    }
   }
-  // Back on the left, the next folder on the right, above every view.
+  // Above every view: Back, then a row of folder tabs, one per folder,
+  // the open one joined to the page below it, so any folder is one tap
+  // away without going back first.
   folders.forEach(function (f, i) {
     const view = viewOf(f);
     const back = view && view.querySelector(".fv-back");
     if (!back) return;
-    const next = folders[(i + 1) % folders.length];
-    const nav = document.createElement("div");
-    nav.className = "fv-nav";
-    back.parentNode.insertBefore(nav, back);
-    nav.appendChild(back);
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "fv-next";
-    b.innerHTML = '<span class="fv-next-label">Next</span> <span class="fv-next-name"></span> <span aria-hidden="true">&rarr;</span>';
-    b.querySelector(".fv-next-name").textContent = nameOf(next);
-    b.addEventListener("click", function () { open(next); });
-    nav.appendChild(b);
+    // one bar: the Back pill, then the tabs (which scroll on a phone)
+    const bar = document.createElement("div");
+    bar.className = "fv-bar";
+    back.parentNode.insertBefore(bar, back);
+    bar.appendChild(back);
+    const tabs = document.createElement("nav");
+    tabs.className = "fv-tabs";
+    tabs.setAttribute("aria-label", "Folders");
+    folders.forEach(function (g, j) {
+      const cat = g.getAttribute("data-cat");
+      const t = document.createElement("button");
+      t.type = "button";
+      t.className = "fv-tab";
+      t.setAttribute("data-cat", cat);
+      // short labels so all six fit the column; the full name is announced
+      t.textContent = SHORT[cat] || nameOf(g);
+      if (SHORT[cat]) t.setAttribute("aria-label", nameOf(g));
+      if (j === i) t.setAttribute("aria-current", "page");
+      else t.addEventListener("click", function () { open(g); });
+      tabs.appendChild(t);
+    });
+    bar.appendChild(tabs);
+
     back.addEventListener("click", function () {
       showFolders();
       // Only Back restores focus; the minimal-mode switch also calls
       // showFolders but must not focus a folder that's about to hide.
-      if (lastFolder) {
-        if (window.lenis) {
-          // Lenis re-measures the page on a 250ms debounce; without this its
-          // limit is still the short folder view's, and the scroll is cut off.
-          window.lenis.resize();
-          const r = lastFolder.getBoundingClientRect();
-          window.lenis.scrollTo(window.scrollY + r.top - (window.innerHeight - r.height) / 2, { immediate: true, force: true });
-        } else lastFolder.scrollIntoView({ block: "center", behavior: "instant" });
-        lastFolder.focus({ preventScroll: true });
-      }
+      // Back lands at the top of the page, the switch and the sun in view;
+      // keyboard focus still goes to the folder it came from.
+      if (window.lenis) {
+        window.lenis.resize(); // its limit is still the short folder view's
+        window.lenis.scrollTo(0, { immediate: true, force: true });
+      } else window.scrollTo({ top: 0, behavior: "instant" });
+      if (lastFolder) lastFolder.focus({ preventScroll: true });
     });
   });
   folders.forEach(function (f) {
@@ -1472,6 +1517,10 @@
   document.addEventListener("folio:mode", function (e) {
     if (e.detail === "minimal") showFolders();
   });
+  if (location.hash === HASH) {
+    const cases = folders.filter(function (f) { return f.getAttribute("data-cat") === "cases"; })[0];
+    if (cases) open(cases);
+  }
 })();
 
 /* ----------------------------------------------------------------
@@ -1556,66 +1605,44 @@
 ---------------------------------------------------------------- */
 (function () {
   "use strict";
-  function inject() {
+  function add(name, failed) {
     var css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "./styles/play.css";
+    css.href = "./styles/" + name + ".css";
     document.head.appendChild(css);
     var s = document.createElement("script");
-    s.src = "./play.js";
-    document.body.appendChild(s);
+    s.src = "./" + name + ".js";
+    if (failed) s.onerror = failed;
+    // styles first, so nothing shows unstyled
+    css.onload = css.onerror = function () { document.body.appendChild(s); };
+  }
+  // chat.js is the chat behind the bubble beside the photo. The bubble is on
+  // screen before chat.js is, so a click in that gap fetches it right away
+  // and is remembered: chat.js opens itself when it finds data-asked.
+  var say = document.querySelector(".say");
+  function early() {
+    say.dataset.asked = "";
+    chat();
+  }
+  function chat() {
+    if (chat.done) return;
+    chat.done = true;
+    // a dropped connection: the next click tries again
+    add("chat", function () { chat.done = false; listen(); });
+  }
+  function listen() {
+    if (say) say.addEventListener("click", early, { once: true });
+  }
+  listen();
+  function inject() {
+    add("play");
+    chat();
   }
   function whenIdle() {
     (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(inject, { timeout: 2000 });
   }
   if (document.readyState === "complete") whenIdle();
   else window.addEventListener("load", whenIdle, { once: true });
-})();
-
-/* ----------------------------------------------------------------
-   Case study gallery: links marked data-case open a lightbox of the
-   study's screens (gallery.js + styles/gallery.css). Both are fetched
-   only when a case-study link is first hovered, focused or clicked, so
-   they cost nothing on page load. Modified clicks (new tab) and a failed
-   load fall through to the link's own href, the Notion write-up.
----------------------------------------------------------------- */
-(function () {
-  "use strict";
-  var ready = null;
-  function load() {
-    if (ready) return ready;
-    ready = new Promise(function (resolve, reject) {
-      var left = 2;
-      var one = function () { if (--left === 0) resolve(); };
-      var css = document.createElement("link");
-      css.rel = "stylesheet";
-      css.href = "./styles/gallery.css";
-      css.onload = one;
-      css.onerror = reject;
-      document.head.appendChild(css);
-      var s = document.createElement("script");
-      s.src = "./gallery.js";
-      s.onload = one;
-      s.onerror = reject;
-      document.body.appendChild(s);
-    });
-    ready.catch(function () { ready = null; });
-    return ready;
-  }
-  function caseLink(e) {
-    return e.target.closest ? e.target.closest("a[data-case]") : null;
-  }
-  document.addEventListener("pointerover", function (e) { if (caseLink(e)) load(); }, { passive: true });
-  document.addEventListener("focusin", function (e) { if (caseLink(e)) load(); });
-  document.addEventListener("click", function (e) {
-    var a = caseLink(e);
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    load().then(
-      function () { if (!window.folioGallery.open(a.dataset.case, a)) window.open(a.href, "_blank", "noopener"); },
-      function () { window.open(a.href, "_blank", "noopener"); }
-    );
-  });
 })();
 
 /* Folder stagger indices (for the cascade-in). */

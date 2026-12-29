@@ -173,7 +173,8 @@ window.folioSound = (function () {
   var rnd = window.folioFx.rnd;
 
   // The heavy sample data - three 3s noises and a 2.4s stereo reverb, ~1M
-  // samples - is built while the browser is idle after this layer loads,
+  // samples - is built from the visitor's first move, touch or key press (so
+  // someone who only reads never pays for it), while the browser is idle,
   // in small slices that stop as soon as the idle period runs out, so it
   // never blocks a frame or an input, even on a slow phone; and the first
   // click doesn't pay for it. Made at 48 kHz; buffer sources are resampled
@@ -224,7 +225,7 @@ window.folioSound = (function () {
       f({ timeRemaining: function () { return Math.max(0, 8 - (Date.now() - t0)); } });
     }, 50);
   };
-  (function warm(kinds) {
+  function warm(kinds) {
     idle(function (deadline) {
       while (kinds.length && deadline.timeRemaining() > 3) {
         var j = job(kinds[0]);
@@ -233,7 +234,13 @@ window.folioSound = (function () {
       }
       if (kinds.length) warm(kinds);
     });
-  })(["verb", "white", "pink", "brown"]);
+  }
+  var FIRST = ["pointermove", "pointerdown", "keydown"];
+  function firstMove() {
+    FIRST.forEach(function (ev) { window.removeEventListener(ev, firstMove); });
+    warm(["verb", "white", "pink", "brown"]);
+  }
+  FIRST.forEach(function (ev) { window.addEventListener(ev, firstMove, { passive: true }); });
 
   function ensure() {
     if (!ctx) {
@@ -1510,7 +1517,9 @@ window.folioSound = (function () {
     var shade = function (r, g, b) { return "rgb(" + Math.round(r * dim) + "," + Math.round(g * dim) + "," + Math.round(b * dim) + ")"; };
     var cv = document.createElement("canvas");
     cv.width = Math.ceil(W * k); cv.height = Math.ceil(H * k);
-    var g = cv.getContext("2d");
+    // It is read straight back by toDataURL, so keep it off the GPU: waiting
+    // for the graphics process blocked the page for up to 0.9s at load.
+    var g = cv.getContext("2d", { willReadFrequently: true });
     g.scale(k, k);
     var CUT = 8;
     g.beginPath();

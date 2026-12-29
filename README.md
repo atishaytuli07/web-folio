@@ -9,7 +9,7 @@ One HTML file, hand-written CSS, vanilla JavaScript. No framework, no build step
 The site has a toggle at the top:
 
 - **Minimal** is the pitch: who I am, where I work, my best projects with real numbers, and how to reach me.
-- **Creative** is the archive: every project I have ever shipped, organized into folders you can open in place. Products, full-stack builds, 18 client works, Figma case studies, site recreations, experiments, and the receipts (screenshots of every feature and trending moment).
+- **Creative** is the design side: selected work, then folders you can open in place. Case studies, products, 18 client works, and the achievements.
 
 Same document, two audiences. The mode you pick is remembered.
 
@@ -54,8 +54,12 @@ styles/style.css    base tokens and layout
 styles/app.css      components, modes, animations (the bulk)
 styles/fonts.css    @font-face declarations
 styles/play.css     the playful layer (loaded after the page)
+styles/chat.css     the chat (loaded after the page)
+styles/case-study.css  the case-study pages
 script.js           core interactivity, small IIFEs
 play.js             trees, clouds, sound, photo swap (loaded after the page)
+chat.js             the chat: answers written in advance, no AI, no server
+case-studies/       one page per project, all on one layout
 scripts/lenis.min.js
 fonts/  images/  videos/
 llms.txt            machine-readable summary for AI crawlers

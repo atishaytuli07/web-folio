@@ -259,7 +259,7 @@ video {
     hsla(0, 0%, 100%, 0)
   );
 }.page-shell {
-  max-width: 540px;
+  max-width: 600px;
   margin: 0 auto;
   padding: 80px 16px;
 }@media (max-width: 520px){.article p {
@@ -317,7 +317,7 @@ video {
 }.profile-avatar {
   width: 92px;
   height: 92px;
-  border-radius: 10px;
+  border-radius: 12px;
   background-color: var(--color-gray-1000);
   background-size: cover;
   background-position: 50%;
@@ -328,12 +328,7 @@ video {
     opacity: 1 !important;
     transform: none !important;
     will-change: auto !important;
-  }}.profile-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}.article > header h1 {
+  }}.article > header h1 {
   color: var(--color-gray-1200);
   font-weight: 400;
   font-size: 14px;
@@ -354,7 +349,7 @@ video {
   flex-direction: column;
   gap: 0;
 }.post-list-title {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--color-gray-1200);
   letter-spacing: -0.00563rem;
@@ -457,7 +452,7 @@ video {
 }.homepage > .article > * {
   animation: staggerIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }.homepage > .article > :first-child {
-  animation-delay: 0s;
+  animation: none; /* the photo shows at once, the text follows */
 }.homepage > .article > :nth-child(2) {
   animation-delay: 0.05s;
 }.homepage > .article > :nth-child(3) {
@@ -491,7 +486,7 @@ video {
   column-gap: 32px;
   align-items: baseline;
 }.photo-scroller-label {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--color-gray-1200);
   letter-spacing: -0.00563rem;
@@ -518,6 +513,6 @@ video {
   object-fit: cover;
   max-width: none;
   margin: 0;
-  border-radius: 8px;
+  border-radius: 12px;
   flex-shrink: 0;
 }

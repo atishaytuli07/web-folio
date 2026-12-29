@@ -113,15 +113,6 @@
         outline-offset: 2px;
       }
 
-      /* Header role subtitle (replaces the misused <time>) */
-      .profile-info .profile-role {
-        margin: 0;
-        color: var(--grey3);
-        font-size: 15px;
-        font-weight: 400;
-        line-height: 1;
-        letter-spacing: -0.00563rem;
-      }
 
       /* Footer becomes a contentinfo landmark outside <main> */
       .site-footer {
@@ -543,7 +534,7 @@
         width: 184px;
         height: 248px;
         border: 5px solid var(--photo-frame, #fff);
-        border-radius: 10px;
+        border-radius: 12px;
         background: var(--photo-frame, #fff);
         box-shadow:
           0 0 0 1px rgba(0, 0, 0, 0.07),
@@ -562,7 +553,7 @@
         height: 169px;
         object-fit: cover;
         border: 5px solid var(--photo-frame, #fff);
-        border-radius: 10px;
+        border-radius: 12px;
         background: #000;
         box-shadow:
           0 0 0 1px rgba(0, 0, 0, 0.07),
@@ -801,11 +792,6 @@
         .butterfly { bottom: 70px; }
       }
 
-      .profile-info h1 {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-      }
       .profile-avatar {
         width: 106px;
         height: 106px;
@@ -815,6 +801,83 @@
           0 0 0 1px rgba(0, 0, 0, 0.08),
           0 2px 7px rgba(0, 0, 0, 0.06);
       }
+      /* The bubble beside the photo, in the pixel clouds' blue. Here and not
+         in chat.css, so it is in place from the first paint. */
+      .say {
+        --say-1: #dff3ff;
+        --say-2: #9fd6fa;
+        --say-line: #5fa6d6;
+        position: relative;
+        align-self: flex-start;
+        margin-top: 16px;
+        flex: none;
+        height: 34px;
+        padding: 0 14px;
+        margin-left: 6px;
+        border: 1.5px solid var(--say-line);
+        border-radius: 17px;
+        background: linear-gradient(var(--say-1), var(--say-2) 62%);
+        box-shadow: 0 2px 5px rgba(30, 80, 120, 0.2);
+        color: #12344d;
+        font: 500 13px/1.25 "Hanken Grotesk", sans-serif;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* the shine */
+      .say::before {
+        content: "";
+        position: absolute;
+        inset: 2px 10px auto;
+        height: 42%;
+        border-radius: 16px;
+        background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.15));
+      }
+      .say-tail {
+        position: absolute;
+        left: -8px;
+        bottom: 0;
+        width: 16.9px;
+        height: 13px;
+        overflow: visible;
+      }
+      .say-tail-fill { fill: var(--say-2); }
+      .say-tail-line { fill: none; stroke: var(--say-line); stroke-width: 1.5; stroke-linecap: round; }
+      .say-text {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        white-space: nowrap;
+        transition: opacity 0.16s ease;
+      }
+      /* the words stay hidden while the bubble grows, so they never show cut */
+      .say.is-growing .say-text { opacity: 0; transition: none; }
+      .say-dots { display: flex; gap: 5px; }
+      .say-dots i {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #5b8cab;
+        /* translate, not transform: phones switch transforms off in the header */
+        animation: say-dot 1s ease-in-out infinite;
+      }
+      .say-dots i:nth-child(2) { animation-delay: 0.14s; }
+      .say-dots i:nth-child(3) { animation-delay: 0.28s; }
+      @keyframes say-dot { 0%, 60%, 100% { translate: 0 1px; } 30% { translate: 0 -2px; } }
+      .say:hover { --say-1: #eaf8ff; --say-2: #aedefc; }
+      .say:active { box-shadow: 0 1px 2px rgba(30, 80, 120, 0.25); }
+      .say:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+      @media (max-width: 560px) {
+        /* sits low, clear of the sun */
+        .say { align-self: flex-end; margin: 0 0 24px 2px; }
+        .say::after { content: ""; position: absolute; inset: -6px; } /* easier to tap */
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .say-text { transition: none; }
+        .say-dots i { animation: none; }
+      }
+
       /* Chat */
       .chat {
         display: flex;
@@ -855,7 +918,7 @@
         background: var(--chat-bubble, #f0f1f3);
         color: var(--grey1);
         padding: 10px 14px;
-        border-radius: 14px;
+        border-radius: 12px;
         font-size: 14px;
         word-break: break-all;
       }
@@ -889,7 +952,7 @@
       }
       .kbd {
         font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 10px;
+        font-size: 11px;
         padding: 1px 5px;
         border-radius: 5px;
         background: var(--chat-surface, #fff);
@@ -924,22 +987,14 @@
         --accent: #3b5bff;
         color-scheme: light only;
       }
-      .profile-info h1 {
-        font-family: "Bricolage Grotesque", "Hanken Grotesk", sans-serif;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-      }
       .homepage .article > header {
         gap: 18px;
-      }
-      .homepage .article > header .profile-info h1 {
-        font-size: 24px;
       }
       /* tiny uppercase-mono section labels (the editorial premium signal) */
       .post-list-title,
       .photo-scroller-label {
         font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 500;
         letter-spacing: 0.11em;
         text-transform: uppercase;
@@ -959,7 +1014,7 @@
         top: 16px;
         color: var(--grey3);
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 400;
         letter-spacing: 0;
       }
@@ -1044,7 +1099,7 @@
         padding: 1px 7px 1px 8px;
         border-radius: 100px;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 10.5px;
+        font-size: 11px;
         font-weight: 600;
         line-height: 1.5;
         letter-spacing: 0;
@@ -1201,6 +1256,14 @@
         scrollbar-width: none;
         min-height: 68px;
       }
+      /* 53 weeks fill the 568px column exactly */
+      @media (min-width: 640px) {
+        .gh-graph {
+          grid-template-rows: repeat(7, 8.75px);
+          grid-auto-columns: 8.75px;
+          min-height: 73.25px;
+        }
+      }
       .gh-graph::-webkit-scrollbar {
         display: none;
       }
@@ -1240,7 +1303,7 @@
         gap: 3px;
         margin-top: 12px;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 10.5px;
+        font-size: 11px;
         color: var(--grey3);
       }
       .gh-foot-label {
@@ -1350,16 +1413,16 @@
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        border-radius: 14px;
+        border-radius: 12px;
         background: var(--gh-sheet);
         /* clip-path, not height: it animates without re-running layout, and
            the clipped-away part stops taking hits, so the grid under a closed
            sheet still gets its tooltips */
-        clip-path: inset(calc(100% - 46px) 0 0 0 round 14px);
+        clip-path: inset(calc(100% - 46px) 0 0 0 round 12px);
         transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .gh-repos.is-open {
-        clip-path: inset(0 0 0 0 round 14px);
+        clip-path: inset(0 0 0 0 round 12px);
       }
       .gh-repos[hidden] {
         display: none;
@@ -1558,7 +1621,7 @@
         background: none;
         cursor: pointer;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 11.5px;
+        font-size: 12px;
         font-weight: 600;
         padding: 4px 14px;
         border-radius: 999px;
@@ -1665,9 +1728,11 @@
       .sw-label {
         margin: 0 0 14px;
         font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 13px;
-        font-weight: 400;
-        color: var(--grey2);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--grey3);
       }
       /* Two independent columns with mixed shapes, so the cards stagger
          instead of sitting in a strict grid. */
@@ -1681,7 +1746,7 @@
         flex: 1 1 0;
         min-width: 0;
         flex-direction: column;
-        gap: 44px;
+        gap: 48px;
       }
       .sw-card {
         position: relative;
@@ -1698,7 +1763,7 @@
         display: block; /* a <span>: inline would drop the aspect-ratio */
         aspect-ratio: 4 / 3;
         overflow: hidden;
-        border-radius: 8px;
+        border-radius: 12px;
         background: var(--t);
       }
       .sw-media--square { aspect-ratio: 1 / 1; }
@@ -1710,6 +1775,33 @@
         height: 100%;
         object-fit: cover;
         transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      /* a few loose pixels on each scene, behind the screen, in a different
+         spot on every card: a top corner (24 x 18 cells), or down one side
+         (8 x 30). 4px a cell, the same grain as the halftone tiles inside;
+         drawn for the right, mirrored for the left. */
+      .has-shot::before {
+        content: "";
+        position: absolute;
+        z-index: 1; /* over the scene; the frame comes later, so it stays on top */
+        top: 0;
+        right: 0;
+        width: 96px;
+        height: 72px;
+        background: url(../images/work/pixels.png) 0 0 / 100% 100%;
+        image-rendering: pixelated;
+        pointer-events: none;
+      }
+      .px-side::before {
+        top: var(--px-y, 50%);
+        width: 32px;
+        height: 120px;
+        background-image: url(../images/work/pixels-side.png);
+      }
+      .px-left::before {
+        right: auto;
+        left: 0;
+        transform: scaleX(-1);
       }
       .sw-card:hover .sw-bg {
         transform: scale(1.04);
@@ -1787,7 +1879,7 @@
         display: block;
         margin-top: 14px;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 17px;
+        font-size: 18px;
         line-height: 1.4;
         letter-spacing: -0.005em;
         color: var(--grey1);
@@ -1816,7 +1908,7 @@
         border-radius: 999px;
         background: color-mix(in srgb, var(--wash1) 28%, var(--body-bg));
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 400;
         line-height: 20px;
         letter-spacing: 0.02em;
@@ -1841,7 +1933,7 @@
         display: block;
         margin-top: 14px;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 17px;
+        font-size: 18px;
         font-weight: 600;
         line-height: 1.4;
         letter-spacing: -0.005em;
@@ -1892,13 +1984,6 @@
         .sw-card {
           order: var(--o);
         }
-        .sw-title {
-          font-size: 16px;
-        }
-        .creative-hero .ch-blurb {
-          font-size: 14px;
-          line-height: 1.65;
-        }
       }
 
       /* ============ FOLDERS ============ */
@@ -1910,23 +1995,12 @@
          moves is transform-only. */
       .folders {
         display: grid;
-        /* three across on a six-track grid, so a folder left alone on the
-           last row can sit centred instead of stranded on the left */
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 0 6px;
-        /* narrower than the text column, so the folders read as objects
-           on the page rather than filling it; still three across. The -6px
-           cancels the button padding so the first folder lines up with
-           the text above it. */
-        max-width: 501px; /* 3 x (151px folder + 12px padding) + 2 x 6px gap */
-        margin: 28px 0 0 -6px;
+        /* the -6px cancels the buttons' own padding, so the row lines up
+           with the text above it on both sides */
+        margin: 28px -6px 0;
         padding-top: 8px;
-      }
-      .folders > .folder {
-        grid-column: span 2;
-      }
-      .folders > .folder:last-child:nth-child(3n + 1) {
-        grid-column: 3 / span 2;
       }
       .folder {
         /* Jelly folders. One base colour per category (--c); every tone is
@@ -2178,7 +2252,7 @@
         bottom: 17%;
         font-family: "Hanken Grotesk", sans-serif;
         font-weight: 500;
-        font-size: 15px;
+        font-size: 14px;
         line-height: 1.15;
         letter-spacing: -0.01em;
         color: var(--ink);
@@ -2565,7 +2639,7 @@
       }
       .cf-links a {
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 600;
         color: var(--grey2);
         text-decoration: none;
@@ -2695,88 +2769,63 @@
       }
 
       /* Achievement screenshots: landscape tiles inside the photo scroller */
-      .shots-scroller img {
-        width: 300px;
-        height: 169px;
-        object-fit: cover;
-        object-position: center top;
-      }
       /* The intro as one sentence with inline product chips: an icon, the
          name, and sometimes a tiny proof badge. */
+      /* the hook: everything above the fold in one line */
+      /* the opening line and the text under it are one size of type */
+      .ch-hook,
       .ch-blurb {
-        margin-top: 40px;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        letter-spacing: -0.005em;
+      }
+      .ch-hook {
+        margin-top: 28px;
+        color: var(--grey1);
+      }
+      .ch-blurb {
+        margin-top: 10px;
         max-width: 535px; /* the column's width, whatever the text size */
         /* plain wrapping: Safari's "pretty" evens out every line, and with
            the no-break chips it left them all well short of the edge. The
            last two words are joined in the HTML so none sits alone. */
         text-wrap: wrap;
-        font-family: "Hanken Grotesk", sans-serif;
-        font-size: 15px;
-        line-height: 1.7;
-        letter-spacing: -0.005em;
+        color: var(--grey2); /* soft, so the words in <b> carry it */
+      }
+      .ch-blurb b {
+        font-weight: 500;
         color: var(--grey1);
       }
-      /* the same hairline pill as the Selected work tags, at sentence size */
+      /* a tool or place named in the sentence: its logo, then its name */
       .chip {
-        display: inline-block;
-        margin: 0 1px;
-        padding: 0 0.55em 0 0.2em;
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--wash1) 28%, var(--body-bg));
         color: var(--grey1);
-        font-size: 0.88em;
-        line-height: 1.5;
         text-decoration: none;
         white-space: nowrap;
-        transition: background-color 0.18s ease, border-color 0.18s ease;
+        transition: color 0.18s ease;
       }
       /* icon sizes in em: they scale with the sentence, as one line of type */
+      .chip :is(img, svg) {
+        display: inline-block;
+        width: 1.05em;
+        height: 1.05em;
+        margin-right: 0.3em;
+        vertical-align: -0.17em;
+      }
       .chip img {
-        display: inline-block;
-        margin-right: 0.27em;
-        vertical-align: -0.14em;
-        width: 1em;
-        height: 1em;
-        border-radius: 50%;
-        background: #fff;
-        box-shadow: 0 0 0 1px rgba(20, 20, 40, 0.06);
-      }
-      .chip svg {
-        display: inline-block;
-        margin-right: 0.27em;
-        vertical-align: -0.14em;
-        width: 1em;
-        height: 1em;
-        padding: 0.13em;
-        border-radius: 50%;
-        background: #20232a;
-      }
-      /* A little sticker of me waving, after my name. It stays still; same
-         white die-cut edge as the doll. */
-      .ch-wave {
-        display: inline-block;
-        width: 2.35em; /* 40px at the old 17px; scales with the sentence */
-        height: 1.94em;
-        margin: -0.82em 0.12em 0 0.35em;
-        vertical-align: -0.18em;
-        filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
-          drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
-          drop-shadow(0 3px 5px rgba(20, 20, 40, 0.18));
+        border-radius: 0.25em;
       }
       .chip svg.chip-next {
-        padding: 0;
         border-radius: 50%;
-        background: none;
         box-shadow: 0 0 0 1px color-mix(in srgb, var(--grey2) 45%, transparent);
       }
       a.chip:hover {
-        border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
-        background: color-mix(in srgb, var(--accent) 8%, var(--body-bg));
+        color: var(--accent);
       }
       .chip:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
+        border-radius: 4px;
       }
       /* open-in-place views */
       .folders[hidden] {
@@ -2819,12 +2868,6 @@
       .fv-card--nolink {
         cursor: default;
       }
-      .fv-card--nolink:hover {
-        border-color: var(--surface-border, #e7e7ec);
-      }
-      .fv-card--nolink:hover .fv-card-icon {
-        transform: none;
-      }
       @keyframes fvIn {
         from {
           opacity: 0;
@@ -2841,193 +2884,437 @@
       body.fv-open .sw {
         display: none;
       }
+      /* ...and the top row (the mode switch, the sun and the clouds) steps
+         aside too, so the folder opens straight on its tabs; All work
+         brings it all back */
+      body.fv-open .mode-toggle,
+      body.fv-open .theme-toggle,
+      body.fv-open .clouds,
+      body.fv-open .tow {
+        display: none;
+      }
+      body.fv-open .page-shell {
+        padding-top: 20px;
+      }
+      /* the fixed white fade at the top of the screen would wash out the
+         tabs, which now sit right under it */
+      body.fv-open .page-shell::before {
+        display: none;
+      }
       body.fv-open .folder-view {
-        margin-top: 56px; /* clear of the sun and clouds up top */
+        margin-top: 0;
       }
-      /* Back on the left, the next folder on the right */
-      .fv-nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .fv-back,
-      .fv-next {
+      /* Back: a solid pill at the start of the tab row */
+      .fv-back {
         -webkit-appearance: none;
         appearance: none;
+        flex: none;
+        align-self: center;
         display: inline-flex;
         align-items: center;
-        gap: 7px;
-        height: 34px;
+        gap: 6px;
+        height: 30px;
+        margin: 0 14px 4px 0;
         padding: 0 14px;
-        border: 1px solid var(--border);
+        border: 0;
         border-radius: 999px;
-        background: color-mix(in srgb, var(--wash1) 28%, var(--body-bg));
+        background: var(--tab-other); /* the tab row's own neutral */
         cursor: pointer;
-        font-family: "Hanken Grotesk", sans-serif;
-        font-size: 13.5px;
-        font-weight: 600;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
         white-space: nowrap;
         color: var(--grey1);
       }
-      .fv-next-label {
-        font-weight: 500;
-        color: var(--grey3);
-      }
-      .fv-back > span,
-      .fv-next > span:last-child {
+      .fv-back > span {
         display: inline-block;
         transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       }
       @media (hover: hover) {
-        .fv-back:hover,
-        .fv-next:hover {
-          border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-          color: var(--accent);
+        .fv-back:hover {
+          background: color-mix(in srgb, var(--tab-other) 88%, var(--grey1));
         }
         .fv-back:hover > span { transform: translateX(-3px); }
-        .fv-next:hover > span:last-child { transform: translateX(3px); }
       }
-      @media (max-width: 420px) {
-        .fv-next-label { display: none; }
-      }
-      .fv-back:focus-visible,
-      .fv-next:focus-visible {
+      .fv-back:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
+      }
+      /* Folder tabs: real folder shapes, each overlapping the next. All
+         neutral but the open one, which takes the site's cobalt; they
+         stand on the same hairline used across the site. */
+      .folder-view {
+        --tab-on: #3b5bff;
+        --tab-other: #ececf0;
+        --tab-alt: #e2e2e8; /* every second tab, so the overlaps read */
+      }
+      .fv-bar {
+        display: flex;
+        align-items: flex-end;
+        margin-top: 4px;
+        border-bottom: 1px solid var(--border);
+      }
+      .fv-tabs {
+        display: flex;
+        align-items: flex-end;
+        flex: 1;
+        min-width: 0;
+        padding: 8px 40px 0 0; /* room for the last tab's shoulder */
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+      }
+      .fv-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .fv-tab {
+        -webkit-appearance: none;
+        appearance: none;
+        position: relative;
+        flex: 1 0 auto; /* the tabs share the whole row between them */
+        height: 38px;
+        margin-right: 6px;
+        padding: 0 10px 0 30px; /* clear of the slope of the tab before it */
+        border: 0;
+        border-radius: 14px 0 0 0;
+        background: var(--tab-other);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: #3a3a42;
+        cursor: pointer;
+        transition: height 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease;
+      }
+      /* the slope: the tab's own colour, skewed, running into the next tab */
+      .fv-tab:first-child {
+        padding-left: 18px;
+      }
+      .fv-tab::after {
+        content: "";
+        position: absolute;
+        z-index: -1; /* behind the label, in the tab's own colour */
+        top: 0;
+        bottom: 0;
+        right: -35px;
+        width: 36px;
+        pointer-events: none; /* taps there belong to the tab under it */
+        background: inherit;
+        /* one smooth shoulder: a soft round top, a straight slope, and a
+           small flare where it meets the line */
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 38' preserveAspectRatio='none'%3E%3Cpath d='M0 0H6C14 0 18 4 21 12L30 34C31 36.5 33 38 36 38H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 38' preserveAspectRatio='none'%3E%3Cpath d='M0 0H6C14 0 18 4 21 12L30 34C31 36.5 33 38 36 38H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+      }
+      .fv-tab:nth-child(1) { z-index: 5; }
+      .fv-tab:nth-child(2) { z-index: 4; }
+      .fv-tab:nth-child(3) { z-index: 3; }
+      .fv-tab:nth-child(4) { z-index: 2; }
+      .fv-tab:nth-child(5) { z-index: 1; }
+      .fv-tab:nth-child(even) { background: var(--tab-alt); }
+      .fv-tab[aria-current] {
+        z-index: 6;
+        height: 46px;
+        font-size: 13px;
+        font-weight: 600;
+        background: var(--tab-on);
+        color: #fff;
+        cursor: default;
+      }
+      @media (hover: hover) {
+        .fv-tab:not([aria-current]):hover {
+          height: 42px;
+          color: #141418;
+        }
+      }
+      .fv-tab:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -3px;
+      }
+      [data-theme="dark"] .folder-view {
+        --tab-other: #24242c;
+        --tab-alt: #2e2e38;
+      }
+      [data-theme="dark"] .fv-tab:not([aria-current]) {
+        color: #b4b4be;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .folder-view {
+          --tab-other: #24242c;
+          --tab-alt: #2e2e38;
+        }
+        :root:not([data-theme="light"]) .fv-tab:not([aria-current]) {
+          color: #b4b4be;
+        }
+      }
+      @media (max-width: 600px) {
+        .fv-back {
+          height: 28px;
+          margin-right: 10px;
+          padding: 0 11px;
+          font-size: 11px;
+        }
+        .fv-tab {
+          height: 34px;
+          padding: 0 6px 0 26px;
+          font-size: 11px;
+        }
+        .fv-tab:first-child {
+          padding-left: 14px;
+        }
+        .fv-tab[aria-current] {
+          height: 41px;
+          font-size: 12px;
+        }
+        .fv-tabs {
+          -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+          mask-image: linear-gradient(90deg, #000 85%, transparent);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fv-tab {
+          transition: none;
+        }
       }
       .fv-head {
         margin: 28px 0 22px;
       }
       .fv-title {
         font-family: "Bricolage Grotesque", sans-serif;
-        font-weight: 700;
-        font-size: 30px;
+        font-weight: 500;
+        font-size: 34px;
         letter-spacing: -0.025em;
         color: var(--grey1);
         outline: none;
       }
       .fv-desc {
         margin-top: 8px;
-        font-size: 14.5px;
+        font-size: 16px;
         line-height: 1.55;
         color: var(--grey2);
         max-width: 56ch;
       }
+      /* The folders' cards follow Selected work: the work itself first,
+         on one warm neutral tile, then the name, a line and small tags. */
       .fv-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 48px 32px;
+        padding-top: 8px; /* room for the first row's frames */
       }
-      /* A card paired with its own case-study link: the link rides on the
-         card's bottom-right corner as a pill. */
       .fv-card-group {
         position: relative;
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
       }
+      /* a card's own case study: a pill on the corner of its picture */
       .fv-card-group > .fv-case-study {
         position: absolute;
-        right: 16px;
-        bottom: 16px;
+        top: 6px;
+        right: 6px;
         z-index: 1;
-        margin: 0;
-        padding: 0 10px;
-        height: 24px;
         display: inline-flex;
         align-items: center;
         gap: 4px;
+        height: 26px;
+        margin: 0;
+        padding: 0 11px;
         border-radius: 999px;
-        background: color-mix(in srgb, var(--accent) 10%, var(--body-bg));
+        background: var(--body-bg);
         font-size: 12px;
         font-weight: 600;
       }
-      .fv-card-group:has(> .fv-case-study) .fv-card-meta {
-        padding-right: 110px;
-      }
-      /* Sibling links that belong to one archive card (e.g. the four pages of
-         the desi series) sit under it. */
       .fv-card-group .os-links {
-        margin-top: 0;
-        padding-left: 4px;
         flex-wrap: wrap;
         gap: 14px;
       }
       .fv-card {
         display: grid;
-        grid-template-columns: auto 1fr auto;
-        align-items: start;
-        gap: 14px;
-        padding: 16px;
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        background: var(--body-bg);
+        align-content: start;
         text-decoration: none;
-        transition:
-          border-color 0.25s ease,
-          background-color 0.25s ease;
       }
-      /* Hover is quiet: the card takes a faint wash, a hairline draws under
-         the name and the arrow turns to point out. Nothing lifts. */
+      .fv-shot,
+      .cse-tile {
+        position: relative;
+        isolation: isolate;
+        display: block;
+        overflow: hidden;
+        border-radius: 12px;
+        /* grey, unless the case study it opens has its own colour */
+        background: var(--deep, #dcdee3);
+        /* a frame around the picture: a clear gap, then a hairline, so it
+           never blends into the grey. It hangs outside the column, so the
+           picture and the text under it share one left edge. */
+        box-shadow:
+          0 0 0 6px var(--body-bg),
+          0 0 0 7px color-mix(in srgb, var(--grey1) 13%, var(--body-bg)),
+          0 6px 18px 4px rgba(20, 20, 40, 0.06);
+      }
+      .fv-shot::before,
+      .cse-tile::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: url(../images/case-studies/tex/drift.png) center / 920px auto;
+        image-rendering: pixelated;
+      }
+      [data-theme="dark"] :is(.fv-shot, .cse-tile) {
+        background: var(--deep-d, #303038);
+      }
+      [data-theme="dark"] :is(.fv-shot, .cse-tile)::before {
+        opacity: 0.1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) :is(.fv-shot, .cse-tile) {
+          background: var(--deep-d, #303038);
+        }
+        :root:not([data-theme="light"]) :is(.fv-shot, .cse-tile)::before {
+          opacity: 0.1;
+        }
+      }
+      /* grey tiles: loose pixels in one top corner, a little fuller than Selected work's,
+         in turn left, right, right, left down the two columns */
+      .fv-shot::before {
+        background: url(../images/work/pixels-tile.png) right top / 176px 120px no-repeat;
+      }
+      .fv-card:is(:nth-child(4n + 1), :nth-child(4n)) .fv-shot::before {
+        transform: scaleX(-1);
+      }
+      [data-theme="dark"] .fv-shot::before {
+        opacity: 0.3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .fv-shot::before {
+          opacity: 0.3;
+        }
+      }
+      .fv-shot {
+        aspect-ratio: 4 / 3; /* same as Selected work */
+        margin-bottom: 24px;
+      }
+      /* the screenshot sits on the tile and runs off its bottom edge */
+      .fv-shot:not(.fv-shot--icon, .fv-shot--phones) {
+        padding: 9% 5.5% 0; /* any less and a 4:3 picture ends above the edge */
+      }
+      .fv-shot > img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px 8px 0 0;
+        box-shadow:
+          0 0 0 1px rgba(20, 20, 40, 0.06),
+          0 14px 30px -12px rgba(20, 20, 40, 0.35);
+        transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .fv-shot--phones > img {
+        border-radius: 0;
+        box-shadow: none;
+      }
+      /* private or code-only work: its mark on the same tile */
+      .fv-shot--icon {
+        display: grid;
+        place-items: center;
+      }
+      .fv-shot--phones,
+      .cse-phones {
+        display: flex;
+        justify-content: center;
+        gap: 4%;
+        padding: 24% 4% 0; /* the phones run off the bottom edge */
+      }
+      .fv-shot--phones {
+        gap: 3%;
+        padding: 19% 3% 0;
+      }
+      .fv-shot--phones > img,
+      .cse-phones img {
+        flex: 1 1 0;
+        width: 0;
+        min-width: 0;
+        height: auto;
+        object-fit: contain;
+        align-self: flex-start;
+        transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .fv-shot--phones > img:nth-child(2),
+      .cse-phones img:nth-child(2) {
+        margin-top: -4%;
+      }
       @media (hover: hover) {
-        .fv-card:hover {
-          border-color: color-mix(in srgb, var(--grey1) 14%, transparent);
-          background-color: color-mix(in srgb, var(--wash1) 26%, var(--body-bg));
+        /* grows from its foot, so it never lifts off the bottom edge */
+        .fv-card:hover .fv-shot > img {
+          transform: scale(1.025);
+          transform-origin: center bottom;
         }
-        .fv-card:hover .fv-card-name {
-          background-size: 100% 1px;
+        .fv-card:hover .fv-card-name,
+        .cse-main:hover .cse-name {
+          color: var(--accent);
         }
       }
-      .fv-card:active {
-        transform: scale(0.99);
+      .fv-card-text,
+      .fv-card-arrow {
+        grid-area: 2 / 1; /* the arrow sits on the name's line */
       }
       .fv-card-text {
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 4px;
         min-width: 0;
       }
       .fv-card-name {
-        align-self: flex-start;
-        width: fit-content;
-        font-family: "Hanken Grotesk", sans-serif;
+        padding-right: 28px;
         font-weight: 600;
-        font-size: 15.5px;
+        font-size: 18px;
         line-height: 1.35;
+        letter-spacing: -0.01em;
         color: var(--grey1);
-        background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-        transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: color 0.18s ease;
       }
       .fv-card-desc {
-        font-size: 13.5px;
-        line-height: 1.5;
+        font-size: 14px;
+        line-height: 1.55;
+        text-wrap: pretty;
         color: var(--grey2);
       }
-      /* "Agency · dev + design" as the same pills as Selected work's tags */
-      .fv-card-meta {
+      /* the numbers, as one quiet line */
+      .fv-card-meta,
+      .cse-foot .sw-tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px;
-        margin-top: 6px;
+        gap: 0;
+        margin: 6px 0 0 -13px;
+        clip-path: inset(0 0 0 13px); /* hides the dot that starts a line */
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--grey3);
+      }
+      .cse-foot .sw-tags li {
+        padding: 0;
+        border: 0;
+        background: none;
+        font-size: inherit;
+        line-height: inherit;
+        letter-spacing: 0;
+        text-transform: none;
+        color: inherit;
       }
       .fv-card-meta > span {
-        padding: 0 7px 0.5px;
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        background: color-mix(in srgb, var(--wash1) 28%, var(--body-bg));
-        font-family: "Hanken Grotesk", sans-serif;
-        font-size: 11px;
-        line-height: 20px;
-        letter-spacing: 0.02em;
+        display: inline-block;
+      }
+      .fv-card-meta > span::first-letter {
         text-transform: uppercase;
-        white-space: nowrap;
-        color: var(--grey2);
+      }
+      .fv-card-meta > span,
+      .cse-foot .sw-tags li {
+        padding-left: 13px;
+        background: radial-gradient(circle, currentColor 1px, transparent 1.5px) 0 50% / 13px 13px no-repeat;
       }
       .fv-card-arrow {
-        display: grid;
-        place-items: center;
-        width: 24px;
+        display: flex;
+        align-items: center;
+        place-self: start end;
         height: 24px;
         color: var(--grey3);
         transition:
@@ -3035,32 +3322,144 @@
           transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       }
       @media (hover: hover) {
-        .fv-card:hover .fv-card-arrow {
-          color: var(--grey1);
-          transform: rotate(-45deg);
+        .fv-card:hover .fv-card-arrow,
+        .cse-main:hover .cse-cue {
+          color: var(--accent);
+          transform: translate(2px, -2px);
         }
       }
-      /* phones: icon and arrow share the top row, the text runs full width
-         under them, and the case-study pill drops below the card */
+
+      /* Case studies: one full-width feature each. The product on a big
+         tile, then the problem in a sentence and the result as tags; the
+         card opens the case study, the side link opens the product. */
+      .cse {
+        grid-column: 1 / -1;
+      }
+      .cse--half {
+        grid-column: auto;
+      }
+      .cse-main {
+        display: block;
+        text-decoration: none;
+        border-radius: 12px;
+      }
+      .cse-main:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      .cse-tile {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 3 / 2;
+        margin-bottom: 24px;
+        border-radius: 12px;
+      }
+      .cse--half .cse-tile {
+        margin-bottom: 24px;
+        border-radius: 12px;
+        aspect-ratio: 4 / 3;
+      }
+      .cse-phones {
+        width: 94%;
+        align-self: start;
+        padding: 15% 0 0; /* the phones run off the bottom edge */
+        gap: 4%;
+      }
+      .cse-web {
+        align-self: end;
+        width: 90%;
+        margin-bottom: -8px; /* spare picture for the hover lift */
+        padding: 5px 5px 0;
+        border-radius: 12px 12px 0 0;
+        background: rgba(255, 255, 255, 0.6);
+        box-shadow:
+          inset 0 0 0 1px rgba(20, 20, 40, 0.06),
+          0 18px 40px -16px rgba(15, 25, 60, 0.35);
+        transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .cse-web img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 8px 8px 0 0;
+      }
+      .cse-logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: 0 0 0 1px rgba(20, 20, 40, 0.06);
+      }
+      @media (hover: hover) {
+        .cse-main:hover .cse-web,
+        .cse-main:hover .cse-phones img {
+          transform: translateY(-5px);
+        }
+      }
+      /* full-width cards stay low on desktop, so one never fills the screen */
+      @media (min-width: 601px) {
+        .cse:not(.cse--half) .cse-tile {
+          aspect-ratio: 2 / 1;
+        }
+        .cse:not(.cse--half) .cse-web {
+          align-self: start;
+          width: 80%;
+          margin-top: 6%;
+        }
+        .cse:not(.cse--half) .cse-phones {
+          width: 76%;
+          padding-top: 10%;
+        }
+      }
+      .cse-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .cse-name {
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+        color: var(--grey1);
+        transition: color 0.18s ease;
+      }
+      .cse-cue {
+        flex: none;
+        display: flex;
+        align-items: center;
+        height: 28px;
+        color: var(--grey3);
+        transition:
+          color 0.2s ease,
+          transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .cse--half .cse-name {
+        font-size: 18px;
+      }
+      .cse--half .cse-cue {
+        height: 24px;
+      }
+      .cse-line {
+        display: block;
+        max-width: 30em;
+        margin-top: 4px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--grey2);
+        text-wrap: pretty;
+      }
+      .cse-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
       @media (max-width: 600px) {
-        .fv-card {
-          row-gap: 12px;
-        }
-        .fv-card-text {
-          grid-column: 1 / -1;
-          grid-row: 2;
-        }
-        .fv-card-arrow {
-          grid-column: 3;
-          grid-row: 1;
-        }
-        .fv-card-group > .fv-case-study {
-          position: static;
-          align-self: flex-start;
-          margin-left: 2px;
-        }
-        .fv-card-group:has(> .fv-case-study) .fv-card-meta {
-          padding-right: 0;
+        .fv-grid {
+          grid-template-columns: minmax(0, 1fr);
+          row-gap: 48px;
         }
       }
 
@@ -3166,61 +3565,97 @@
       .folder-view .gold-mine {
         margin-top: 4px;
       }
-      /* Receipts: hard numbers in a tile grid. Each tile carries its own --i
-         so the existing .is-revealed observer staggers them like the bubbles
-         it replaced. */
+      /* Receipts: one big number, then six smaller ones under hairlines.
+         Each carries its own --i so the .is-revealed observer staggers them. */
+      .gm-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .gm-lead {
+        margin: 0 0 32px;
+      }
       .gm-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-        gap: 10px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px 24px;
         list-style: none;
         margin: 0;
         padding: 0;
       }
-      /* An odd tile count would strand the last tile alone on its row;
-         let it span the grid so it reads as the closing stat. */
-      .gm-stat:last-child:nth-child(odd) {
-        grid-column: 1 / -1;
-      }
-      .gm-stat {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        padding: 14px 15px;
-        border: 1px solid var(--surface-border, rgba(0, 0, 0, 0.08));
-        border-radius: 12px;
-        background: var(--chat-surface, #fafafa);
+      .gm-grid .gm-stat {
+        padding-top: 16px;
+        border-top: 1px solid color-mix(in srgb, var(--grey1) 12%, transparent);
       }
       .gm-num {
         font-family: "Bricolage Grotesque", sans-serif;
-        font-weight: 800;
+        font-weight: 500;
         font-size: 24px;
         line-height: 1;
         letter-spacing: -0.03em;
         color: var(--grey1);
         font-variant-numeric: tabular-nums;
       }
+      .gm-lead .gm-num {
+        font-size: clamp(48px, 14vw, 64px);
+        font-weight: 700; /* display, like the footer line */
+        letter-spacing: -0.045em;
+      }
       .gm-cap {
-        font-family: "Hanken Grotesk", sans-serif;
-        font-size: 12.5px;
-        line-height: 1.4;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--grey2);
+        text-wrap: pretty;
+      }
+      .gm-lead .gm-cap {
+        max-width: 30em;
+        font-size: 16px;
+      }
+      /* the screenshots, on the same framed cards as the other folders */
+      .win-h {
+        margin: 64px 0 24px;
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 500;
+        font-size: 24px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: var(--grey1);
+      }
+      .win-note {
+        margin: 32px 0 0;
+        font-size: 14px;
+        line-height: 1.55;
         color: var(--grey2);
       }
-      .gm-note {
-        margin-top: 16px;
-        max-width: 62ch;
-        font-family: "Hanken Grotesk", sans-serif;
-        font-size: 13px;
-        line-height: 1.55;
-        color: var(--grey3);
+      .win-grid .fv-shot {
+        aspect-ratio: 3 / 2;
       }
-      .gold-mine .gm-stat,
-      .gold-mine .gm-note {
+      @media (max-width: 600px) {
+        .gm-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        /* two up: sixteen full-width screenshots would be a very long scroll */
+        .win-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 32px 28px;
+        }
+        .win-grid .fv-shot {
+          margin-bottom: 18px;
+          border-radius: 12px;
+        }
+        .win-grid .fv-card-name {
+          padding-right: 18px;
+          font-size: 16px;
+        }
+        .win-grid .fv-card-desc {
+          font-size: 14px;
+        }
+      }
+      .gold-mine .gm-stat {
         opacity: 0;
         transform: translateY(10px);
       }
-      .gold-mine.is-revealed .gm-stat,
-      .gold-mine.is-revealed .gm-note {
+      .gold-mine.is-revealed .gm-stat {
         animation: gmBubble 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         animation-delay: calc(var(--i) * 0.08s);
       }
@@ -3231,13 +3666,11 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .gold-mine .gm-stat,
-        .gold-mine .gm-note {
+        .gold-mine .gm-stat {
           opacity: 1;
           transform: none;
         }
-        .gold-mine.is-revealed .gm-stat,
-        .gold-mine.is-revealed .gm-note {
+        .gold-mine.is-revealed .gm-stat {
           animation: none;
         }
       }
@@ -3250,7 +3683,6 @@
       .show-more-btn,
       .mode-btn,
       .fv-back,
-      .fv-next,
       .gh-link,
       .case-study-link {
         transition-property:
@@ -3264,7 +3696,6 @@
       .show-more-btn:active,
       .mode-btn:active,
       .fv-back:active,
-      .fv-next:active,
       .gh-link:active,
       .case-study-link:active {
         transform: scale(0.97);
@@ -3287,6 +3718,7 @@
       }
 
       /* the intro sentence fades up on Creative */
+      body.creative-mode .ch-hook,
       body.creative-mode .ch-blurb {
         opacity: 0;
         animation: rvFade 0.6s ease 0.1s forwards;
@@ -3302,6 +3734,7 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
+        body.creative-mode .ch-hook,
         body.creative-mode .ch-blurb {
           animation: none;
           opacity: 1;
@@ -3354,13 +3787,6 @@
         display: block;
       }
 
-      /* Some brand marks are white on transparent (Annotations), so they
-         disappear on the default white tile. Give those a dark ground. */
-      .fv-card-icon--dark {
-        background: #17171a;
-        border-color: transparent;
-      }
-
       .fv-card-icon--mono {
         --h: 220; /* unique hue per tile (set inline); drives the gradient */
         background:
@@ -3380,14 +3806,7 @@
          centered so a full-width folder reads as a card, not a billboard. */
       @media (max-width: 600px) {
         .folders {
-          grid-template-columns: repeat(4, 1fr);
-          gap: 0 6px;
-        }
-        .folders > .folder:last-child:nth-child(3n + 1) {
-          grid-column: span 2;
-        }
-        .folders > .folder:last-child:nth-child(odd) {
-          grid-column: 2 / span 2;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .ff-name {
           font-size: 14px;
@@ -3457,6 +3876,17 @@
       @media (min-width: 1600px) { .page-shell, .cloud, .tree, .theme-toggle, .tow, .garden > * { zoom: 1.15; } }
       @media (min-width: 1920px) { .page-shell, .cloud, .tree, .theme-toggle, .tow, .garden > * { zoom: 1.3; } }
       @media (min-width: 2560px) { .page-shell, .cloud, .tree, .theme-toggle, .tow, .garden > * { zoom: 1.55; } }
+      /* vw doesn't shrink with the zoom, so the full-width video strip ran
+         past the screen: divide the zoom back out. */
+      @media (min-width: 1600px) { .photo-scroller { --half: calc(50vw / 1.15); } }
+      @media (min-width: 1920px) { .photo-scroller { --half: calc(50vw / 1.3); } }
+      @media (min-width: 2560px) { .photo-scroller { --half: calc(50vw / 1.55); } }
+      @media (min-width: 1600px) {
+        .photo-scroller {
+          margin-inline: calc(50% - var(--half));
+          padding-inline: calc(var(--half) - 50%);
+        }
+      }
       /* The doll is sized and placed in CSS px, so scale it with the page:
          it then stands beside the footer text exactly as it does at 1440. */
       @media (min-width: 1600px) { .dz { --z: 1.15; --s: calc(0.46 * 1.15); left: calc(50% + 196px * 1.15); } }
@@ -3483,7 +3913,7 @@
         height: 148px;
         /* the page column already spaces sections 64px apart */
         margin: 0;
-        border-radius: 18px;
+        border-radius: 12px;
         overflow: hidden;
       }
       .race-canvas {
@@ -3518,7 +3948,7 @@
          of near-white. (Light mode keeps grey1  near-black body is normal.)
          :not(.cb) keeps chat bubbles out  they set their own text colors
          (white on the accent bubbles) and must not be dimmed. */
-      [data-theme="dark"] .homepage .article p:not(.cb):not(.profile-role) {
+      [data-theme="dark"] .homepage .article p:not(.cb) {
         color: #b7b7bf;
       }
       @media (prefers-color-scheme: dark) {
@@ -3535,7 +3965,7 @@
         :root:not([data-theme="light"]) .mode-btn:not(.is-active) {
           color: var(--grey2);
         }
-        :root:not([data-theme="light"]) .homepage .article p:not(.cb):not(.profile-role) {
+        :root:not([data-theme="light"]) .homepage .article p:not(.cb) {
           color: #b7b7bf;
         }
       }
@@ -3547,7 +3977,7 @@
           --body-color: #eaeaea;
           --grey1: #eaeaea;
           --grey2: #94949d;
-          --grey3: #787880;
+          --grey3: #7e7e87;
           --wash1: #2a2a32;
           --wash2: #1c1c22;
           --border: #2a2a32;
@@ -3579,7 +4009,7 @@
         --body-color: #eaeaea;
         --grey1: #eaeaea;
         --grey2: #94949d;
-        --grey3: #787880;
+        --grey3: #7e7e87;
         --wash1: #2a2a32;
         --wash2: #1c1c22;
         --border: #2a2a32;
@@ -4299,21 +4729,6 @@
       }
       .kw-ai-logos img:last-child {
         transform: rotate(10deg) translateY(1px);
-      }
-
-      /* Achievement shots: caption under each screenshot */
-      .shots-scroller figure.win-shot {
-        margin: 0;
-        flex: none;
-      }
-      .win-cap {
-        display: block;
-        margin-top: 7px;
-        max-width: 300px;
-        font-size: 11.5px;
-        line-height: 1.45;
-        color: var(--grey3);
-        white-space: normal;
       }
 
       /* Logo-less icon tiles: the gradient drifts slowly. A conic layer twice
