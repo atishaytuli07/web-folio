@@ -1875,17 +1875,19 @@
           transition: none;
         }
       }
+      /* Creative reads at one size, 16px, like the intro: a name stands out
+         by weight and colour, not by being bigger */
       .sw-title {
         display: block;
         margin-top: 14px;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 18px;
-        line-height: 1.4;
+        font-size: 16px;
+        line-height: 1.5;
         letter-spacing: -0.005em;
-        color: var(--grey1);
+        color: var(--grey2);
       }
       .sw-title strong {
-        font-weight: 600; /* Hanken is declared 400-600; 700 rendered as 600 anyway */
+        font-weight: 500;
         color: var(--grey1);
         transition: color 0.18s ease;
       }
@@ -1933,9 +1935,9 @@
         display: block;
         margin-top: 14px;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 18px;
-        font-weight: 600;
-        line-height: 1.4;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.5;
         letter-spacing: -0.005em;
         color: var(--grey1);
         transition: color 0.18s ease;
@@ -3265,10 +3267,10 @@
       }
       .fv-card-name {
         padding-right: 28px;
-        font-weight: 600;
-        font-size: 18px;
-        line-height: 1.35;
-        letter-spacing: -0.01em;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 1.5;
+        letter-spacing: -0.005em;
         color: var(--grey1);
         transition: color 0.18s ease;
       }
@@ -3418,10 +3420,10 @@
         gap: 12px;
       }
       .cse-name {
-        font-size: 18px;
-        font-weight: 600;
-        line-height: 1.35;
-        letter-spacing: -0.01em;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: -0.005em;
         color: var(--grey1);
         transition: color 0.18s ease;
       }
@@ -3434,9 +3436,6 @@
         transition:
           color 0.2s ease,
           transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .cse--half .cse-name {
-        font-size: 18px;
       }
       .cse--half .cse-cue {
         height: 24px;
@@ -3645,7 +3644,6 @@
         }
         .win-grid .fv-card-name {
           padding-right: 18px;
-          font-size: 16px;
         }
         .win-grid .fv-card-desc {
           font-size: 14px;
