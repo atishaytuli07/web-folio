@@ -37,6 +37,8 @@
   }
 }
 .ask [hidden] { display: none; }
+/* on <body>, which hands it to the page (see app.css) */
+body.ask-open { overflow: hidden; }
 
 .ask-panel {
   position: fixed;

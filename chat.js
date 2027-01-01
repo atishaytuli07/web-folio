@@ -23,40 +23,40 @@
       re: /make ?my ?ai ?site|\bmmas\b|linkedin (to|into) (a )?portfolio|portfolio (maker|builder)/,
       about: [
         "MakeMyAISite turns your LinkedIn profile or resume into a live portfolio website in about 30 seconds. Then a jobs tab matches you to real openings.",
-        "I designed the product flow, the marketing site and all 10 templates. One of them is a pixel-art game you walk through.",
+        "I was its only designer. I designed the app’s flow, and designed and coded the landing page and all 10 templates.",
         "[Read the case study](/case-studies/makemyaisite) or [try it](https://www.makemyaisite.com/)",
       ],
       problem: [
         "People were leaving at the signup wall. We asked for an email before showing them anything, and nobody trusts a tool they haven’t seen work.",
-        "So I flipped the order: watch your portfolio get built first, sign up after.",
+        "So I flipped the order: watch your portfolio get built first, sign up after. Almost 70% of its users came after that change.",
       ],
       process: [
         "The big decision was to put the product first. You paste your LinkedIn, see your real portfolio build, flip through templates, and only then sign up.",
-        "It wasn’t smooth. My first two or three versions got rejected, so I took the notes and went again. [More in the case study](/case-studies/makemyaisite)",
+        "It wasn’t smooth. My first two landing pages got rejected for being too general, so I took the notes and went again. [More in the case study](/case-studies/makemyaisite)",
       ],
       role: [
-        "I designed the full product flow, the marketing site, the logo and all 10 templates, and I ran the SEO and the social posts. A frontend and a backend developer built the app.",
+        "I was the only designer. I designed the app’s flow, designed and coded the landing page and all 10 templates, made the logo and the social posts, and ran the SEO, AEO and growth. Two developers worked with me: one on the backend and deployment, one on the rest of the frontend.",
       ],
-      result: ["40,000+ visitors, 6,500+ users and 5,500+ portfolios built. All organic, no ads."],
+      result: ["40,000+ visitors, 5,000+ users. All organic, no ads.", "And a few people emailed us to say they got a job using the portfolio they made there."],
       learned: [
-        "That distribution is harder than building. The product worked, but many people who needed it never heard of it.",
-        "If I did it again, I’d build the public gallery first instead of last.",
+        "That building is the easy part and getting users is the hard part. The product worked, but many people who needed it never heard of it.",
+        "If I did it again, I’d understand exactly who it’s for first, and start reaching them from day one.",
       ],
       link: ["Here: [makemyaisite.com](https://www.makemyaisite.com/), and [the case study](/case-studies/makemyaisite)"],
-      templates: ["There are 10, and I designed all of them. Six are scrolling portfolios, three work like a desktop (Windows XP, Windows 11 and macOS), and one is a pixel-art game."],
-      free: ["Yes, it’s free for now, while it grows. [Try it](https://www.makemyaisite.com/)"],
+      templates: ["I designed and coded 10. Six are scrolling portfolios and three work like a desktop (Windows XP, Windows 11 and macOS). The tenth, a pixel-art game, is coming next."],
+      free: ["Yes, it’s free to start. [Try it](https://www.makemyaisite.com/)"],
       tools: ["Next.js, React, TypeScript and Tailwind, with GSAP, Framer Motion and Lenis for the motion."],
     },
     roofbros: {
       name: "RoofBros",
       re: /roof ?bros?|roofing|roofers?|smart quote/,
       about: [
-        "RoofBros is an iOS and Android app for Australian roofers. They measure a roof from satellite, quote the job and order materials from their phone.",
+        "RoofBros is an iOS and Android app for Australian roofers. They measure a roof from aerial photos, quote the job and order materials from their phone.",
         "I was the only designer: UX, UI, the design system and a working prototype. 74 screens.",
         "[Read the case study](/case-studies/roofbros)",
       ],
       problem: [
-        "The old web tool was made for a homeowner getting one estimate. The real user is a roofer quoting three to five times a day, on a roof, in the sun, often in gloves.",
+        "The old web tool was made for a homeowner getting one estimate. I pictured a roofer quoting three to five times a day, on a roof, in the sun, often in gloves.",
         "So I made the job the centre of the app, not the quote. One address holds the measurement, quotes, photos and deliveries.",
       ],
       process: [
@@ -65,8 +65,8 @@
         "[More in the case study](/case-studies/roofbros)",
       ],
       role: ["Everything on the design side: UX, UI, flows, design system and prototype. I was the only designer on it."],
-      result: ["The client approved the design and flow, and it went into build. Their main ask was more fields, not changes to the structure."],
-      time: ["Three days for the first version, plus one more for the client’s review notes. 74 screens in total."],
+      result: ["The client approved the design and flow, and it went into build. They asked for more tile details and some new wording, not changes to the structure."],
+      time: ["Four days, including the prototype and the client’s approval. 74 screens in total."],
       learned: ["To check my work against the real thing. I’d made up quantities that looked right, and the actual calculator proved most of them wrong."],
       link: ["There’s no public link while it’s being built. The main screens are in [the case study](/case-studies/roofbros)."],
       removed: ["Five features I’d already built. One was a glossary of trade words, until I realised that explaining a roofer’s own words back to them is rude. Another was a Deliveries tab, because a delivery belongs to a job."],
@@ -77,21 +77,21 @@
       name: "DSOL",
       re: /\bd ?sol\b|\bhrm?s?\b app|internal app|attendance/,
       about: [
-        "DSOL is the app Designing Solutions runs its workday on: jobs, attendance, leaves, expenses and more, on iOS and Android.",
-        "One app had to fit a surveyor on a rooftop and a manager at a desk. I was the only product designer on it.",
+        "DSOL is the app Designing Solutions runs its workday on: jobs, attendance, leaves, expenses and more, on iOS and Android. An admin panel and a training app go with it.",
+        "One app had to fit survey, CAD, IT and HR, who all do completely different work. I was the only product designer on it.",
         "[Read the case study](/case-studies/dsol)",
       ],
       problem: [
-        "A surveyor, an accountant and a manager barely share the same three screens. A tab for everything drowns people, and an app per role is a mess to maintain.",
-        "So I went with four tabs and one hub. Anything you can’t access is greyed out, not hidden, so the app never looks empty.",
+        "Survey, CAD, IT and HR need completely different things, and it all ran on Telegram, Excel and a paper register. Two apps would have covered it, but nobody wants to check in on one app and work in another.",
+        "So it’s one app, with four tabs and one hub. Anything you can’t access is greyed out, not hidden, so the app never looks empty.",
       ],
       process: [
         "Fewer tabs, not more: Home, Jobs, Attendance, Profile. Everything else is one tap away in a quick-actions hub.",
         "I’d already designed the company’s websites, so I knew how its field teams work. [More here](/case-studies/dsol)",
       ],
-      role: ["I was the sole product designer: UI, UX and the full flow. The in-house team built it."],
+      role: ["I was the only product designer on the app, the admin panel, the training app and the company’s three websites. The in-house team built the app."],
       result: ["100+ employees use it daily. Office staff open it 5 to 6 times a day, field crews 20+ times. What they mention most is how easy it is to get around."],
-      time: ["About two weeks for the full UI, UX and flow. It went fast because I already knew the company."],
+      time: ["About two weeks for the mobile app’s full UI, UX and flow. It went fast because I already knew the company."],
       look: ["The colours come from the company logo, and they became the app’s four themes: DS Core (blue), DS Bloom (green), DS Spark (orange) and DS Shadow (dark). [See them here](/case-studies/dsol#look)"],
       link: ["It’s an internal app, so there’s no public link. [The case study](/case-studies/dsol) shows how it works."],
     },
@@ -198,7 +198,7 @@
     roadside: {
       name: "Roadside Coder redesign",
       re: /roadside/,
-      about: ["I use the Roadside Coder course app every day, so I redesigned it from scratch. It’s self-initiated, not client work. [Open it in Figma](https://www.figma.com/design/w4v7jpt2IbIFyO19qCwGo3/Workspace?node-id=26-4610)"],
+      about: ["I use the Roadside Coder course app every day, so I redesigned it from scratch. It’s self-initiated, not client work. [Read the case study](/case-studies/roadsidecoder), or [open it in Figma](https://www.figma.com/design/w4v7jpt2IbIFyO19qCwGo3/Workspace?node-id=26-4610)"],
       link: ["[Open it in Figma](https://www.figma.com/design/w4v7jpt2IbIFyO19qCwGo3/Workspace?node-id=26-4610)"],
     },
     oops: {
@@ -454,8 +454,9 @@
       id: "awards",
       re: /awards?|achievements?|featured|recogni[sz]\w*|nominat\w*|\bmuzli\b|\bpress\b|visitors|traffic|how many (users|people)|downloads|biggest numbers/,
       say: [
-        "Four of my products have had nearly 150,000 visitors between them.",
+        "Four products I’ve worked on have had nearly 150,000 visitors between them.",
         "This portfolio was nominated for Muzli Picks, WD Awards and Top Design King, and my work has been featured on 10+ platforms. All organic, none of it paid for.",
+        "It also scores 100 in all four Google PageSpeed categories on mobile: performance, accessibility, best practices and SEO.",
       ],
       next: ["What’s your best project?"],
     },
@@ -504,7 +505,7 @@
     {
       id: "seo",
       re: /\bseo\b|\baeo\b|search (engine|ranking)|rank on google/,
-      say: ["Yes, on-page SEO. MakeMyAISite ranks #2 on Google for “linkedin to portfolio maker”, and all of its traffic is organic."],
+      say: ["Yes, on-page SEO. MakeMyAISite is #1 on Google for “ai linkedin portfolio maker”, and Google’s AI Overview and ChatGPT name it too. All of its traffic is organic."],
       next: ["Tell me about MakeMyAISite"],
     },
     {
@@ -529,7 +530,7 @@
       id: "weakness",
       re: /weakness\w*|\bfail(ed|ure|ures)?\b|rejected/,
       say: [
-        "My first SaaS landing page got rejected two or three times. More experienced designers told me plainly it wasn’t good.",
+        "My first SaaS landing page got rejected twice. An outside product designer said it was too general, not about one specific problem.",
         "That was hard to hear. I took every note and kept going, and that page is the MakeMyAISite site that’s live now.",
       ],
       about: "makemyaisite",
@@ -839,8 +840,20 @@
     panel.style.left = Math.max(12, Math.min(x, maxX)) + "px";
     panel.style.top = Math.max(12, Math.min(y, maxY)) + "px";
   }
+  // The page behind holds still while the window is open.
+  function hold(on) {
+    document.body.classList.toggle("ask-open", on);
+    if (window.lenis) window.lenis[on ? "stop" : "start"]();
+  }
+  // Older iPhones scroll a locked page anyway: only a conversation long
+  // enough to scroll may take a swipe (two fingers still zoom).
+  document.addEventListener("touchmove", function (e) {
+    if (panel.hidden || e.touches.length > 1 || !e.cancelable) return;
+    if (!(log.contains(e.target) && log.scrollHeight > log.clientHeight)) e.preventDefault();
+  }, { passive: false });
   function open() {
     panel.hidden = false;
+    hold(true);
     say.setAttribute("aria-expanded", "true");
     if (!placed) {
       // just under the bubble it came from
@@ -859,6 +872,7 @@
   function shut() {
     var inside = panel.contains(document.activeElement);
     panel.hidden = true;
+    hold(false);
     placed = false;
     say.setAttribute("aria-expanded", "false");
     if (inside) say.focus({ preventScroll: true });

@@ -506,6 +506,19 @@ a {
   --mark-bg: #e2f0fa;
   --shade: 10, 35, 60;
 }
+.cw--roadside {
+  --deep: #97b8f5;
+  --pale: #c8d9fa;
+  --mark: #0f55c8;
+  --mark-bg: #e5eefe;
+  --shade: 15, 35, 80;
+}
+[data-theme="dark"] .cw--roadside {
+  --deep: #1f3a6e;
+  --pale: #172643;
+  --mark: #9dc0ff;
+  --mark-bg: #12264a;
+}
 [data-theme="dark"] .cw--roofbros {
   --deep: #4d2c20;
   --pale: #2c1d17;
@@ -531,6 +544,12 @@ a {
   --mark-bg: #0e2538;
 }
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cw--roadside {
+    --deep: #1f3a6e;
+    --pale: #172643;
+    --mark: #9dc0ff;
+    --mark-bg: #12264a;
+  }
   :root:not([data-theme="light"]) .cw--roofbros {
     --deep: #4d2c20;
     --pale: #2c1d17;
@@ -642,46 +661,21 @@ a {
 .cw-links a:hover {
   text-decoration-color: currentColor;
 }
-/* the picture: one screen in the middle, real pieces of the product beside it */
+/* the picture: one screen of the product, nothing beside it */
 .cw .cw-show {
   height: 440px;
   margin-top: 40px;
-}
-.cw-show--app {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 248px minmax(0, 1fr);
-  gap: 24px;
-  padding: 44px 24px 0;
 }
 .cw-phone {
   width: 100%;
   filter: drop-shadow(0 16px 20px rgba(var(--shade), 0.22));
 }
-.cw-side {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  height: 352px; /* centred in the whole tile, not under its top padding */
-}
-.cw-side .cw-crop {
-  padding: 10px;
-}
-/* a website: its own templates stand behind the homepage */
+/* a website: its homepage, running off the bottom edge */
 .cw-show--web img {
   position: absolute;
   max-width: none;
   border-radius: 10px;
   box-shadow: var(--card);
-}
-.cw-show--web .cw-back {
-  top: 40px;
-  left: 32px;
-  width: 340px;
-}
-.cw-show--web .cw-back + .cw-back {
-  left: auto;
-  right: 32px;
 }
 .cw-show--web .cw-front {
   top: 104px;
@@ -694,6 +688,73 @@ a {
   width: 664px;
   margin-left: -332px;
 }
+/* an app: one phone, big, running off the bottom edge */
+.cw-show--one {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding-top: 44px;
+}
+.cw-show--one .cw-phone {
+  width: 320px;
+}
+/* two screens of an app, side by side */
+.cw-show--two {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 36px;
+  padding-top: 44px;
+}
+.cw-show--two .cw-phone {
+  width: 276px;
+}
+/* a desktop screen with the phone in front, tops level */
+.cw-show--both > img {
+  position: absolute;
+  top: 44px;
+}
+.cw-show--both .cw-desk {
+  left: 36px;
+  width: calc(100% - 104px); /* its right edge stays behind the phone */
+  height: 410px;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 10px;
+  box-shadow: var(--card);
+}
+.cw-show--both .cw-phone {
+  right: 36px;
+  width: 212px;
+  border-width: 6px;
+  border-radius: 34px;
+}
+/* the pixels lit by the pointer (hero-pixels.js) */
+.cw-px {
+  position: absolute;
+  z-index: -1;
+  color: color-mix(in srgb, var(--deep) 72%, var(--mark));
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+[data-theme="dark"] .cw-px {
+  color: color-mix(in srgb, var(--deep) 62%, var(--mark));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cw-px {
+    color: color-mix(in srgb, var(--deep) 62%, var(--mark));
+  }
+}
+/* a screen exported without its phone gets the same black edge */
+.is-bare {
+  border: 6px solid #0b0b0d;
+  border-radius: 34px;
+  background: #0b0b0d;
+}
+.cw-phone.is-bare {
+  border-width: 8px;
+  border-radius: 50px;
+}
 .cw :is(.cw-long, .cw-end p, .cw-check td, .cw-minute p) {
   font-weight: 500;
 }
@@ -701,6 +762,7 @@ a {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  overflow: clip; /* hidden can still be scrolled by the browser */
   max-width: var(--wide);
   border-radius: 12px;
   background: var(--deep);
@@ -861,6 +923,104 @@ a {
 .cw-tile--half img {
   width: 216px;
 }
+/* a piece of a screen, centred in its tile */
+.cw-tile--mid {
+  display: grid;
+  place-items: center;
+  height: 340px;
+  padding: 24px;
+}
+.cw-tile--mid .cw-crop {
+  width: auto;
+  max-width: 100%;
+  max-height: 292px;
+}
+.cw-tile--tall {
+  height: 380px;
+}
+.cw-tile--tall .cw-crop {
+  max-height: 332px;
+}
+.cw .cw-four {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+  margin-top: 28px;
+  margin-bottom: 0;
+}
+.cw-four dt {
+  font-weight: 500;
+  color: var(--ink);
+}
+.cw-four dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+/* each department and what it needs, with the shared row last */
+.cw .cw-teams {
+  display: block;
+  margin-top: 32px;
+  margin-bottom: 0;
+  padding: 10px 28px;
+}
+.cw-teams > div {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+}
+.cw-teams > div + div {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.cw-teams dt {
+  font-weight: 500;
+  color: var(--ink);
+}
+.cw-teams dd {
+  margin: 0;
+}
+.cw-teams ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cw-teams li {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.cw-teams .is-all li {
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(20, 20, 40, 0.1);
+}
+@media (max-width: 600px) {
+  .cw .cw-teams {
+    padding: 8px 20px;
+  }
+  .cw-teams > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+.cw .cw-tile--rating {
+  display: grid;
+  place-items: center;
+  padding: 48px 24px;
+}
+.cw-tile--rating img {
+  width: min(100%, 370px);
+}
 /* three screens running off the bottom edge */
 .cw .cw-tile--run {
   display: flex;
@@ -920,6 +1080,11 @@ a {
   background: #fff;
   box-shadow: var(--card);
 }
+/* cut from an off-white screen: the edge matches it */
+.cw-crop.is-paper {
+  padding: 6px;
+  background: #fafafa;
+}
 .cw-crop.is-dark {
   background: #000;
 }
@@ -928,6 +1093,155 @@ a {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px 40px;
   padding: 32px;
+}
+/* two flows as steps on a line. The resting state is the finished drawing;
+   .is-wait empties it, and taking that away plays it through once. */
+.cw .cw-flow {
+  display: grid;
+  gap: 40px;
+  padding: 32px;
+}
+.cw-flow ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cw-flow li {
+  --t: calc(var(--from, 0s) + var(--i) * 0.45s);
+  position: relative;
+  padding: 28px 12px 0 0;
+  line-height: 1.4;
+  color: var(--ink-2);
+  transition: color 0.3s ease var(--t);
+}
+.cw-flow-new {
+  --from: 0.9s;
+}
+.cw-flow li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--mark);
+  border-radius: 50%;
+  background: var(--mark);
+  transition: background-color 0.3s ease var(--t), scale 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) var(--t);
+}
+/* the line to the next step: a faint track, and the part you have walked */
+.cw-flow li:not(:last-child) {
+  background: linear-gradient(color-mix(in srgb, var(--mark) 22%, transparent) 0 0) no-repeat 14px 6px / calc(100% - 14px) 2px;
+}
+.cw-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 14px;
+  width: calc(100% - 14px);
+  height: 2px;
+  background: var(--mark);
+  transform-origin: 0 0;
+  transition: scale 0.45s linear var(--t);
+}
+.cw-flow li.is-key {
+  font-weight: 500;
+  color: var(--ink);
+}
+.cw-flow-new li {
+  color: var(--ink);
+}
+.cw-flow li.is-key::before {
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--mark) 20%, transparent);
+}
+/* before: most people never got past the first step */
+.cw-flow-old li:not(:first-child)::before {
+  background: var(--pale);
+  border-color: color-mix(in srgb, var(--mark) 40%, var(--pale));
+}
+.cw-flow-old li.is-key::before {
+  box-shadow: none;
+}
+.cw-flow-old li:not(:last-child)::after {
+  scale: 0 1;
+}
+.cw-flow-old li:first-child:not(:last-child)::after {
+  scale: 0.35 1;
+}
+.cw-flow-old li:first-child {
+  color: var(--ink);
+}
+.cw-flow li span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--mark);
+  transition: opacity 0.4s ease 0.5s;
+}
+.cw-flow.is-wait :is(li, li span),
+.cw-flow.is-wait li::before,
+.cw-flow.is-wait li::after {
+  transition: none;
+}
+.cw-flow.is-wait li::before {
+  background: var(--pale);
+  scale: 0.8;
+}
+.cw-flow.is-wait :is(li, li:first-child:not(:last-child)):not(:last-child)::after {
+  scale: 0 1;
+}
+.cw-flow.is-wait li span {
+  opacity: 0;
+}
+.cw .cw-flow h3 {
+  margin: 0 0 20px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+/* phones: the two flows stand side by side and run downwards */
+@media (max-width: 600px) {
+  .cw .cw-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 24px 20px;
+  }
+  .cw-flow ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cw-flow li {
+    padding: 0 0 16px 26px;
+    font-size: 14px;
+  }
+  .cw-flow li:not(:last-child) {
+    min-height: 76px;
+    background-position: 6px 17px;
+    background-size: 2px calc(100% - 14px);
+  }
+  .cw-flow li:last-child {
+    padding-bottom: 0;
+  }
+  .cw-flow li::before {
+    top: 3px;
+  }
+  .cw-flow li:not(:last-child)::after {
+    top: 17px;
+    left: 6px;
+    width: 2px;
+    height: calc(100% - 14px);
+  }
+  .cw-flow-old li:not(:last-child)::after {
+    scale: 1 0;
+  }
+  .cw-flow-old li:first-child:not(:last-child)::after {
+    scale: 1 0.35;
+  }
+  .cw-flow.is-wait :is(li, li:first-child:not(:last-child)):not(:last-child)::after {
+    scale: 1 0;
+  }
 }
 .cw-minute h3,
 .cw-end h3 {
@@ -1093,25 +1407,45 @@ a {
     height: 400px;
     margin-top: 32px;
   }
-  .cw-show--app {
-    grid-template-columns: 248px;
-    justify-content: center;
-    padding: 36px 0 0;
+  .cw-show--one {
+    padding-top: 36px;
   }
-  .cw-side {
-    display: none;
+  .cw-show--one .cw-phone {
+    width: 260px;
+  }
+  .cw .cw-show--two {
+    gap: 14px;
+    height: 330px;
+    padding: 28px 14px 0;
+  }
+  .cw-show--two .cw-phone {
+    flex: 0 1 190px;
+    width: auto;
+    min-width: 0;
+  }
+  .cw-phone.is-bare {
+    border-radius: 42px;
+  }
+  .cw .cw-show--both {
+    height: 280px;
+  }
+  .cw-show--both > img {
+    top: 28px;
+  }
+  .cw-show--both .cw-desk {
+    left: 16px;
+    width: calc(100% - 60px);
+    height: 262px;
+  }
+  .cw-show--both .cw-phone {
+    right: 16px;
+    width: 132px;
+    border-width: 4px;
+    border-radius: 22px;
   }
   .cw .cw-show--web {
     height: auto;
     aspect-ratio: 1.62;
-  }
-  .cw-show--web .cw-back {
-    top: 8%;
-    left: 6%;
-    width: 43%;
-  }
-  .cw-show--web .cw-back + .cw-back {
-    right: 6%;
   }
   .cw-show--web .cw-front {
     top: 24%;

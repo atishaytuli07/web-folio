@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e12" media="(prefers-color-scheme: dark)" />
+    <title>Roadside Coder: course app redesign case study | Atishay Tuli</title>
+    <meta name="description" content="Redesigning the Roadside Coder course app I use every day: a streak, visible progress and one clear next step, so it feels like sitting down to study." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Atishay Tuli" />
+    <link rel="canonical" href="https://www.creativeatishay.in/case-studies/roadsidecoder" />
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/images/favicon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Atishay Tuli" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Roadside Coder: course app redesign case study" />
+    <meta property="og:description" content="Redesigning the Roadside Coder course app I use every day: a streak, visible progress and one clear next step, so it feels like sitting down to study." />
+    <meta property="og:url" content="https://www.creativeatishay.in/case-studies/roadsidecoder" />
+    <meta property="og:image" content="https://www.creativeatishay.in/images/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Atishay Tuli, design engineer, on a vintage sofa in a meadow beside a robot in a red sari" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@atishaytuli07" />
+    <meta name="twitter:creator" content="@atishaytuli07" />
+    <meta name="twitter:title" content="Roadside Coder: course app redesign case study" />
+    <meta name="twitter:description" content="Redesigning the Roadside Coder course app I use every day: a streak, visible progress and one clear next step, so it feels like sitting down to study." />
+    <meta name="twitter:image" content="https://www.creativeatishay.in/images/og.jpg" />
+    <script>try{var t=localStorage.getItem("folio-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <link rel="preload" href="/fonts/hanken-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-400_800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles/fonts.css" />
+    <link rel="stylesheet" href="/styles/case-study.css" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.creativeatishay.in/case-studies/roadsidecoder#article", "headline": "Roadside Coder: course app redesign case study", "description": "Redesigning the Roadside Coder course app I use every day: a streak, visible progress and one clear next step, so it feels like sitting down to study.", "image": "https://www.creativeatishay.in/images/case-studies/roadsidecoder/home.webp", "url": "https://www.creativeatishay.in/case-studies/roadsidecoder", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "en", "author": {"@id": "https://www.creativeatishay.in/#person"}, "publisher": {"@id": "https://www.creativeatishay.in/#person"}, "mainEntityOfPage": "https://www.creativeatishay.in/case-studies/roadsidecoder", "about": {"@type": "CreativeWork", "name": "Roadside Coder redesign"}}, {"@type": "Person", "@id": "https://www.creativeatishay.in/#person", "name": "Atishay Tuli", "url": "https://www.creativeatishay.in/", "jobTitle": "Design Engineer"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Atishay Tuli", "item": "https://www.creativeatishay.in/"}, {"@type": "ListItem", "position": 2, "name": "Roadside Coder redesign case study", "item": "https://www.creativeatishay.in/case-studies/roadsidecoder"}]}]}</script>
+  </head>
+  <body class="cr-page cw-page cw--roadside">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="cs-top">
+      <a class="cs-home" href="/#case-studies" aria-label="Back to case studies"><span aria-hidden="true">&larr;</span> Back</a>
+      <span class="cs-count">1 min read</span>
+    </header>
+    <main id="main" class="cr cw">
+      <nav class="cr-toc" aria-label="On this page">
+        <a class="cw-back" href="/#case-studies" aria-label="Back to case studies"><span aria-hidden="true">&larr;</span> Back</a>
+        <ol><li><a href="#minute">In a minute</a></li><li><a href="#problem">The problem</a></li><li><a href="#home">The home screen</a></li><li><a href="#course">The course</a></li><li><a href="#rest">Start and menu</a></li><li><a href="#results">Results</a></li></ol>
+        <a class="cw-up" href="#top">Go to top</a>
+      </nav>
+      <header class="cw-hero">
+        <p class="cw-meta">Case study<br />2026 &middot; self-initiated</p>
+        <h1>Roadside Coder</h1>
+        <p class="cw-hook">The course app I use every day, redesigned so opening it feels like sitting down to&nbsp;study.</p>
+        <p class="cw-intro"><span class="cw-logo"><img src="/images/favicons/logo-roadsidecoder.png" alt="" width="20" height="20" decoding="async" />Roadside Coder</span> teaches frontend interviews. Nobody asked me for this one. I&rsquo;m a student on it, and I <b>redesigned the whole app in&nbsp;Figma</b>.</p>
+        <p class="cw-links"><a href="https://www.figma.com/design/w4v7jpt2IbIFyO19qCwGo3/Workspace?node-id=26-4610" target="_blank" rel="noopener noreferrer">Open it in Figma <span aria-hidden="true">&#8599;</span></a></p>
+        <div class="cw-tile cw-show cw-show--two">
+          <img class="cw-phone" src="/images/case-studies/roadsidecoder/home.webp" alt="The redesigned home screen: a 7-day streak and this week&rsquo;s growth, with videos and the course below" width="620" height="1313" fetchpriority="high" decoding="async" />
+          <img class="cw-phone" src="/images/case-studies/roadsidecoder/lessons.webp" alt="The course, with a progress bar on every lesson" width="620" height="1313" decoding="async" />
+        </div>
+      </header>
+      <article>
+        <section class="cr-sec" id="minute" aria-labelledby="minute-h">
+          <h2 id="minute-h" class="cw-label"><mark>The one-minute version</mark></h2>
+          <div class="cw-tile cw-tile--soft cw-minute">
+            <div><h3>The problem</h3><p>A good course inside a very basic app. Students were asking for a better one in the reviews.</p></div>
+            <div><h3>What I designed</h3><p>An app that shows how far you&rsquo;ve come and what to do next.</p></div>
+            <div><h3>What I added</h3><ol><li>A daily streak</li><li>A progress tracker</li><li>A leaderboard</li></ol></div>
+            <div><h3>How it ended</h3><p>The founder really liked it. It couldn&rsquo;t ship, because an outside company manages the app.</p></div>
+          </div>
+        </section>
+        <p class="cw-long">The long version, <span>about a minute</span></p>
+        <section class="cr-sec" id="problem" aria-labelledby="problem-h">
+          <p class="cw-label"><mark>The problem</mark></p>
+          <h2 id="problem-h">A course I liked, in an app I didn&rsquo;t</h2>
+          <p>I use Roadside Coder more than almost any other app. One thing always bothered me: it&rsquo;s too basic. It works, but it never feels like a place to study. <b>I wasn&rsquo;t the only one. Many of the app&rsquo;s reviews are students asking for a better design.</b></p>
+          <p class="cr-ask">How do you make opening an app feel like sitting down to study?</p>
+        </section>
+        <section class="cr-sec" id="home" aria-labelledby="home-h">
+          <p class="cw-label"><mark>The home screen</mark></p>
+          <h2 id="home-h">Your progress comes first</h2>
+          <p>Before any video or offer, the home screen shows your own week. <b>The streak is the reason to come back, and the daily mission is what to do once you&rsquo;re here.</b></p>
+          <div class="cw-rows">
+            <div class="cw-row">
+              <div><h3>One card, every day</h3><p>Streak, videos, minutes and progress, with today&rsquo;s mission underneath.</p></div>
+              <div class="cw-tile cw-tile--soft"><img class="cw-crop is-paper" src="/images/case-studies/roadsidecoder/stats.webp" alt="A 7-day streak beside this week&rsquo;s videos, minutes and progress, above a Your daily mission button" width="772" height="322" loading="lazy" decoding="async" /></div>
+            </div>
+          </div>
+          <h3 class="cw-sub">The same card, before and after you buy</h3>
+          <div class="cw-pair">
+            <figure>
+              <div class="cw-tile cw-tile--mid cw-tile--tall"><img class="cw-crop is-paper" src="/images/case-studies/roadsidecoder/buy.webp" alt="The course card with its price and a Buy Now button" width="772" height="732" loading="lazy" decoding="async" /></div>
+              <figcaption><b>Before</b>The price and one button.</figcaption>
+            </figure>
+            <figure>
+              <div class="cw-tile cw-tile--mid cw-tile--tall"><img class="cw-crop is-paper" src="/images/case-studies/roadsidecoder/bought.webp" alt="The course card with its expiry date and a View Course button" width="772" height="744" loading="lazy" decoding="async" /></div>
+              <figcaption><b>After</b>The price goes. The button takes you to your course.</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="cr-sec" id="course" aria-labelledby="course-h">
+          <p class="cw-label"><mark>The course</mark></p>
+          <h2 id="course-h">You can see where you stopped</h2>
+          <p>A long course is easy to get lost in. <b>So every section carries its own progress bar, and inside it, videos and files each have one clear button.</b></p>
+          <div class="cw-pair">
+            <figure>
+              <div class="cw-tile cw-tile--half"><img src="/images/case-studies/roadsidecoder/lessons.webp" alt="The course sections, each with a progress bar" width="620" height="1313" loading="lazy" decoding="async" /></div>
+              <figcaption><b>Every section</b>What&rsquo;s in it, how long it takes, how much is done.</figcaption>
+            </figure>
+            <figure>
+              <div class="cw-tile cw-tile--half"><img src="/images/case-studies/roadsidecoder/videos.webp" alt="Inside a section: videos to watch and files to download" width="620" height="1313" loading="lazy" decoding="async" /></div>
+              <figcaption><b>Inside one</b>Videos and files, in one list.</figcaption>
+            </figure>
+          </div>
+          <h3 class="cw-sub">Close up</h3>
+          <div class="cw-rows">
+            <div class="cw-row">
+              <div><h3>Progress you can see</h3><p>The green bar tells you how much is left without opening anything.</p></div>
+              <div class="cw-tile cw-tile--soft"><img class="cw-crop is-paper" src="/images/case-studies/roadsidecoder/progress.webp" alt="A JavaScript section with 12 videos, 144 minutes and a progress bar part of the way along" width="780" height="246" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="cw-row">
+              <div><h3>Watch or download</h3><p>A video and a file look different, so you know what you&rsquo;ll get.</p></div>
+              <div class="cw-tile cw-tile--soft"><img class="cw-crop is-paper" src="/images/case-studies/roadsidecoder/watch.webp" alt="A video row with a Watch Video button, above a file row with a Download button" width="796" height="380" loading="lazy" decoding="async" /></div>
+            </div>
+          </div>
+        </section>
+        <section class="cr-sec" id="rest" aria-labelledby="rest-h">
+          <p class="cw-label"><mark>Start and menu</mark></p>
+          <h2 id="rest-h">The rest of the app, in the same blue</h2>
+          <div class="cw-pair">
+            <figure>
+              <div class="cw-tile cw-tile--half"><img src="/images/case-studies/roadsidecoder/splash.webp" alt="The opening screen: the Roadside Coder logo on a blue glow" width="620" height="1313" loading="lazy" decoding="async" /></div>
+              <figcaption><b>The opening</b>The logo, and nothing else.</figcaption>
+            </figure>
+            <figure>
+              <div class="cw-tile cw-tile--half"><img src="/images/case-studies/roadsidecoder/menu.webp" alt="The side menu, with Home, Progress Report, Settings, Refer and Earn, Rate Us and Share" width="620" height="1313" loading="lazy" decoding="async" /></div>
+              <figcaption><b>The menu</b>Your progress report sits right under Home.</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="cr-sec" id="results" aria-labelledby="results-h">
+          <p class="cw-label"><mark>Results</mark></p>
+          <h2 id="results-h">The founder liked it. It didn&rsquo;t ship.</h2>
+          <p>I didn&rsquo;t want to stop at the idea, so I sent the redesign to the founder. <b>He really liked it.</b> But an outside company manages the app, so it couldn&rsquo;t go live. It stays a Figma file, and I still use the app every&nbsp;day.</p>
+        </section>
+      </article>
+    </main>
+    <footer class="cw-foot">
+      <a href="/case-studies/makemyaisite"><span>Next:</span> MakeMyAISite <span aria-hidden="true">&rarr;</span></a>
+    </footer>
+    <script>
+      (function () {
+        var links = document.querySelectorAll(".cr-toc li a");
+        if (!links.length || !("IntersectionObserver" in window)) return;
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var a = map[e.target.id];
+            if (!a) return; // a short section with no link of its own
+            links.forEach(function (l) { l.removeAttribute("aria-current"); });
+            a.setAttribute("aria-current", "true");
+          });
+        }, { rootMargin: "-30% 0px -60% 0px" });
+        document.querySelectorAll(".cr-sec").forEach(function (s) { io.observe(s); });
+      })();
+    </script>
+    <script src="/hero-pixels.js" defer></script>
+  </body>
+</html>

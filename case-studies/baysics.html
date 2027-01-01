@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fbf7ef" />
+    <title>Baysics: restaurant training app case study | Atishay Tuli</title>
+    <meta name="description" content="Designing Baysics, a bilingual training app for restaurant kitchens: three rounds on one screen, from idea to launch in six weeks." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Atishay Tuli" />
+    <link rel="canonical" href="https://www.creativeatishay.in/case-studies/baysics" />
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/images/favicon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Atishay Tuli" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Baysics: restaurant training app case study" />
+    <meta property="og:description" content="Designing Baysics, a bilingual training app for restaurant kitchens: three rounds on one screen, from idea to launch in six weeks." />
+    <meta property="og:url" content="https://www.creativeatishay.in/case-studies/baysics" />
+    <meta property="og:image" content="https://www.creativeatishay.in/images/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Atishay Tuli, design engineer, on a vintage sofa in a meadow beside a robot in a red sari" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@atishaytuli07" />
+    <meta name="twitter:creator" content="@atishaytuli07" />
+    <meta name="twitter:title" content="Baysics: restaurant training app case study" />
+    <meta name="twitter:description" content="Designing Baysics, a bilingual training app for restaurant kitchens: three rounds on one screen, from idea to launch in six weeks." />
+    <meta name="twitter:image" content="https://www.creativeatishay.in/images/og.jpg" />
+    <script>try{var t=localStorage.getItem("folio-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+@font-face{font-family:'Inter';src:url(/fonts/inter-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(/fonts/instrument-serif-400.woff2) format('woff2');font-weight:300 400;font-display:swap}
+body{margin:0}
+a{color:#370808}a:hover{color:#c4401f}
+.cs{--paper:#fbf7ef;--mar:#370808;--mar2:#5b3a35;--beige:#f0e7d7;--tom:#c4401f;--agave:#1d4a34;--line:rgba(55,8,8,.14);font-family:'Inter',Helvetica,Arial,sans-serif;color:var(--mar);background:var(--paper);-webkit-font-smoothing:antialiased;font-feature-settings:'cv11','ss01'}
+.cs *{box-sizing:border-box}
+.cs-w{max-width:808px;margin:0 auto;padding:0 24px}
+.cs-lab{font-size:15px;font-weight:600;color:var(--tom);margin:0;display:flex;gap:14px;align-items:baseline}
+.cs-lab span{color:var(--mar2);font-weight:500}
+.cs-h2{font-family:'Instrument Serif',Georgia,serif;font-weight:300;font-size:clamp(34px,5vw,46px);line-height:1.04;letter-spacing:-.015em;margin:14px 0 0;max-width:20ch}
+.cs-h3{font-weight:600;font-size:21px;line-height:1.3;margin:0;letter-spacing:-.01em}
+.cs-lead{font-size:clamp(17px,2vw,18px);line-height:1.6;color:var(--mar2);max-width:66ch;margin:20px 0 0}
+.cs-t{font-size:16px;line-height:1.6;color:var(--mar2);margin:8px 0 0}
+.cs-sm{font-size:14px;line-height:1.5;color:var(--mar2);margin:0}
+.cs-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.cs-sec{padding-top:clamp(56px,8vw,88px);padding-bottom:clamp(56px,8vw,88px)}
+.cs-shot{position:relative;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 30px 60px -34px rgba(55,8,8,.45),0 0 0 1px rgba(55,8,8,.08)}
+.cs-scale{position:absolute;left:0;top:0;transform-origin:0 0}
+.cs-src{font-size:13px;line-height:1.5;color:var(--mar2);margin:10px 0 0}
+@media (max-width:760px){.cs-hide-sm{display:none !important}}
+.cs-lab{color:#b0371a}
+.cs-lab span{color:var(--mar2)}
+.cs-console{aspect-ratio:2}
+.cs-back{white-space:nowrap;font-size:14px;color:var(--mar2);text-decoration:none}
+.cs-back:hover{color:var(--tom)}
+.cs-skip{position:absolute;left:16px;top:-60px;padding:8px 12px;border-radius:8px;background:#370808;color:#fbf7ef;z-index:10}
+.cs-skip:focus{top:12px;color:#fbf7ef}
+:focus-visible{outline:2px solid #c4401f;outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* side menu, as on the other case studies */
+.cs-toc{display:none}
+@media (min-width:1200px){
+.cs-toc{display:block;position:fixed;z-index:2;top:0;bottom:0;height:fit-content;margin-block:auto;left:max(28px,calc(50% - 560px));font:400 14px/1.4 'Inter',Helvetica,Arial,sans-serif}
+.cs-toc ol{margin:26px 0 20px;padding:0;list-style:none}
+.cs-toc a{display:block;padding:6px 0;color:var(--toc,#6b4a45);text-decoration:none;transition:color .15s ease}
+.cs-toc a:hover,.cs-toc a[aria-current],.cs-toc .cs-toc-end{color:#370808}
+.cs-toc a[aria-current],.cs-toc .cs-toc-end{font-weight:500}
+.cs-w .cs-back{display:none}
+}
+</style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.creativeatishay.in/case-studies/baysics#article", "headline": "Baysics: restaurant training app case study", "description": "Designing Baysics, a bilingual training app for restaurant kitchens: three rounds on one screen, from idea to launch in six weeks.", "image": "https://www.creativeatishay.in/images/og.jpg", "url": "https://www.creativeatishay.in/case-studies/baysics", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "en", "author": {"@id": "https://www.creativeatishay.in/#person"}, "publisher": {"@id": "https://www.creativeatishay.in/#person"}, "mainEntityOfPage": "https://www.creativeatishay.in/case-studies/baysics", "about": {"@type": "CreativeWork", "name": "Baysics"}}, {"@type": "Person", "@id": "https://www.creativeatishay.in/#person", "name": "Atishay Tuli", "url": "https://www.creativeatishay.in/", "jobTitle": "Design Engineer"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Atishay Tuli", "item": "https://www.creativeatishay.in/"}, {"@type": "ListItem", "position": 2, "name": "Baysics case study", "item": "https://www.creativeatishay.in/case-studies/baysics"}]}]}</script>
+</head>
+<body style="background: #fbf7ef">
+<a class="cs-skip" href="#main">Skip to content</a>
+<nav class="cs-toc" aria-label="On this page">
+  <a class="cs-toc-end" href="/#case-studies" aria-label="Back to case studies"><span aria-hidden="true">&larr;</span> Back</a>
+  <ol><li><a href="#problem">The problem</a></li><li><a href="#today">What’s broken today</a></li><li><a href="#research">Research</a></li><li><a href="#evolved">How it evolved</a></li><li><a href="#product">The product</a></li><li><a href="#kitchen">Kitchen tools</a></li><li><a href="#brand">Brand</a></li><li><a href="#now">Where it is now</a></li></ol>
+  <a class="cs-toc-end" href="#top">Go to top</a>
+</nav>
+<main id="main">
+<!-- CSS1Hero -->
+<div class="cs">
+  <header class="cs-w" style="display: flex; justify-content: space-between; align-items: center; padding-top: 28px; padding-bottom: 28px">
+    <span style="display: flex; align-items: center; gap: 18px"><a class="cs-back" href="/#case-studies" aria-label="Back to case studies"><span aria-hidden="true">&larr;</span> Back</a><svg role="img" aria-label="Baysics" height="30" width="80" viewBox="0 -780 2672 1000" fill="currentColor" style="display: block"><g transform="scale(1 -1)"><path transform="translate(0)" d="M87 56 52 -7H49V651Q49 712 11 734V737Q43 737 78 752Q112 768 134 790H137V475Q137 461 136 446Q136 430 135 419L136 418Q161 456 198 487Q234 518 279 518Q320 518 354 488Q387 459 406 408Q425 357 425 292Q425 235 410 180Q396 126 368 82Q339 39 298 14Q257 -11 203 -11Q159 -11 131 8Q103 27 87 56ZM333 257Q332 352 303 403Q274 454 227 455Q202 455 182 444Q163 433 137 406V84Q137 46 154 26Q171 6 199 6Q237 6 268 38Q298 71 316 128Q333 185 333 257Z"/><path transform="translate(450)" d="M15 98Q15 140 42 180Q69 220 124 250Q179 281 261 296Q262 337 262 372Q262 408 262 430Q262 497 214 497Q190 497 175 482Q160 468 150 446Q139 425 130 404Q120 382 107 367Q94 352 73 352Q57 352 46 364Q35 376 35 395Q35 426 63 454Q91 482 134 500Q176 518 220 518Q282 518 316 488Q350 459 350 408Q350 376 350 333Q349 290 348 243Q348 196 348 152Q347 108 347 74Q347 23 379 23Q396 23 412 37L415 33Q401 13 376 -1Q352 -15 328 -15Q299 -15 279 4Q259 24 259 65Q259 70 259 74H258Q226 35 188 10Q150 -14 112 -14Q73 -14 44 17Q15 48 15 98ZM107 122Q107 84 122 62Q138 41 167 41Q187 41 210 52Q233 62 259 88Q260 130 260 182Q261 233 261 282Q198 268 165 242Q132 217 120 186Q107 154 107 122Z"/><path transform="translate(856)" d="M32 -209Q-5 -209 -32 -190Q-59 -170 -59 -140Q-59 -119 -48 -105Q-36 -91 -19 -91Q-1 -91 8 -102Q17 -113 23 -127Q29 -141 38 -152Q47 -163 63 -163Q95 -162 120 -128Q145 -93 162 -38L178 6L34 402Q18 448 5 469Q-8 490 -24 500V503H155V500Q135 487 126 463Q118 439 131 402L222 137L312 402Q324 435 316 461Q309 487 291 500V503H396V500Q386 495 375 478Q364 461 354 440Q345 419 338 401L184 -46Q157 -122 122 -166Q86 -209 32 -209Z"/><path transform="translate(1228)" d="M339 147Q339 73 289 30Q239 -14 160 -14Q127 -14 86 -8Q46 -1 4 13L53 149H57Q69 81 102 45Q135 9 184 9Q226 9 251 35Q276 61 276 101Q276 133 260 153Q243 173 217 187Q191 201 162 215Q131 229 102 248Q74 267 56 294Q37 322 37 364Q37 409 59 444Q81 478 120 498Q158 518 208 518Q233 518 260 514Q288 511 311 504L280 383H277Q268 436 242 465Q215 494 180 494Q144 494 122 468Q100 443 100 410Q100 380 116 360Q133 341 160 327Q187 313 216 299Q246 285 274 267Q303 249 321 220Q339 192 339 147Z"/><path transform="translate(1575)" d="M94 589Q71 589 54 608Q38 626 38 652Q38 679 54 698Q71 716 94 716Q118 716 134 698Q151 679 151 652Q151 626 134 608Q118 589 94 589ZM22 0V3Q56 24 56 88V379Q56 407 49 429Q42 451 19 462V465Q52 465 88 481Q124 497 143 518H145V88Q145 23 177 3V0Z"/><path transform="translate(1774)" d="M246 514Q274 514 301 508Q328 502 351 490L306 330H304Q291 407 262 446Q232 485 199 485Q155 485 128 432Q101 380 101 294Q101 230 116 176Q130 123 160 90Q190 58 236 58Q276 58 305 81Q334 104 352 143L356 141Q336 65 294 25Q252 -15 195 -15Q149 -15 110 16Q70 46 46 102Q22 157 22 232Q22 314 50 378Q79 441 130 478Q181 514 246 514Z"/><path transform="translate(2134)" d="M339 147Q339 73 289 30Q239 -14 160 -14Q127 -14 86 -8Q46 -1 4 13L53 149H57Q69 81 102 45Q135 9 184 9Q226 9 251 35Q276 61 276 101Q276 133 260 153Q243 173 217 187Q191 201 162 215Q131 229 102 248Q74 267 56 294Q37 322 37 364Q37 409 59 444Q81 478 120 498Q158 518 208 518Q233 518 260 514Q288 511 311 504L280 383H277Q268 436 242 465Q215 494 180 494Q144 494 122 468Q100 443 100 410Q100 380 116 360Q133 341 160 327Q187 313 216 299Q246 285 274 267Q303 249 321 220Q339 192 339 147Z"/><path transform="translate(2481)" d="M95 -7Q70 -7 54 13Q37 33 37 59Q37 87 54 106Q70 126 95 126Q120 126 137 106Q154 87 154 59Q154 33 137 13Q120 -7 95 -7Z"/></g></svg></span>
+    <span class="cs-sm cs-hide-sm">Case study · Product design · 2026</span>
+  </header>
+
+  <section class="cs-w" style="padding-top: 40px">
+    <h1 style="font-family: 'Instrument Serif', Georgia, serif; font-weight: 300; font-size: clamp(42px, 7vw, 64px); line-height: .98; letter-spacing: -.02em; margin: 0; max-width: 18ch; text-wrap: balance">Write it once. Every shift does it the same way.</h1>
+    <p class="cs-lead" style="font-size: clamp(17px, 2vw, 19px); max-width: 54ch">A bilingual training app that helps restaurants train every new hire on their own recipes.</p>
+  </section>
+
+  <section class="cs-w" style="padding-top: 44px">
+    <div style="background: #370808; border-radius: 28px; padding: clamp(24px, 4vw, 48px); display: flex; justify-content: center">
+      <div role="img" aria-label="The cook's home screen on a kitchen tablet" style="background: #1b0c09; border-radius: 30px; padding: 14px; max-width: 100%; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6)">
+        <div class="cs-shot" style="width: 732px; max-width: 100%; aspect-ratio: 732 / 508; border-radius: 18px">
+          <img src="/images/case-studies/baysics/tablet.webp" width="1180" height="820" decoding="async" fetchpriority="high" alt="The cook's home screen on a kitchen tablet" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+        </div>
+      </div>
+    </div>
+    <p class="cs-sm" style="margin-top: 12px">The cook's home on a kitchen tablet: today's tasks first.</p>
+  </section>
+
+  <section class="cs-w" style="padding-top: 40px; padding-bottom: 72px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 28px">
+      <div><p class="cs-sm">Role</p><p class="cs-t" style="color: #370808; font-weight: 600; margin-top: 4px">Solo product designer</p><p class="cs-sm" style="margin-top: 4px">Research, UX, UI, brand. I also coded the landing page.</p></div>
+      <div><p class="cs-sm">Team</p><p class="cs-t" style="color: #370808; font-weight: 600; margin-top: 4px">1 developer, 1 domain expert</p><p class="cs-sm" style="margin-top: 4px">The client: he works in Canadian restaurants, brought the idea and reviewed every build.</p></div>
+      <div><p class="cs-sm">Project</p><p class="cs-t" style="color: #370808; font-weight: 600; margin-top: 4px">A new product, 0 to 1</p><p class="cs-sm" style="margin-top: 4px">The client is pitching it to restaurant groups in Canada.</p></div>
+      <div><p class="cs-sm">Timeline</p><p class="cs-t" style="color: #370808; font-weight: 600; margin-top: 4px">6 weeks</p><p class="cs-sm" style="margin-top: 4px">Idea, design, client review, build, launch</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- CSS2Problem -->
+<div class="cs">
+  <section id="problem" class="cs-w cs-sec">
+    <p class="cs-lab">01 <span>The problem</span></p>
+    <h2 class="cs-h2">Four apps on one shift. None built for the kitchen.</h2>
+    <p class="cs-lead">Training, shifts and pay, waste, orders: each its own app. The training app, the one meant to keep recipes consistent, was the one his team avoided.</p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 32px">
+      <span style="background: #fff; border: 2px solid #c4401f; border-radius: 999px; padding: 11px 19px; font-size: 15px; font-weight: 600">Training</span>
+      <span style="background: transparent; border: 1px dashed rgba(55,8,8,.3); border-radius: 999px; padding: 12px 20px; font-size: 15px; color: #5b3a35">Shifts and payroll</span>
+      <span style="background: transparent; border: 1px dashed rgba(55,8,8,.3); border-radius: 999px; padding: 12px 20px; font-size: 15px; color: #5b3a35">Waste</span>
+      <span style="background: transparent; border: 1px dashed rgba(55,8,8,.3); border-radius: 999px; padding: 12px 20px; font-size: 15px; color: #5b3a35">Orders</span>
+      <span style="display: inline-flex; align-items: center; gap: 12px"><svg width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8h30M25 2l6 6-6 6" fill="none" stroke="#c4401f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <span style="background: #370808; color: #fbf7ef; border-radius: 999px; padding: 12px 18px; font-size: 14px"><strong style="font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 20px">baysics.</strong> replaces the training app first, and is built to grow into the rest.</span></span>
+    </div>
+  </section>
+
+  <section id="today" style="background: #f0e7d7">
+    <div class="cs-w cs-sec" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+      <div style="flex: 1 1 320px">
+        <p class="cs-lab">02 <span>What's broken today</span></p>
+        <h2 class="cs-h2" style="font-size: clamp(32px, 4.6vw, 40px)">The current app opens on a news feed.</h2>
+        <p class="cs-t" style="font-size: 17px">The domain expert's words: boring, laggy, and full of things that aren't for us.</p>
+        <ol style="margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 16px; line-height: 1.45">
+          <li style="display: flex; gap: 12px; align-items: baseline"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #c4401f; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center">1</span>A brand-award banner takes the top of the screen</li>
+          <li style="display: flex; gap: 12px; align-items: baseline"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #c4401f; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center">2</span>Training is one small tile</li>
+          <li style="display: flex; gap: 12px; align-items: baseline"><span style="flex: none; width: 24px; height: 24px; border-radius: 50%; background: #c4401f; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center">3</span>Holiday posts and promos look the same</li>
+        </ol>
+        <p class="cs-src" style="margin-top: 18px">Redrawn and anonymised from a large BC restaurant chain's training app.</p>
+      </div>
+      <div role="img" aria-label="Sketch of the current app: a banner, small training tiles, then a long feed of posts" style="flex: 1 1 300px; background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 0 0 1px rgba(55,8,8,.1)">
+        <div style="height: 22px; border-radius: 6px; background: #d9d2c4"></div>
+        <div style="position: relative; height: 84px; border-radius: 10px; background: #b9ae9a; margin-top: 12px"><span style="position: absolute; right: 10px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: #c4401f; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center">1</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px">
+          <div style="position: relative; height: 50px; border-radius: 8px; background: #e6e0d3"><span style="position: absolute; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; background: #c4401f; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center">2</span></div>
+          <div style="height: 50px; border-radius: 8px; background: #e6e0d3"></div>
+          <div style="height: 50px; border-radius: 8px; background: #cfc6b5"></div>
+        </div>
+        <div style="display: grid; gap: 7px; margin-top: 12px">
+          <div style="position: relative; height: 40px; border-radius: 8px; background: #f2eee6"><span style="position: absolute; right: 8px; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: #c4401f; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center">3</span></div>
+          <div style="height: 40px; border-radius: 8px; background: #f2eee6"></div>
+          <div style="height: 40px; border-radius: 8px; background: #f2eee6"></div>
+          <div style="height: 40px; border-radius: 8px; background: #f2eee6"></div>
+          <div style="height: 40px; border-radius: 8px; background: #f2eee6"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CSS3Decisions -->
+<div class="cs">
+  <section id="research" class="cs-w cs-sec">
+    <p class="cs-lab">03 <span>Research and decisions</span></p>
+    <h2 class="cs-h2">I listened to the people on shift, then made three calls.</h2>
+    <p class="cs-lead">No kitchen visit: I worked through many conversations with the domain expert and his colleagues, plus a teardown of five tools: Trainual, Opus, 7shifts, Jolt and Push.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; margin-top: 36px">
+      <div style="background: #370808; color: #fbf7ef; border-radius: 20px; padding: 26px"><p style="font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 1; margin: 0; color: #f3a58f">1</p><p class="cs-h3" style="margin-top: 12px; color: #fbf7ef; font-size: 19px">Small teams, not tech people</p><p class="cs-sm" style="margin-top: 6px; color: #eadfd0">Clean screens, nothing to learn.</p></div>
+      <div style="background: #370808; color: #fbf7ef; border-radius: 20px; padding: 26px"><p style="font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 1; margin: 0; color: #f3a58f">2</p><p class="cs-h3" style="margin-top: 12px; color: #fbf7ef; font-size: 19px">Tablets, not laptops</p><p class="cs-sm" style="margin-top: 6px; color: #eadfd0">Big touch targets, one or two taps per task.</p></div>
+      <div style="background: #370808; color: #fbf7ef; border-radius: 20px; padding: 26px"><p style="font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 1; margin: 0; color: #f3a58f">3</p><p class="cs-h3" style="margin-top: 12px; color: #fbf7ef; font-size: 19px">Second time, just the recipe</p><p class="cs-sm" style="margin-top: 6px; color: #eadfd0">Show the steps fast. Everything else gets in the way.</p></div>
+    </div>
+
+    <p class="cs-t" style="margin-top: 20px; max-width: 70ch"><strong style="color: #370808">Kitchen constraints I designed for:</strong> wet or greasy hands (big targets, voice search), a noisy line (timers you can see), two languages on one team, and a screen that must stay awake during a recipe.</p>
+    <div tabindex="0" role="region" aria-label="Where I pushed, and where the client pushed back" style="overflow-x: auto; margin-top: 44px; border: 1px solid var(--line); border-radius: 18px; background: #fff">
+      <table style="width: 100%; min-width: 680px; border-collapse: collapse; font-size: 14px; line-height: 1.45">
+        <caption class="cs-sm" style="caption-side: top; text-align: left; padding: 18px 22px 0; color: #370808; font-weight: 600; font-size: 17px">Where I pushed, and where the client pushed back</caption>
+        <thead>
+          <tr style="text-align: left"><th scope="col" style="padding: 14px 22px; font-weight: 600; color: #5b3a35">Decision</th><th scope="col" style="padding: 14px 22px; font-weight: 600; color: #5b3a35">I proposed</th><th scope="col" style="padding: 14px 22px; font-weight: 600; color: #5b3a35">The client needed</th><th scope="col" style="padding: 14px 22px; font-weight: 600; color: #5b3a35">We shipped</th></tr>
+        </thead>
+        <tbody style="color: #5b3a35">
+          <tr style="border-top: 1px solid rgba(55,8,8,.1)"><th scope="row" style="padding: 16px 22px; text-align: left; color: #370808; font-weight: 600">Sign-in</th><td style="padding: 16px 22px">Name and PIN, the fastest way in</td><td style="padding: 16px 22px">One account per person, to track each one's training</td><td style="padding: 16px 22px; color: #370808">Email, with an invite link and a 6-digit reset code</td></tr>
+          <tr style="border-top: 1px solid rgba(55,8,8,.1)"><th scope="row" style="padding: 16px 22px; text-align: left; color: #370808; font-weight: 600">Employee sidebar</th><td style="padding: 16px 22px">None: three tabs, a focused screen</td><td style="padding: 16px 22px">The same sidebar as the admin side</td><td style="padding: 16px 22px; color: #370808">A sidebar on tablet and desktop, tabs on phone, plus a search bar I added so anything is one search away</td></tr>
+          <tr style="border-top: 1px solid rgba(55,8,8,.1)"><th scope="row" style="padding: 16px 22px; text-align: left; color: #370808; font-weight: 600">Analytics</th><td style="padding: 16px 22px">Small, under the work queue</td><td style="padding: 16px 22px">Who is trained and who is late, at a glance, because that is why owners open the console</td><td style="padding: 16px 22px; color: #370808">Big cards on top, the queue below</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cs-t" style="max-width: 68ch; color: #370808; margin-top: 18px">What I learned: in a training product, a record that belongs to one person matters more than two seconds saved at sign-in.</p>
+  </section>
+</div>
+
+<!-- CSS3bEvolve -->
+<div class="cs">
+  <section id="evolved" class="cs-w cs-sec">
+    <p class="cs-lab">04 <span>How it evolved</span></p>
+    <h2 class="cs-h2">Three rounds on the cook's home screen.</h2>
+    <p class="cs-lead">Each round answered one question better: what should a cook do right now?</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 20px; margin-top: 40px">
+      <figure style="margin: 0">
+        <div style="background: #f0e7d7; border-radius: 22px; padding: 28px 0; display: flex; justify-content: center">
+          <div class="cs-shot" style="width: min(234px, 78%); aspect-ratio: 234 / 506; border-radius: 26px; box-shadow: 0 24px 50px -26px rgba(55,8,8,.55), 0 0 0 6px #1b0c09">
+            <img src="/images/case-studies/baysics/round-1.webp" width="390" height="844" decoding="async" loading="lazy" alt="Round 1 of the cook home screen" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+          </div>
+        </div>
+        <figcaption style="margin-top: 18px"><p class="cs-sm" style="font-weight: 600; color: #c4401f">Round 1 · First version</p><p class="cs-t" style="margin-top: 6px">A greeting, a big promo card, and "pick up where you left off". The promo got the most space.</p><p class="cs-sm" style="margin-top: 6px"><strong style="color: #370808">Looking back:</strong> a cook had to scroll past it to reach their own work.</p></figcaption>
+      </figure>
+      <figure style="margin: 0">
+        <div style="background: #f0e7d7; border-radius: 22px; padding: 28px 0; display: flex; justify-content: center">
+          <div class="cs-shot" style="width: min(234px, 78%); aspect-ratio: 234 / 506; border-radius: 26px; box-shadow: 0 24px 50px -26px rgba(55,8,8,.55), 0 0 0 6px #1b0c09">
+            <img src="/images/case-studies/baysics/round-2.webp" width="390" height="844" decoding="async" loading="lazy" alt="Round 2 of the cook home screen" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+          </div>
+        </div>
+        <figcaption style="margin-top: 18px"><p class="cs-sm" style="font-weight: 600; color: #c4401f">Round 2 · Refined</p><p class="cs-t" style="margin-top: 6px">Ask anything at the top, then training progress with a to-do list. Policies to sign are flagged in red.</p><p class="cs-sm" style="margin-top: 6px"><strong style="color: #370808">Why:</strong> insight 3, a cook wants the next thing, fast.</p></figcaption>
+      </figure>
+      <figure style="margin: 0">
+        <div style="background: #f0e7d7; border-radius: 22px; padding: 28px 0; display: flex; justify-content: center">
+          <div class="cs-shot" style="width: min(234px, 78%); aspect-ratio: 234 / 506; border-radius: 26px; box-shadow: 0 24px 50px -26px rgba(55,8,8,.55), 0 0 0 6px #1b0c09">
+            <img src="/images/case-studies/baysics/home.webp" width="390" height="844" decoding="async" loading="lazy" alt="The cook's home screen on a phone" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+          </div>
+        </div>
+        <figcaption style="margin-top: 18px"><p class="cs-sm" style="font-weight: 600; color: #c4401f">Round 3 · Shift-ready</p><p class="cs-t" style="margin-top: 6px">Search and voice first, the next course to resume, and a "Before your shift" checklist to tick.</p><p class="cs-sm" style="margin-top: 6px"><strong style="color: #370808">Why:</strong> insight 2, mid-shift it has to be one tap or your voice.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section style="background: #f0e7d7">
+    <div class="cs-w cs-sec">
+      <h3 class="cs-h3" style="font-size: 24px">A new hire's first day</h3>
+      <p class="cs-t" style="max-width: 62ch">The flow I designed so nobody has to sit with a new cook to get them started.</p>
+      <ol role="list" style="margin: 32px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
+        <li style="flex: 1 1 132px; background: #fff; border-radius: 16px; padding: 18px"><p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; line-height: 1; color: #c4401f">1</p><p class="cs-h3" style="font-size: 17px; margin-top: 12px">Manager invites</p><p class="cs-sm" style="margin-top: 6px">Name, station, role and language</p></li>
+        <li style="flex: 1 1 132px; background: #fff; border-radius: 16px; padding: 18px"><p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; line-height: 1; color: #c4401f">2</p><p class="cs-h3" style="font-size: 17px; margin-top: 12px">Email link</p><p class="cs-sm" style="margin-top: 6px">Valid for 24 hours, or shared by WhatsApp</p></li>
+        <li style="flex: 1 1 132px; background: #fff; border-radius: 16px; padding: 18px"><p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; line-height: 1; color: #c4401f">3</p><p class="cs-h3" style="font-size: 17px; margin-top: 12px">Set a password</p><p class="cs-sm" style="margin-top: 6px">Live checks show each rule as it's met</p></li>
+        <li style="flex: 1 1 132px; background: #fff; border-radius: 16px; padding: 18px"><p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; line-height: 1; color: #c4401f">4</p><p class="cs-h3" style="font-size: 17px; margin-top: 12px">Training assigned</p><p class="cs-sm" style="margin-top: 6px">Courses for their station, due in 7 days</p></li>
+        <li style="flex: 1 1 132px; background: #370808; color: #fbf7ef; border-radius: 16px; padding: 18px"><p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; line-height: 1; color: #f3a58f">5</p><p class="cs-h3" style="font-size: 17px; margin-top: 12px; color: #fbf7ef">Ready for the shift</p><p class="cs-sm" style="margin-top: 6px; color: #eadfd0">Home shows exactly what to do first</p></li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<!-- CSS4Product -->
+<div class="cs">
+  <section id="product" style="background: #f0e7d7">
+    <div class="cs-w cs-sec">
+      <p class="cs-lab">05 <span>The product</span></p>
+      <h2 class="cs-h2">Three jobs for the cook. One console for the owner.</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 28px 26px; margin-top: 40px; align-items: flex-start">
+        <figure style="margin: 0; width: clamp(200px, calc((100% - 53px) / 3), 234px)">
+          <div class="cs-shot" style="width: 100%; aspect-ratio: 234 / 506; border-radius: 28px; box-shadow: 0 24px 50px -26px rgba(55,8,8,.55), 0 0 0 6px #1b0c09">
+            <img src="/images/case-studies/baysics/home.webp" width="390" height="844" decoding="async" loading="lazy" alt="The cook's home screen on a phone" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+          </div>
+          <figcaption class="cs-sm" style="margin-top: 16px"><strong style="color: #370808">Home.</strong> Today's tasks first, promos below them. Search or speak to open any procedure.</figcaption>
+        </figure>
+        <figure style="margin: 0; width: clamp(200px, calc((100% - 53px) / 3), 234px)">
+          <div class="cs-shot" style="width: 100%; aspect-ratio: 234 / 506; border-radius: 28px; box-shadow: 0 24px 50px -26px rgba(55,8,8,.55), 0 0 0 6px #1b0c09">
+            <img src="/images/case-studies/baysics/procedures.webp" width="390" height="844" decoding="async" loading="lazy" alt="The procedures screen" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+          </div>
+          <figcaption class="cs-sm" style="margin-top: 16px"><strong style="color: #370808">Procedures.</strong> Search every recipe, filter by category or what's assigned to you.</figcaption>
+        </figure>
+        <figure style="margin: 0; width: clamp(200px, calc((100% - 53px) / 3), 234px)">
+          <div class="cs-shot" style="width: 100%; aspect-ratio: 234 / 506; border-radius: 28px; box-shadow: 0 24px 50px -26px rgba(55,8,8,.55), 0 0 0 6px #1b0c09">
+            <img src="/images/case-studies/baysics/training.webp" width="390" height="844" decoding="async" loading="lazy" alt="The training screen" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+          </div>
+          <figcaption class="cs-sm" style="margin-top: 16px"><strong style="color: #370808">Training.</strong> Required courses first, each with its due date.</figcaption>
+        </figure>
+        <figure style="margin: 0; flex: 1 1 100%; min-width: 0">
+          <div class="cs-shot cs-console" style="width: 100%">
+            <img src="/images/case-studies/baysics/console.webp" width="1440" height="720" decoding="async" loading="lazy" alt="The admin console home" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+          </div>
+          <figcaption class="cs-sm" style="margin-top: 16px"><strong style="color: #370808">Admin console.</strong> Write, assign, and see who is ready. The banner is where the owner announces a new dish to the team.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="kitchen" class="cs-w cs-sec">
+    <p class="cs-lab">06 <span>What makes it a kitchen tool</span></p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; margin-top: 24px">
+      <div class="cs-card" style="padding: 24px; grid-row: span 2; display: flex; flex-direction: column; gap: 18px">
+        <div role="img" aria-label="Cook Mode on a phone: step 4 of 7, chill the salsa to 4 degrees or below, a running timer, and a Done, next button" style="align-self: center; width: 260px; background: #1b0c09; border-radius: 34px; padding: 10px">
+          <div style="background: #fbf7ef; color: #370808; border-radius: 26px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-height: 440px">
+            <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; font-weight: 600">Step 4 of 7</span><span style="background: #370808; color: #fbf7ef; border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 600">18:42</span></div>
+            <div style="height: 5px; border-radius: 3px; background: #e6dccb"><div style="width: 57%; height: 5px; border-radius: 3px; background: #1d4a34"></div></div>
+            <div style="height: 130px; border-radius: 12px; background: #e6dccb"></div>
+            <span style="font-size: 12px; font-weight: 600; color: #c4401f">Critical step</span>
+            <span style="font-size: 21px; font-weight: 600; line-height: 1.2">Chill the salsa to 4°C or below.</span>
+            <span style="font-size: 13px; color: #5b3a35">Check with a probe in the centre.</span>
+            <span style="margin-top: auto; border: 1.5px solid #370808; border-radius: 999px; padding: 10px; text-align: center; font-size: 13px; font-weight: 600">Done: 4°C or below</span>
+            <span style="background: #c4401f; color: #fff; border-radius: 999px; padding: 12px; text-align: center; font-size: 14px; font-weight: 600">Done, next</span>
+          </div>
+        </div>
+        <div>
+          <p class="cs-h3" style="font-size: 20px">Cook Mode</p>
+          <p class="cs-sm" style="margin-top: 6px">For the second time a cook makes a dish: one step full screen, a timer per step, a confirm on every food-safety limit, and a screen that stays awake for greasy hands.</p>
+        </div>
+      </div>
+      <div class="cs-card" style="padding: 24px">
+        <div role="img" aria-label="An English step with its Spanish translation below" style="background: #f0e7d7; border-radius: 12px; padding: 14px; font-size: 13px; line-height: 1.45; display: grid; gap: 8px">
+          <span><strong>EN</strong> Char the tomatillos, 6 to 8 minutes.</span>
+          <span lang="es" style="color: #1d4a34"><strong>ES</strong> Asa los tomatillos, de 6 a 8 minutos.</span>
+        </div>
+        <p class="cs-h3" style="font-size: 18px; margin-top: 18px">Write once, AI translates</p>
+        <p class="cs-sm" style="margin-top: 6px">Managers write in one language and AI drafts the other. The manager reviews it before publishing, and every cook reads all of it in theirs.</p>
+      </div>
+      <div class="cs-card" style="padding: 24px">
+        <div role="img" aria-label="A PDF becomes a draft, then a published procedure" style="background: #f0e7d7; border-radius: 12px; padding: 14px; font-size: 13px; font-weight: 600; display: flex; gap: 8px; align-items: center; justify-content: space-between">
+          <span>PDF</span><span aria-hidden="true">→</span><span>Draft</span><span aria-hidden="true">→</span><span style="color: #1d4a34">Live</span>
+        </div>
+        <p class="cs-h3" style="font-size: 18px; margin-top: 18px">From the old binder</p>
+        <p class="cs-sm" style="margin-top: 6px">The client asked for this. Upload a PDF and AI builds a draft. It structures, it never invents a step.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CSS5Launch -->
+<div class="cs">
+  <section id="brand" class="cs-w cs-sec">
+    <p class="cs-lab">07 <span>Brand and launch</span></p>
+    <h2 class="cs-h2">A brand, and the site it launched on.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; margin-top: 36px">
+      <div style="background: #370808; color: #fbf7ef; padding: 40px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+        <div style="display: flex; gap: 14px; align-items: center">
+          <span style="width: 56px; height: 56px; border-radius: 13px; background: #fbf7ef; color: #370808; display: grid; place-items: center"><svg aria-hidden="true" height="32" width="21" viewBox="0 -780 641 1000" fill="currentColor" style="display: block"><g transform="scale(1 -1)"><path transform="translate(0)" d="M87 56 52 -7H49V651Q49 712 11 734V737Q43 737 78 752Q112 768 134 790H137V475Q137 461 136 446Q136 430 135 419L136 418Q161 456 198 487Q234 518 279 518Q320 518 354 488Q387 459 406 408Q425 357 425 292Q425 235 410 180Q396 126 368 82Q339 39 298 14Q257 -11 203 -11Q159 -11 131 8Q103 27 87 56ZM333 257Q332 352 303 403Q274 454 227 455Q202 455 182 444Q163 433 137 406V84Q137 46 154 26Q171 6 199 6Q237 6 268 38Q298 71 316 128Q333 185 333 257Z"/><path transform="translate(450)" d="M95 -7Q70 -7 54 13Q37 33 37 59Q37 87 54 106Q70 126 95 126Q120 126 137 106Q154 87 154 59Q154 33 137 13Q120 -7 95 -7Z"/></g></svg></span>
+          <svg role="img" aria-label="Baysics" height="48" width="128" viewBox="0 -780 2672 1000" fill="currentColor" style="display: block"><g transform="scale(1 -1)"><path transform="translate(0)" d="M87 56 52 -7H49V651Q49 712 11 734V737Q43 737 78 752Q112 768 134 790H137V475Q137 461 136 446Q136 430 135 419L136 418Q161 456 198 487Q234 518 279 518Q320 518 354 488Q387 459 406 408Q425 357 425 292Q425 235 410 180Q396 126 368 82Q339 39 298 14Q257 -11 203 -11Q159 -11 131 8Q103 27 87 56ZM333 257Q332 352 303 403Q274 454 227 455Q202 455 182 444Q163 433 137 406V84Q137 46 154 26Q171 6 199 6Q237 6 268 38Q298 71 316 128Q333 185 333 257Z"/><path transform="translate(450)" d="M15 98Q15 140 42 180Q69 220 124 250Q179 281 261 296Q262 337 262 372Q262 408 262 430Q262 497 214 497Q190 497 175 482Q160 468 150 446Q139 425 130 404Q120 382 107 367Q94 352 73 352Q57 352 46 364Q35 376 35 395Q35 426 63 454Q91 482 134 500Q176 518 220 518Q282 518 316 488Q350 459 350 408Q350 376 350 333Q349 290 348 243Q348 196 348 152Q347 108 347 74Q347 23 379 23Q396 23 412 37L415 33Q401 13 376 -1Q352 -15 328 -15Q299 -15 279 4Q259 24 259 65Q259 70 259 74H258Q226 35 188 10Q150 -14 112 -14Q73 -14 44 17Q15 48 15 98ZM107 122Q107 84 122 62Q138 41 167 41Q187 41 210 52Q233 62 259 88Q260 130 260 182Q261 233 261 282Q198 268 165 242Q132 217 120 186Q107 154 107 122Z"/><path transform="translate(856)" d="M32 -209Q-5 -209 -32 -190Q-59 -170 -59 -140Q-59 -119 -48 -105Q-36 -91 -19 -91Q-1 -91 8 -102Q17 -113 23 -127Q29 -141 38 -152Q47 -163 63 -163Q95 -162 120 -128Q145 -93 162 -38L178 6L34 402Q18 448 5 469Q-8 490 -24 500V503H155V500Q135 487 126 463Q118 439 131 402L222 137L312 402Q324 435 316 461Q309 487 291 500V503H396V500Q386 495 375 478Q364 461 354 440Q345 419 338 401L184 -46Q157 -122 122 -166Q86 -209 32 -209Z"/><path transform="translate(1228)" d="M339 147Q339 73 289 30Q239 -14 160 -14Q127 -14 86 -8Q46 -1 4 13L53 149H57Q69 81 102 45Q135 9 184 9Q226 9 251 35Q276 61 276 101Q276 133 260 153Q243 173 217 187Q191 201 162 215Q131 229 102 248Q74 267 56 294Q37 322 37 364Q37 409 59 444Q81 478 120 498Q158 518 208 518Q233 518 260 514Q288 511 311 504L280 383H277Q268 436 242 465Q215 494 180 494Q144 494 122 468Q100 443 100 410Q100 380 116 360Q133 341 160 327Q187 313 216 299Q246 285 274 267Q303 249 321 220Q339 192 339 147Z"/><path transform="translate(1575)" d="M94 589Q71 589 54 608Q38 626 38 652Q38 679 54 698Q71 716 94 716Q118 716 134 698Q151 679 151 652Q151 626 134 608Q118 589 94 589ZM22 0V3Q56 24 56 88V379Q56 407 49 429Q42 451 19 462V465Q52 465 88 481Q124 497 143 518H145V88Q145 23 177 3V0Z"/><path transform="translate(1774)" d="M246 514Q274 514 301 508Q328 502 351 490L306 330H304Q291 407 262 446Q232 485 199 485Q155 485 128 432Q101 380 101 294Q101 230 116 176Q130 123 160 90Q190 58 236 58Q276 58 305 81Q334 104 352 143L356 141Q336 65 294 25Q252 -15 195 -15Q149 -15 110 16Q70 46 46 102Q22 157 22 232Q22 314 50 378Q79 441 130 478Q181 514 246 514Z"/><path transform="translate(2134)" d="M339 147Q339 73 289 30Q239 -14 160 -14Q127 -14 86 -8Q46 -1 4 13L53 149H57Q69 81 102 45Q135 9 184 9Q226 9 251 35Q276 61 276 101Q276 133 260 153Q243 173 217 187Q191 201 162 215Q131 229 102 248Q74 267 56 294Q37 322 37 364Q37 409 59 444Q81 478 120 498Q158 518 208 518Q233 518 260 514Q288 511 311 504L280 383H277Q268 436 242 465Q215 494 180 494Q144 494 122 468Q100 443 100 410Q100 380 116 360Q133 341 160 327Q187 313 216 299Q246 285 274 267Q303 249 321 220Q339 192 339 147Z"/><path transform="translate(2481)" d="M95 -7Q70 -7 54 13Q37 33 37 59Q37 87 54 106Q70 126 95 126Q120 126 137 106Q154 87 154 59Q154 33 137 13Q120 -7 95 -7Z"/></g></svg>
+        </div>
+        <div style="border-top: 1px solid rgba(251,247,239,.3); padding-top: 24px; display: flex; gap: 40px; align-items: baseline; flex-wrap: wrap">
+          <div><p style="margin: 0; font-size: 14px; color: #d9c9b8">Headings</p><div style="margin: 6px 0 0"><svg role="img" aria-label="Roslindale" height="44" width="159" viewBox="0 -780 3605 1000" fill="currentColor" style="display: block"><g transform="scale(1 -1)"><path transform="translate(0)" d="M22 740Q79 749 133 754Q187 760 236 760Q315 760 372 733Q429 706 460 658Q490 609 490 545Q490 475 460 426Q431 377 385 349Q339 321 290 314Q333 221 392 127Q450 33 528 -39L526 -42Q457 -11 390 42Q324 94 270 165Q215 236 180 323Q172 326 166 328V94Q166 62 178 38Q190 14 216 3V0H22V3Q47 14 59 38Q71 62 71 94V652Q71 714 22 737ZM166 647V345Q186 339 205 337L258 338Q318 347 352 397Q385 447 385 531Q385 624 349 681Q313 738 247 738Q205 738 186 714Q166 691 166 647Z"/><path transform="translate(518)" d="M220 -15Q166 -15 121 22Q76 59 50 120Q23 181 23 253Q23 325 50 385Q76 445 120 482Q165 518 220 518Q276 518 320 482Q365 446 392 386Q418 325 418 253Q418 181 391 120Q364 59 320 22Q275 -15 220 -15ZM220 4Q252 4 274 36Q297 68 308 124Q319 181 319 253Q319 325 308 380Q298 436 276 468Q254 499 220 499Q187 499 165 468Q143 436 132 380Q121 325 121 253Q121 181 132 124Q144 68 166 36Q188 4 220 4Z"/><path transform="translate(959)" d="M339 147Q339 73 289 30Q239 -14 160 -14Q127 -14 86 -8Q46 -1 4 13L53 149H57Q69 81 102 45Q135 9 184 9Q226 9 251 35Q276 61 276 101Q276 133 260 153Q243 173 217 187Q191 201 162 215Q131 229 102 248Q74 267 56 294Q37 322 37 364Q37 409 59 444Q81 478 120 498Q158 518 208 518Q233 518 260 514Q288 511 311 504L280 383H277Q268 436 242 465Q215 494 180 494Q144 494 122 468Q100 443 100 410Q100 380 116 360Q133 341 160 327Q187 313 216 299Q246 285 274 267Q303 249 321 220Q339 192 339 147Z"/><path transform="translate(1306)" d="M143 790V88Q143 24 177 3V0H20V3Q53 24 53 88V657Q53 713 15 734V737Q47 737 84 752Q120 767 140 790Z"/><path transform="translate(1502)" d="M94 589Q71 589 54 608Q38 626 38 652Q38 679 54 698Q71 716 94 716Q118 716 134 698Q151 679 151 652Q151 626 134 608Q118 589 94 589ZM22 0V3Q56 24 56 88V379Q56 407 49 429Q42 451 19 462V465Q52 465 88 481Q124 497 143 518H145V88Q145 23 177 3V0Z"/><path transform="translate(1701)" d="M19 3Q37 16 48 38Q59 59 59 88V385Q59 417 50 434Q40 452 19 462V465Q52 465 88 480Q124 495 144 518H147V455Q147 441 146 428Q146 415 145 406L146 405Q181 453 225 486Q269 518 311 518Q352 518 376 489Q400 460 400 409V88Q400 27 432 3V0H275V3Q312 31 312 87V381Q312 415 298 434Q284 453 260 453Q236 453 207 438Q178 424 147 393V87Q147 32 184 3V0H19Z"/><path transform="translate(2153)" d="M171 -15Q129 -15 96 14Q62 43 43 94Q24 146 24 214Q24 271 38 325Q53 379 81 422Q109 465 150 490Q191 516 244 516Q263 516 280 512Q297 507 312 501V651Q312 679 304 701Q295 723 275 734V737Q309 737 344 753Q379 769 398 790H400V116Q400 49 436 29V26Q404 26 373 14Q342 3 316 -15H313V28Q313 42 314 56Q314 70 314 81H313Q291 46 254 16Q216 -15 171 -15ZM222 48Q247 48 271 62Q295 75 312 95V417Q312 458 294 478Q275 498 246 498Q210 498 180 465Q151 432 134 376Q117 319 117 249Q117 149 146 99Q176 49 222 48Z"/><path transform="translate(2606)" d="M15 98Q15 140 42 180Q69 220 124 250Q179 281 261 296Q262 337 262 372Q262 408 262 430Q262 497 214 497Q190 497 175 482Q160 468 150 446Q139 425 130 404Q120 382 107 367Q94 352 73 352Q57 352 46 364Q35 376 35 395Q35 426 63 454Q91 482 134 500Q176 518 220 518Q282 518 316 488Q350 459 350 408Q350 376 350 333Q349 290 348 243Q348 196 348 152Q347 108 347 74Q347 23 379 23Q396 23 412 37L415 33Q401 13 376 -1Q352 -15 328 -15Q299 -15 279 4Q259 24 259 65Q259 70 259 74H258Q226 35 188 10Q150 -14 112 -14Q73 -14 44 17Q15 48 15 98ZM107 122Q107 84 122 62Q138 41 167 41Q187 41 210 52Q233 62 259 88Q260 130 260 182Q261 233 261 282Q198 268 165 242Q132 217 120 186Q107 154 107 122Z"/><path transform="translate(3012)" d="M143 790V88Q143 24 177 3V0H20V3Q53 24 53 88V657Q53 713 15 734V737Q47 737 84 752Q120 767 140 790Z"/><path transform="translate(3208)" d="M112 283Q112 219 128 168Q143 117 174 88Q204 58 249 58Q287 58 319 78Q351 98 369 135L374 133Q353 61 308 23Q263 -15 207 -15Q159 -15 117 14Q75 43 50 98Q24 152 24 229Q24 308 50 374Q77 440 122 479Q168 518 225 518Q271 518 306 492Q340 465 360 420Q380 375 380 319V303H113Q112 293 112 283ZM206 496Q172 496 146 454Q119 411 114 324H286Q286 405 264 450Q243 496 206 496Z"/></g></svg></div></div>
+          <div><p style="margin: 0; font-size: 14px; color: #d9c9b8">Everything else</p><p style="margin: 6px 0 0; font-size: 30px; font-weight: 500; line-height: 1.1">Inter</p></div>
+        </div>
+      </div>
+      <div role="img" aria-label="Colour palette: maroon, tomato, cream, agave green, brown and paper" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr 96px; min-height: 360px">
+        <div style="background: #370808; color: #fbf7ef; padding: 14px; font-size: 13px">Maroon</div>
+        <div style="background: #c4401f; color: #fff; padding: 14px; font-size: 13px">Tomato</div>
+        <div style="background: #f0e7d7; color: #370808; padding: 14px; font-size: 13px">Cream</div>
+        <div style="background: #1d4a34; color: #fff; padding: 14px; font-size: 13px">Agave</div>
+        <div style="grid-column: span 2; background: #5b3a35; color: #fff; padding: 14px; font-size: 13px">Brown</div>
+        <div style="grid-column: span 2; background: #fbf7ef; color: #370808; padding: 14px; font-size: 13px; box-shadow: inset 0 0 0 1px rgba(55,8,8,.12)">Paper</div>
+      </div>
+    </div>
+    <figure style="margin: 16px 0 0">
+      <div class="cs-shot" style="width: 100%; aspect-ratio: 1440 / 575">
+        <img src="/images/case-studies/baysics/site.webp" width="1440" height="575" decoding="async" loading="lazy" alt="The baysics landing page" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+      </div>
+      <figcaption class="cs-sm" style="margin-top: 14px">The landing page, built in Next.js. <strong style="color: #1d4a34">100</strong> for accessibility on Lighthouse, built to WCAG 2.2 AA.</figcaption>
+    </figure>
+  </section>
+
+  <section id="now" class="cs-w cs-sec">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px">
+      <div>
+        <p class="cs-lab">08 <span>Where it is now</span></p>
+        <ul style="margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: 17px; line-height: 1.5; color: #5b3a35">
+          <li><strong style="color: #370808">Shipped:</strong> employee app, admin console, brand and site.</li>
+          <li><strong style="color: #370808">Being evaluated</strong> by a restaurant group in Canada. No decision yet.</li>
+          <li><strong style="color: #370808">No usage numbers yet:</strong> no restaurant is live.</li>
+        </ul>
+        <p class="cs-h3" style="font-size: 17px; margin-top: 28px">How I'll measure success</p>
+        <ul style="margin: 12px 0 0; padding: 0 0 0 18px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; color: #5b3a35">
+          <li>Days for a new hire to finish their first-week training</li>
+          <li>Share of required training done before its due date</li>
+          <li>How often cooks open a recipe or Cook Mode mid-shift</li>
+        </ul>
+      </div>
+      <div>
+        <p class="cs-lab">09 <span>What I'd do differently</span></p>
+        <ul style="margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: 17px; line-height: 1.5; color: #5b3a35">
+          <li><strong style="color: #370808">Ship templates</strong> for common procedures, so no one starts from an empty library.</li>
+          <li><strong style="color: #370808">Watch a cook use it</strong> on a real line, early.</li>
+          <li><strong style="color: #370808">Plan the whole roof:</strong> time, waste and tips next to training, so one app replaces four.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-w" style="padding-bottom: 40px">
+    <p class="cs-sm" style="max-width: 76ch; border-top: 1px solid var(--line); padding-top: 20px">How I worked: I designed in Claude's design canvas and directed every screen. The decisions in this study are mine. For example, I sent back a hero that was too tall, kept the serif for headings only, and checked every screen against WCAG 2.2 AA.</p>
+  </section>
+
+  <footer class="cs-w" style="border-top: 1px solid var(--line); padding-top: 28px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center">
+    <p class="cs-sm">Designed by <a href="/">Atishay Tuli</a>, Designing Solutions, 2026</p>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap">
+      <a href="https://www.baysics.app/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: #370808; color: #fbf7ef; text-decoration: none; font-size: 15px; font-weight: 600">See baysics live</a>
+      <a href="/case-studies/roadsidecoder" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 1.5px solid #370808; color: #370808; text-decoration: none; font-size: 15px; font-weight: 600">Next: Roadside Coder <span aria-hidden="true" style="margin-left: 6px">&rarr;</span></a>
+    </div>
+  </footer>
+</div>
+
+</main>
+    <script>
+      (function () {
+        var links = document.querySelectorAll(".cs-toc li a");
+        if (!links.length || !("IntersectionObserver" in window)) return;
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var a = map[e.target.id];
+            if (!a) return; // a short section with no link of its own
+            links.forEach(function (l) { l.removeAttribute("aria-current"); });
+            a.setAttribute("aria-current", "true");
+          });
+        }, { rootMargin: "-30% 0px -60% 0px" });
+        document.querySelectorAll("main section[id]").forEach(function (s) { io.observe(s); });
+      })();
+    </script>
+</body>
+</html>

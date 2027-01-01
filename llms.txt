@@ -1,33 +1,36 @@
 # Atishay Tuli, Design Engineer
 
-> Atishay Tuli is a design engineer, frontend developer, and creative developer from India. Atishay designs interfaces in Figma, then builds them in React and Next.js, with motion in GSAP, Framer Motion, and Lenis: one person covering the whole pipeline, design to deploy. Atishay works as a Design Engineer at Designing Solutions (joined as an intern in January 2025), has shipped 15+ client sites there, and takes on freelance design and development for clients like Studio Morpheus, Traya International, and Mountain Bird Bagpackers, with clients across the US, UAE, Australia, and India. Products Atishay has designed and built have drawn nearly 150,000 visitors.
+> Atishay Tuli is a design engineer, frontend developer, and creative developer from India. Atishay designs interfaces in Figma, then builds them in React and Next.js, with motion in GSAP, Framer Motion, and Lenis: one person covering the whole pipeline, design to deploy. Atishay works as a Design Engineer at Designing Solutions (joined as an intern in January 2025), has shipped 15+ client sites there, and takes on freelance design and development for clients like Studio Morpheus, Traya International, and Mountain Bird Bagpackers, with clients across the US, UAE, Australia, and India. Products Atishay has worked on have drawn nearly 150,000 visitors.
 
-Portfolio: https://www.creativeatishay.in
+Portfolio: [creativeatishay.in](https://www.creativeatishay.in)
 
 ## Products
 
-- MakeMyAISite (https://www.makemyaisite.com): turns a LinkedIn profile or resume into a live portfolio website in 30 seconds, with a jobs tab that matches users to real openings. 40,000+ visitors, 6,500+ users, ranks #2 on Google for "linkedin to portfolio maker". Atishay designed and built the marketing site and all 10 portfolio templates, designed the product flow, and ran SEO and AEO.
-- Woblo (https://woblo.in): a free Chrome extension that extracts any website's colors, fonts, and images as ready-to-copy code for Tailwind, CSS, or Figma. 35,000+ downloads, rated 5.0 stars on the Chrome Web Store, featured on Refs.gallery, One Page Love, and Landingfolio.
-- Will You Be My Valentine (https://willyoubmyvalentine.vercel.app): a playful interactive experience that went viral with 37.5k+ visitors, no ads, no budget. Top 10 trending on Muzli.
-- design.md (https://github.com/sunil-dsb/design.md): an open-source design-token extractor, 76 GitHub stars.
-- AI Best Prompts (https://aibestprompts.in): a free copy-paste prompt library for Claude, ChatGPT, Gemini, and more. 79.7k+ Google impressions and 5.4k+ clicks from search, launched on Product Hunt and Peerlist.
+- [MakeMyAISite](https://www.makemyaisite.com): turns a LinkedIn profile or resume into a live portfolio website in 30 seconds, with a jobs tab that matches users to real openings. 40,000+ visitors, 5,000+ users, ranks #1 on Google for "ai linkedin portfolio maker" and is named in its AI Overview. Atishay was the only designer: designed the app's flow, designed and coded the landing page and all 10 portfolio templates, made the logo, and ran SEO, AEO and growth marketing, alongside two developers.
+- [Woblo](https://woblo.in): a free Chrome extension that extracts any website's colors, fonts, and images as ready-to-copy code for Tailwind, CSS, or Figma. 35,000+ downloads, rated 5.0 stars on the Chrome Web Store, featured on Refs.gallery, One Page Love, and Landingfolio.
+- [Will You Be My Valentine](https://willyoubmyvalentine.vercel.app): a playful interactive experience that went viral with 37.5k+ visitors, no ads, no budget. Top 10 trending on Muzli.
+- [design.md](https://github.com/sunil-dsb/design.md): an open-source design-token extractor, 76 GitHub stars.
+- [AI Best Prompts](https://aibestprompts.in): a free copy-paste prompt library for Claude, ChatGPT, Gemini, and more. 79.7k+ Google impressions and 5.4k+ clicks from search, launched on Product Hunt and Peerlist.
 
 ## More selected work
 
-- Studio Morpheus (https://studio-morpheus.vercel.app/): website for a branding and design studio in Ahmedabad. Design and development.
-- Baysics (https://www.baysics.app/): a training app for restaurant teams. Design, SEO, and marketing.
-- Shave to Pay (https://dribbble.com/shots/27902185-Shave-to-pay-Razorpay-checkout-concept, live at https://payforrazor.netlify.app/): a fun Razorpay checkout concept. Concept and design.
+- [Studio Morpheus](https://studio-morpheus.vercel.app/): website for a branding and design studio in Ahmedabad. Design and development.
+- [Baysics](https://www.baysics.app/): a training app for restaurant teams. Design, SEO, and marketing.
+- [Shave to Pay](https://dribbble.com/shots/27902185-Shave-to-pay-Razorpay-checkout-concept) ([live](https://payforrazor.netlify.app/)): a fun Razorpay checkout concept. Concept and design.
 
 ## Case studies
 
-- MakeMyAISite: https://www.creativeatishay.in/case-studies/makemyaisite
-- RoofBros Smart Quote (iOS and Android app design for Australian roofers, 74 screens): https://www.creativeatishay.in/case-studies/roofbros
-- HKL Community App: https://www.creativeatishay.in/case-studies/hkl
-- DSOL (internal operations app): https://www.creativeatishay.in/case-studies/dsol
+- [MakeMyAISite](https://www.creativeatishay.in/case-studies/makemyaisite)
+- [RoofBros Smart Quote](https://www.creativeatishay.in/case-studies/roofbros): iOS and Android app design for Australian roofers, 74 screens
+- [HKL Community App](https://www.creativeatishay.in/case-studies/hkl)
+- [Baysics](https://www.creativeatishay.in/case-studies/baysics): bilingual training app for restaurant kitchens
+- [Roadside Coder redesign](https://www.creativeatishay.in/case-studies/roadsidecoder): self-initiated redesign of a frontend interview course app
+- [DSOL Ecosystem](https://www.creativeatishay.in/case-studies/dsol): website, mobile app, admin panel and LMS for a telecom company
 
 ## Recognition
 
 - Portfolio nominated for Muzli Picks, WD Awards (Creative Portfolio), and Top Design King.
+- Portfolio scores 100 in Performance, Accessibility, Best Practices and SEO on Google PageSpeed Insights (mobile, December 30, 2026).
 - Portfolio of the Day on Designer Daily Report; portfolio trending on Muzli.
 - Work featured on 10+ platforms, including One Page Love, Muzli, Peek Paper, Savee, Designer Daily Report and bestportfolio.in, all organic.
 
@@ -42,7 +45,7 @@ Self-taught. B.Tech (2021 to 2025); got serious about coding in 2024, in the thi
 ## Contact
 
 - Email: atishaytuliiaf@gmail.com
-- LinkedIn: https://www.linkedin.com/in/atishaytuli07/
-- GitHub: https://github.com/atishaytuli07
-- X: https://x.com/atishaytuli07
-- Dribbble: https://dribbble.com/atishaytuli07
+- [LinkedIn](https://www.linkedin.com/in/atishaytuli07/)
+- [GitHub](https://github.com/atishaytuli07)
+- [X](https://x.com/atishaytuli07)
+- [Dribbble](https://dribbble.com/atishaytuli07)

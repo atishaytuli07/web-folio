@@ -232,14 +232,15 @@
         z-index: 11;
         pointer-events: none;
       }
+      /* 25px of the sun stays clear above it: a full-size tap target */
       .cloud-1 {
-        top: 22px;
+        top: 25px;
         left: calc(50% + 210px);
         width: 100px;
         height: 56px;
       }
       .cloud-2 {
-        top: 66px;
+        top: 69px;
         left: calc(50% + 168px);
         width: 64px;
         height: 36px;
@@ -3240,9 +3241,13 @@
         align-self: flex-start;
         transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .fv-shot--phones > img:nth-child(2),
-      .cse-phones img:nth-child(2) {
+      .fv-shot--phones > img:nth-child(2) {
         margin-top: -4%;
+      }
+      /* two phones, side by side at one height */
+      .cse-phones img {
+        flex: 0 0 auto;
+        width: 43%;
       }
       @media (hover: hover) {
         /* grows from its foot, so it never lifts off the bottom edge */
@@ -3385,13 +3390,6 @@
         height: auto;
         border-radius: 8px 8px 0 0;
       }
-      .cse-logo {
-        width: 64px;
-        height: 64px;
-        border-radius: 15px;
-        background: #fff;
-        box-shadow: 0 0 0 1px rgba(20, 20, 40, 0.06);
-      }
       @media (hover: hover) {
         .cse-main:hover .cse-web,
         .cse-main:hover .cse-phones img {
@@ -3410,7 +3408,7 @@
         }
         .cse:not(.cse--half) .cse-phones {
           width: 76%;
-          padding-top: 10%;
+          padding-top: 7%;
         }
       }
       .cse-head {
@@ -4034,7 +4032,7 @@
       /* Theme toggle button */
       .theme-toggle {
         position: absolute;
-        top: 2px;
+        top: 0;
         left: calc(50% + 226px);
         z-index: 10;
         width: 46px;
