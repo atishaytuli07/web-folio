@@ -184,8 +184,7 @@
   border: 0;
   background: none;
   cursor: pointer;
-  font: 400 12px/1 "JetBrains Mono", monospace;
-  letter-spacing: 0.02em;
+  font: 400 12px/1 "Hanken Grotesk", sans-serif;
   color: var(--grey3);
   transition: color 0.18s ease;
 }
@@ -286,7 +285,7 @@
   content: "ribbit";
   left: 24px;
   top: -12px;
-  font: 500 8px/1 "JetBrains Mono", monospace;
+  font: 500 9px/1 "Hanken Grotesk", sans-serif;
   letter-spacing: 0.04em;
   color: var(--grey3);
   white-space: nowrap;

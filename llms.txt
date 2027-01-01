@@ -15,7 +15,7 @@ Portfolio: [creativeatishay.in](https://www.creativeatishay.in)
 ## More selected work
 
 - [Studio Morpheus](https://studio-morpheus.vercel.app/): website for a branding and design studio in Ahmedabad. Design and development.
-- [Baysics](https://www.baysics.app/): a training app for restaurant teams. Design, SEO, and marketing.
+- [Baysics](https://www.baysics.app/): a training app for restaurant teams. Product design, brand, website, SEO, and marketing.
 - [Shave to Pay](https://dribbble.com/shots/27902185-Shave-to-pay-Razorpay-checkout-concept) ([live](https://payforrazor.netlify.app/)): a fun Razorpay checkout concept. Concept and design.
 
 ## Case studies

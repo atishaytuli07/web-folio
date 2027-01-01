@@ -3,7 +3,7 @@
    styles/case-study.css. Nothing runs once the pointer has left. */
 (function () {
   "use strict";
-  var tile = document.querySelector(".cw-hero .cw-show");
+  var tile = document.querySelector(".cw-hero .cw-show, .cs-stage");
   if (!tile || !window.matchMedia) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 

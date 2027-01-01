@@ -18,7 +18,7 @@ Same document, two audiences. The mode you pick is remembered.
 - **Vanilla everything.** `index.html` + stylesheets + `script.js`. Each interactive piece is a small self-contained IIFE: the mode toggle, the folder system, the show-more collapses, the GitHub contribution graph, the tortoise-and-hare race on a canvas, the sparrow that sits while you scroll and takes off when you pause.
 - **A playful layer, loaded last.** `play.js` and `styles/play.css` are injected after the page has loaded and the browser is idle: shake a tree and leaves fall, poke a cloud for rain or thunder, hover the photo for a pixel-wave outfit swap, all with synthesized Web Audio sound. None of it is on the critical path.
 - **Pixel art as inline SVG.** The birds, the panda eating the contribution graph, the dog, the frog, the butterfly, and the nest are drawn rect-by-rect as inline SVG, so they ship with the document and scale crisply with `image-rendering: pixelated`.
-- **Self-hosted fonts.** Latin subsets of Bricolage Grotesque (display), Hanken Grotesk (body), and JetBrains Mono (metrics), served same-origin with preloads for the two faces the first paint needs.
+- **Self-hosted fonts.** Latin subsets of Bricolage Grotesque (display) and Hanken Grotesk (body), served same-origin with preloads for the two faces the first paint needs.
 
 ## Performance
 

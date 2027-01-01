@@ -1,6 +1,6 @@
 /* Case-study pages (/case-studies/*): one long, quiet read per project.
    The portfolio's own system: Bricolage for display, Hanken for text,
-   JetBrains Mono for labels, one cobalt accent and Selected work's warm
+   one cobalt accent and Selected work's warm
    neutral tile, in the theme saved as "folio-theme". */
 
 :root {
@@ -111,7 +111,7 @@ a {
   max-width: 1080px;
   margin: 0 auto;
   padding: 22px 24px 0;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "Hanken Grotesk", sans-serif;
   font-size: 14px;
   color: var(--ink-3);
 }
@@ -582,7 +582,7 @@ a {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* the hero speaks like the home intro: a mono label, the name, two short
+/* the hero speaks like the home intro: a small label, the name, two short
    lines at reading size, then the product itself */
 .cw-hero {
   max-width: var(--wide);
@@ -591,8 +591,8 @@ a {
 }
 .cw-meta {
   margin: 0;
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 13px;
+  font-family: "Hanken Grotesk", sans-serif;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--ink-3);
 }
@@ -802,6 +802,41 @@ a {
   flex: 0 1 150px;
   width: 150px;
   min-width: 0;
+}
+/* until a tile's pictures arrive: a soft sweep of light (tile-loading.js) */
+.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%) 100% 0 / 220% 100% no-repeat;
+  pointer-events: none;
+  animation: tileSweep 1.4s ease-in-out infinite;
+}
+[data-theme="dark"] .is-loading::after {
+  opacity: 0.2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .is-loading::after {
+    opacity: 0.2;
+  }
+}
+@keyframes tileSweep {
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-loading::after {
+    animation: none;
+  }
+}
+/* before and after: the whole phone, so the two can be compared */
+.cw .cw-tile--half.is-full {
+  height: 520px;
+}
+.cw-tile--half.is-full::before {
+  background: url(../images/case-studies/tex/drift.png) center / 920px auto;
 }
 /* a website runs off the bottom edge of its tile */
 .cw .cw-tile--web {

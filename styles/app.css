@@ -952,7 +952,7 @@
         flex-shrink: 0;
       }
       .kbd {
-        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-family: inherit;
         font-size: 11px;
         padding: 1px 5px;
         border-radius: 5px;
@@ -991,37 +991,52 @@
       .homepage .article > header {
         gap: 18px;
       }
-      /* tiny uppercase-mono section labels (the editorial premium signal) */
+      /* section headings: the display face, the same in both tabs */
       .post-list-title,
       .photo-scroller-label {
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 12px;
+        font-family: "Bricolage Grotesque", "Hanken Grotesk", sans-serif;
+        font-size: 20px;
         font-weight: 500;
-        letter-spacing: 0.11em;
-        text-transform: uppercase;
-        color: var(--grey3);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: var(--grey1);
       }
-      /* hero metrics: mono + cobalt */
+      /* Minimal's rhythm: 80px between sections, 20px under a heading, 24px
+         between projects. Text is 14px, small text 12px. */
+      .homepage {
+        gap: 80px;
+      }
+      .project-list {
+        row-gap: 24px;
+        margin-top: 20px;
+      }
+      .project-item {
+        column-gap: 20px;
+      }
+      @media (max-width: 600px) {
+        .project-item {
+          column-gap: 12px;
+        }
+      }
+      .project-title-text {
+        font-weight: 500;
+      }
+      /* the left column: numbers in cobalt */
       .project-year {
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 13px;
+        width: 90px; /* fits "Dev + Design" */
+        font-size: 14px;
       }
       .project-year > span:first-child {
         color: var(--accent);
         font-weight: 500;
-        letter-spacing: -0.04em;
       }
       .project-year .metric-label {
-        top: 16px;
+        top: 20px;
         color: var(--grey3);
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 400;
         letter-spacing: 0;
-      }
-      #clock {
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        letter-spacing: -0.02em;
       }
       .chip-link:hover .chip-link__text {
         border-bottom-color: var(--accent);
@@ -1100,7 +1115,7 @@
         padding: 1px 7px 1px 8px;
         border-radius: 100px;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 600;
         line-height: 1.5;
         letter-spacing: 0;
@@ -1172,7 +1187,6 @@
       }
       /* GitHub activity */
       .gh-activity {
-        margin-top: 40px;
         position: relative;
       }
       /* Two pandas in the contribution wall (Minimal only):
@@ -1230,7 +1244,7 @@
       }
       .gh-link {
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 13px;
+        font-size: 14px;
         color: var(--grey2);
         text-decoration: none;
         display: inline-flex;
@@ -1304,7 +1318,7 @@
         gap: 3px;
         margin-top: 12px;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 11px;
+        font-size: 12px;
         color: var(--grey3);
       }
       .gh-foot-label {
@@ -1443,7 +1457,7 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 13px;
+        font-size: 14px;
         color: var(--grey2);
       }
       .gh-stack {
@@ -1536,7 +1550,7 @@
         color: var(--grey1);
         text-decoration: none;
         font-family: "Hanken Grotesk", sans-serif;
-        font-size: 13px;
+        font-size: 14px;
         transition: background-color 0.18s ease;
       }
       .gh-repo:hover {
@@ -1702,8 +1716,8 @@
         flex-wrap: wrap;
       }
       .ch-role {
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 13px;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 14px;
         line-height: 1.5;
         color: var(--grey2);
       }
@@ -1718,7 +1732,7 @@
       /* The folders below are the archive: same label style, so the page
          reads as highlights first, then everything else. */
       .sw-label.sw-label--rest {
-        margin: 80px 0 14px;
+        margin: 80px 0 20px;
       }
       .sw-label--rest + .folders {
         margin-top: 2px;
@@ -1727,13 +1741,13 @@
         display: none;
       }
       .sw-label {
-        margin: 0 0 14px;
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 12px;
+        margin: 0 0 20px;
+        font-family: "Bricolage Grotesque", "Hanken Grotesk", sans-serif;
+        font-size: 20px;
         font-weight: 500;
-        letter-spacing: 0.11em;
-        text-transform: uppercase;
-        color: var(--grey3);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        color: var(--grey1);
       }
       /* Two independent columns with mixed shapes, so the cards stagger
          instead of sitting in a strict grid. */
@@ -2923,11 +2937,9 @@
         border-radius: 999px;
         background: var(--tab-other); /* the tab row's own neutral */
         cursor: pointer;
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 12px;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 14px;
         font-weight: 500;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
         white-space: nowrap;
         color: var(--grey1);
       }
@@ -2983,11 +2995,9 @@
         border: 0;
         border-radius: 14px 0 0 0;
         background: var(--tab-other);
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 12px;
+        font-family: "Hanken Grotesk", sans-serif;
+        font-size: 14px;
         font-weight: 500;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
         white-space: nowrap;
         color: #3a3a42;
         cursor: pointer;
@@ -3021,7 +3031,7 @@
       .fv-tab[aria-current] {
         z-index: 6;
         height: 46px;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 600;
         background: var(--tab-on);
         color: #fff;
@@ -3057,20 +3067,20 @@
         .fv-back {
           height: 28px;
           margin-right: 10px;
-          padding: 0 11px;
-          font-size: 11px;
+          padding: 0 13px;
+          font-size: 13px;
         }
         .fv-tab {
           height: 34px;
           padding: 0 6px 0 26px;
-          font-size: 11px;
+          font-size: 13px;
         }
         .fv-tab:first-child {
           padding-left: 14px;
         }
         .fv-tab[aria-current] {
           height: 41px;
-          font-size: 12px;
+          font-size: 13px;
         }
         .fv-tabs {
           -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
@@ -4401,7 +4411,7 @@
         color: var(--grey1);
       }
       .kw-pop-sub {
-        font-size: 11px;
+        font-size: 12px;
         line-height: 1.35;
         color: var(--grey3);
       }

@@ -172,10 +172,25 @@
       name: "Baysics",
       re: /baysics|restaurant/,
       about: [
-        "Baysics is a training app for restaurant teams. I worked on the design of its website, plus SEO and marketing.",
-        "[See the site](https://www.baysics.app/)",
+        "Baysics is a bilingual training app for restaurants. Every new hire learns the restaurant’s own recipes, in English or Spanish.",
+        "I was the only product designer: research, UX, UI and the brand. I also designed and coded its website, and did the SEO and marketing. It came through my agency.",
+        "[Read the case study](/case-studies/baysics) or [see the site](https://www.baysics.app/)",
       ],
-      link: ["Here: [baysics.app](https://www.baysics.app/)"],
+      problem: [
+        "A restaurant’s training app is meant to keep recipes consistent, but the one our client’s team had opened on a news feed, and people avoided it.",
+        "So I built the cook’s home around one question: what should I do right now? Today’s tasks come first, and promos sit below them.",
+      ],
+      process: [
+        "I talked with the client, who works in Canadian restaurants, and his colleagues, and took five similar tools apart. Then I designed the cook’s home three times, each round simpler than the last.",
+        "He pushed back on some of my ideas, and he was right about sign-in: each person needs their own training record. [More in the case study](/case-studies/baysics)",
+      ],
+      role: ["I was the only product designer: research, UX, UI and brand. I also designed and coded the landing page, and did the SEO and marketing. One developer built the app."],
+      result: ["The employee app, admin console, brand and website have all shipped. A restaurant group in Canada is looking at it now, so there are no usage numbers yet."],
+      time: ["Six weeks, from the idea to launch."],
+      learned: ["That in a training app, a record that belongs to one person matters more than two seconds saved at sign-in. Next time I’d watch a cook use it on a real shift, early."],
+      look: ["Maroon, tomato and cream, with Instrument Serif for the headings and Inter for everything else. [See it in the case study](/case-studies/baysics)"],
+      tools: ["I designed it in Claude’s design canvas, and built the landing page in Next.js."],
+      link: ["Here: [baysics.app](https://www.baysics.app/), and [the case study](/case-studies/baysics)"],
     },
     designmd: {
       name: "design.md",
@@ -198,7 +213,11 @@
     roadside: {
       name: "Roadside Coder redesign",
       re: /roadside/,
-      about: ["I use the Roadside Coder course app every day, so I redesigned it from scratch. It’s self-initiated, not client work. [Read the case study](/case-studies/roadsidecoder), or [open it in Figma](https://www.figma.com/design/w4v7jpt2IbIFyO19qCwGo3/Workspace?node-id=26-4610)"],
+      about: ["I use the Roadside Coder course app every day, so I redesigned it from scratch. It’s self-initiated, not client work.", "[Read the case study](/case-studies/roadsidecoder), or [open it in Figma](https://www.figma.com/design/w4v7jpt2IbIFyO19qCwGo3/Workspace?node-id=26-4610)"],
+      problem: ["It felt like an app from the 1990s. The home screen showed me the same course twice, one I’d already bought, and my progress was hidden in a menu. Other students wanted better too, in its forum and on Discord.", "So I put your own progress first: a daily streak, this week’s numbers, and a progress bar on every section."],
+      result: ["I sent it to the founder on WhatsApp, and he replied “good job, keep going”. It couldn’t ship, because an outside company manages the app."],
+      time: ["Two days, in Figma."],
+      role: ["All of it. Nobody asked me to, I’m just a student on the app who wanted it to be better."],
       link: ["[Open it in Figma](https://www.figma.com/design/w4v7jpt2IbIFyO19qCwGo3/Workspace?node-id=26-4610)"],
     },
     oops: {
@@ -307,7 +326,7 @@
     {
       id: "hire",
       firm: true,
-      re: /\bhir(e|ing)\b|full ?time|looking for (a |an |any )?(new )?(job|work|role)|(can|could|will|would) you (design|make|create|build) (me|us|my|our|an?)\b|open to (work|roles?|job)|job (offer|opening|opportunity)|opportunit\w*|contract\b|(are|when are) you (\w+ )?(available|free)|your availability|freelanc\w*|work (together|with (you|me))|collab\w*|new project|build (me|my|us|our)|(need|want|looking for) an? (\w+ )?(designer|developer|website|app|portfolio)|design (my|our|me)|recruit\w*|vacanc\w*|join (us|our)|internship/,
+      re: /\bhir(e|ing)\b|full ?time|looking for (a |an |any )?(new )?(job|work|role)|(can|could|will|would) you (design|make|create|build) (me|us|my|our|an?)\b|open to (work|roles?|job)|job (offer|opening|opportunity)|opportunit\w*|contract\b|(are|when are) you (\w+ )?(available|free)|your availability|freelanc\w*|work (together|with (you|me))|collab\w*|new project|build (me|my|us|our)|(need|want|looking for) an? (\w+ )?(designer|developer|website|app|portfolio)|design (my|our|me)|\b(i|we) have an? (\w+ )?(project|opening|role|position|opportunity)\b|working with you|recruit\w*|vacanc\w*|join (us|our)|internship/,
       say: {
         c: ["Yes, I’m open to product design roles, and I take on freelance projects too.", "Tell me what you’re working on and I’ll get back to you."],
         m: ["Yes, I’m open to full-time design engineer roles, and I take on freelance projects too.", "You’d get both in one person: the design eye, and the code to back it up."],
@@ -330,6 +349,27 @@
         "Email is the fastest: [" + EMAIL + "](mailto:" + EMAIL + ")",
         "I’m also on [LinkedIn](https://www.linkedin.com/in/atishaytuli07/), [X](https://x.com/atishaytuli07), [Dribbble](https://dribbble.com/atishaytuli07) and [GitHub](https://github.com/atishaytuli07).",
       ],
+    },
+    {
+      id: "praise",
+      firm: true,
+      re: /^(what an? |very )?(nice|great|cool|awesome|beautiful|amazing|good|lovely) (\w+ )?(portfolio|site|website|work|designs?)$|^(i )?(really )?(love|like) (your|this|the) (portfolio|site|website|work|designs?)$/,
+      say: ["Thank you, that means a lot. Anything you’d like to know more about?"],
+      next: ["What’s your best project?", "How do you work?", "Can I hire you?"],
+    },
+    {
+      id: "call",
+      firm: true,
+      re: /(schedule|book|set ?up|arrange|have|hop on|get on) (a |an )?(\w+ )?(call|meeting|chat|interview)\b|calendly|\bmeet you\b/,
+      say: ["Happy to talk. Send me an email with a time or two that suits you, and a line about what it’s for."],
+      mail: true,
+    },
+    {
+      id: "help",
+      firm: true,
+      re: /^(help|menu|options|start|what (can|should) i ask|what (do|can) you (know|answer))\b/,
+      say: ["You can ask about my projects, how I work, my experience, or hiring me. Here are a few to start with:"],
+      next: ["What do you do?", "Show me other projects", "How do you work?", "Can I hire you?"],
     },
     {
       id: "bot",
@@ -359,7 +399,7 @@
     },
     {
       id: "thissite",
-      re: /this (site|website|portfolio|page)|your (own )?(site|website)\b|made (this|your) portfolio/,
+      re: /this (site|website|portfolio|page)|your (own )?(site|website)\b|made (this|your) portfolio|(design|build|make|made|code|built) this$/,
       say: {
         c: ["It has two sides: Creative for my design work, Minimal for design and code together. You can switch at the top.", "There are small things to find too. Try dressing up the little me at the bottom of the page."],
         m: ["It’s my own: plain HTML, CSS and JavaScript, no framework, so it stays quick.", "It has two sides: Minimal for design and code together, Creative for just the design work. You can switch at the top."],
@@ -383,6 +423,12 @@
       re: /testimonials?|clients? (say|think)|\breviews\b|references?\b/,
       say: ["I don’t have quotes to show here. What I can tell you is that the RoofBros client approved the design and flow, and HKL’s core team signed off all 27 screens."],
       next: ["Tell me about RoofBros", "Tell me about HKL"],
+    },
+    {
+      id: "saas",
+      re: /\bsaas\b|dashboards?|admin panels?|web ?apps?\b|\bb2b\b/,
+      say: ["Yes. I designed the admin panel for DSOL, the owner’s console for Baysics, and the whole flow of MakeMyAISite, which is a live SaaS product."],
+      next: ["Tell me about DSOL", "Tell me about Baysics"],
     },
     {
       id: "mobile",
@@ -427,8 +473,8 @@
       id: "casestudies",
       re: /case ?stud(y|ies)/,
       say: [
-        "There are four, each with the problem, the decisions and how it turned out:",
-        "[MakeMyAISite](/case-studies/makemyaisite): show the product before the signup\n[RoofBros](/case-studies/roofbros): 74 screens for roofers\n[HKL](/case-studies/hkl): a daily habit people come back to\n[DSOL](/case-studies/dsol): one app for every role",
+        "There are six, each with the problem, the decisions and how it turned out:",
+        "[MakeMyAISite](/case-studies/makemyaisite): show the product before the signup\n[RoofBros](/case-studies/roofbros): 74 screens for roofers\n[HKL](/case-studies/hkl): a daily habit people come back to\n[DSOL](/case-studies/dsol): one app for every role\n[Baysics](/case-studies/baysics): training for restaurant kitchens\n[Roadside Coder](/case-studies/roadsidecoder): a course app, redesigned",
       ],
       next: ["Tell me about RoofBros", "Tell me about DSOL"],
     },
@@ -445,7 +491,7 @@
       id: "clients",
       re: /clients?\b|agency|who have you worked (with|for)|industr\w*|countr(y|ies)/,
       say: [
-        "I’ve shipped 15+ client sites at Designing Solutions, for clients across the US, UAE, Australia and India.",
+        "I’ve shipped 15+ client sites at Designing Solutions, for clients across the US, Canada, UAE, Australia and India.",
         "Some people hired me directly too, like [Studio Morpheus](https://studio-morpheus.vercel.app/) and [Traya International](https://www.trayaexim.com/).",
       ],
       next: ["Tell me about Studio Morpheus", "Can I hire you?"],
@@ -480,7 +526,7 @@
     },
     {
       id: "education",
-      re: /educat\w*|degree|college|universit\w*|\bstudy\b|studied|b ?tech|self ?taught|how did you (learn|start|get into|become)|background|padh\w*/,
+      re: /educat\w*|degree|college|universit\w*|\bstudy\b|studied|b ?tech|self ?taught|how did you (learn|start|get into|become)|background|padh\w*|(a|still) student|graduat\w*/,
       say: {
         c: ["I’m self-taught as a designer. I did a B.Tech at Sardar Beant Singh State University from 2021 to 2025, and learned by taking apart websites I liked and rebuilding them."],
         m: ["I’m self-taught. I did a B.Tech at Sardar Beant Singh State University from 2021 to 2025, and got serious in my third year, by taking apart websites I liked and rebuilding them."],
@@ -489,7 +535,7 @@
     },
     {
       id: "experience",
-      re: /experience(?! (in|with)\b)|how many years|where do you work|current(ly)? (work|job|company|role)|work(ing)? (now|at|for)|designing solutions|company|kaha(n)? kaam|\bjob\b/,
+      re: /experience(?! (in|with)\b)|how many years|where do you work|working on (now|right now|these days|currently)|current(ly)? (work|job|company|role)|work(ing)? (now|at|for)|designing solutions|company|kaha(n)? kaam|\bjob\b/,
       say: {
         c: ["I’m a design engineer at [Designing Solutions](https://www.designingsolutions.co.in/). I joined as an intern in January 2025.", "Since then I’ve shipped 15+ client sites and designed the app the company runs on."],
         m: ["I’m a design engineer at [Designing Solutions](https://www.designingsolutions.co.in/). I joined as an intern in January 2025.", "Since then I’ve shipped 15+ client sites and designed the app the company runs on."],
@@ -499,7 +545,7 @@
     {
       id: "where",
       re: /where (are you|do you live|in india)|mohali|\bbased\b|location|time ?zone|which (city|country)|remote(ly)?|kaha(n)? (se|rehte)|from india/,
-      say: ["I’m in Mohali, India, and I’ve worked with clients in the US, UAE and Australia from here."],
+      say: ["I’m in Mohali, India, and I’ve worked with clients in the US, Canada, UAE and Australia from here."],
       next: ["Can I hire you?"],
     },
     {
@@ -519,7 +565,7 @@
     },
     {
       id: "skills",
-      re: /skills?\b|tools?\b|\bfigma\b|good at|best at|speciali[sz]\w*|strengths?|expertise|services|what (can|do) you (do|offer|design)|kya (karte|kar sakte)|prototyp\w*|design systems?|\bui\b|\bux\b|animation|motion/,
+      re: /skills?\b|tools?\b|\bfigma\b|good at|best at|speciali[sz]\w*|strengths?|expertise|services|what can you (do|offer|design)|what do you (offer|design)|kya (karte|kar sakte)|prototyp\w*|design systems?|\bui\b|\bux\b|animation|motion/,
       say: {
         c: ["Product design from start to finish: finding the real problem, flows, UI, design systems and prototypes people can actually tap through. Mostly in Figma.", "I’m best when the brief is messy and someone has to decide what matters."],
         m: ["I design interfaces in Figma or Claude Canvas, then build them in React and Next.js, with the motion in GSAP. One person from first sketch to live site.", "I also do design systems, prototypes and on-page SEO."],
@@ -540,14 +586,14 @@
       re: /projects?\b|portfolio|your works?\b|\bworks?\b|what have you (made|built|designed|done)|products?\b|\bapps?\b|websites?\b|kaam|made this/,
       say: [
         "The ones people ask about most:",
-        "MakeMyAISite: your LinkedIn, turned into a portfolio\nRoofBros: a quoting app for roofers\nDSOL: the app 100+ people run their workday on\nHKL: a daily practice app for a global community\nWoblo: a Chrome extension with 35,000+ downloads",
+        "MakeMyAISite: your LinkedIn, turned into a portfolio\nRoofBros: a quoting app for roofers\nDSOL: the app 100+ people run their workday on\nHKL: a daily practice app for a global community\nBaysics: a training app for restaurants\nWoblo: a Chrome extension with 35,000+ downloads",
         "Which one do you want to hear about?",
       ],
-      next: ["MakeMyAISite", "RoofBros", "DSOL", "HKL", "Woblo"],
+      next: ["MakeMyAISite", "RoofBros", "DSOL", "HKL", "Baysics", "Woblo"],
     },
     {
       id: "who",
-      re: /who (are|r) (you|u)|who is (atishay|he|this)|about (you|yourself|atishay|him)|your story|introduce|your name|what do you do|atishay|kaun (ho|hai)|\brole\b/,
+      re: /who (are|r) (you|u)|who is (atishay|he|this)|about (you|yourself|atishay|him)|your story|introduce|your name|what do you do(?! for (fun|hobby))|atishay|kaun (ho|hai)|\brole\b/,
       say: {
         c: ["I’m Atishay, a design engineer at Designing Solutions. I design apps, dashboards and websites that people get on the first try.", "My work includes an app 100+ people use every day, and a product with 40,000+ visitors."],
         m: ["I’m Atishay, a design engineer at Designing Solutions. I design in Figma or Claude Canvas, then build it in React and Next.js.", "My products have drawn nearly 150,000 visitors, and I’ve shipped 15+ client sites."],
@@ -556,8 +602,8 @@
     },
     {
       id: "thanks",
-      re: /^(ok(ay)?|cool|nice|great|awesome|thanks?|thank you|thx|shukriya|dhanyavad|got it|perfect|love (it|this)|amazing|good|badhiya|mast)\b/,
-      say: ["Glad that helped. Ask me anything else, or email me if you’d like to talk properly."],
+      re: /^(ok(ay)?|cool|nice|great|awesome|thanks?|thank you|thx|shukriya|dhanyavad|got it|perfect|love (it|this)|amazing|good(?! (morning|afternoon|evening|night))|badhiya|mast)\b/,
+      say: ["Thank you, that’s kind of you. Ask me anything else, or email me if you’d like to talk properly."],
     },
     {
       id: "bye",
@@ -566,14 +612,14 @@
     },
     {
       id: "hello",
-      re: /^(hi+|hey+|hello+|helo|yo|hola|namaste|sup|good (morning|afternoon|evening)|kaise ho|how are you|what'?s up)\b/,
-      say: ["Hey! I’m doing well, thanks for stopping by.", "Ask me about a project, my experience, or how to work with me."],
+      re: /^(hi+|hii*y+a?|hey+|h[ae]l+o+|hlo+|yel+o+|yo+|hola|namaste|namaskar|sat sri akal|sup|good (morning|afternoon|evening)|kaise ho|kya haal|how are you|how (is it|are things) going|what is up)\b/,
+      say: ["Hello! Great to have you here. I’m Atishay, a design engineer: I design products, then build them too.", "Ask me about a project, my experience, or how to work with me."],
       next: ["What do you do?", "What’s your best project?", "Can I hire you?"],
     },
   ];
 
   var START = ["Who are you?", "What’s your best project?", "Can I hire you?"];
-  var NO_IDEA = ["I don’t have a good answer for that here, and I’d rather not guess.", "Email me and I’ll answer it myself."];
+  var NO_IDEA = ["Good question, but I don’t have an answer ready for it here, and I’d rather not guess.", "Email me and I’ll answer it myself."];
 
   /* ---------------- Matching ---------------- */
   // Words a typo is corrected to ("projcets" -> "projects").
@@ -584,7 +630,7 @@
     "makemyaisite roofbros dsol woblo valentine morpheus baysics razorpay mosaic roadside background favourite favorite"
   ).split(" ");
   // Real words that sit one letter from the list above: leave them alone.
-  var KEEP = /^(contract|designed|designs|resumes|change|charges|charged|prince|client|skill|award|hired|fire|prices|websites|emails|contacts|learner|resulted|mobile|problems|processes)$/;
+  var KEEP = /^(contract|designed|designs|resumes|change|charges|charged|prince|client|skill|award|hired|fire|prices|websites|emails|contacts|learner|resulted|mobile|problems|processes|timezone|timezones)$/;
 
   function distance(a, b, max) {
     if (Math.abs(a.length - b.length) > max) return max + 1;
@@ -606,7 +652,7 @@
 
   function clean(text) {
     var s = text.toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9'.\- ]+/g, " ");
-    s = s.replace(/\.(?!md)/g, " ").replace(/what'?s\b/g, "what is").replace(/who'?s\b/g, "who is").replace(/\bur\b/g, "your").replace(/\bu\b/g, "you");
+    s = s.replace(/\.(?!md)/g, " ").replace(/what'?s\b/g, "what is").replace(/who'?s\b/g, "who is").replace(/how's\b/g, "how is").replace(/\bur\b/g, "your").replace(/\bu\b/g, "you");
     return s.split(/\s+/).filter(Boolean).map(function (w) {
       if (w.length < 6 || KEEP.test(w) || VOCAB.indexOf(w) > -1) return w;
       var max = w.length > 7 ? 2 : 1, best = w, d = max + 1;
@@ -863,7 +909,8 @@
     }
     fit();
     if (!log.childNodes.length) {
-      bubble(false, "Hey! I’m Atishay. Ask me anything about my work.");
+      bubble(false, "Hello! Great to have you here. I’m Atishay, a design engineer: I design products, then build them too.");
+      bubble(false, "What would you like to know?");
       setChips(START);
     }
     if (window.matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true });

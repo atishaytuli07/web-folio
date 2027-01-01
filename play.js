@@ -1130,27 +1130,16 @@ window.folioSound = (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DIR = "./images/dressup/";
   // [width, height] on the 480px stage; arms add the shoulder point (0-1).
-  var SZ = {"face-smile":[90,150],"face-wink":[85,143],"face-glasses":[85,143],"face-hearteyes":[90,150],"face-dizzy":[95,143],"face-hearts":[91,150],"top-tee-black":[260,253],"top-hoodie-charcoal":[199,303],"top-denim-blue":[164,245],"top-bomber":[177,290],"top-blazer":[179,304],"top-tee-red":[260,251],"pants-jeans-baggy":[120,280],"pants-jeans-light":[119,280],"pants-jeans-black":[100,280],"pants-jeans-grey":[139,280],"pants-track":[142,280],"pants-trousers":[102,280],"shoe-nike":[120,53],"shoe-boots":[120,70],"shoe-oxford":[120,46],"shoe-slides":[120,41],"shoe-spikes":[120,56],"shoe-wrogn":[120,37],"arm-reach":[114,156,0.908,0.06],"arm-wave":[59,94,0.93,0.478],"arm-gun":[53,250,0.7,-0.12],"arm-gun-tee":[53,220,0.79,-0.15],"arm-relaxed":[46,186,0.911,0.04],"arm-thumbs":[62,89,0.93,0.441],"arm-peace":[56,93,0.93,0.475],"arm-hip":[86,124,0.584,0.04],"top-tee-corporate":[248,269],"top-tank-blue":[179,317]};
+  var SZ = {"face-smile":[90,150],"face-laugh":[86,142],"face-glasses":[85,143],"face-wink":[85,143],"face-hearteyes":[90,150],"face-calm":[86,142],"face-dizzy":[95,143],"face-hearts":[91,150],"top-tee-black":[260,253],"top-linen":[252,276],"top-check-navy":[252,281],"top-overshirt":[252,269],"top-rugby":[252,288],"top-check-blue":[252,278],"top-stripe-pink":[252,279],"top-tee-corporate":[248,269],"top-tee-red":[260,252],"pants-jeans-baggy":[120,280],"pants-cream":[108,280],"pants-jeans-black":[100,280],"pants-cargo":[119,280],"pants-trousers":[102,280],"pants-jeans-grey":[126,280],"shoe-nike":[120,53],"shoe-white":[120,53],"shoe-tiger":[120,57],"shoe-boots":[120,70],"shoe-navy":[120,52],"shoe-oxford":[120,46],"shoe-slides":[120,41],"arm-open":[168,269,0.852,0.05],"arm-relaxed":[93,294,0.859,0.061],"arm-wave":[111,170,0.925,0.548],"arm-mug":[139,159,0.717,-0.007],"arm-thumbs":[146,149,0.916,0.336],"arm-peace":[110,171,0.929,0.497],"arm-mug-r":[139,159,0.717,-0.007]};
   var SET = {
-    face: ["smile", "wink", "glasses", "hearteyes", "dizzy", "hearts"],
-    top: ["tee-black", "hoodie-charcoal", "denim-blue", "bomber", "blazer", "tee-red", "tank-blue", "tee-corporate"],
-    pants: ["jeans-baggy", "jeans-light", "jeans-black", "jeans-grey", "track", "trousers"],
-    shoe: ["nike", "boots", "oxford", "slides", "spikes", "wrogn"],
-    arm: ["reach", "relaxed", "wave", "thumbs", "peace", "hip", "gun"]
+    face: ["smile", "laugh", "glasses", "wink", "hearteyes", "calm", "dizzy", "hearts"],
+    top: ["tee-black", "linen", "check-navy", "overshirt", "rugby", "check-blue", "stripe-pink", "tee-corporate", "tee-red"],
+    pants: ["jeans-baggy", "cream", "jeans-black", "cargo", "trousers", "jeans-grey"],
+    shoe: ["nike", "white", "tiger", "boots", "navy", "oxford", "slides"],
+    arm: ["open", "relaxed", "wave", "mug", "thumbs", "peace"]
   };
-  var K = { face: 1.12, top: 1, pants: 1.18, shoe: 0.86, arm: 1.32 };
-  // a few pieces were cut smaller than the rest
-  var KX = { "arm-relaxed": 1.32, "arm-wave": 1.22, "arm-thumbs": 1.25, "arm-peace": 1.25,
-    // and three tops came out a touch too bulky
-    "top-tank-blue": 0.94, "top-hoodie-charcoal": 0.94, "top-blazer": 0.94, "arm-gun-tee": 1.06 };
-  // tilt (deg) around the shoulder for poses drawn hanging straight down;
-  // the right arm is mirrored, so one value swings both sides outward
-  var ROT = { "arm-gun": 6, "arm-gun-tee": 20 };
-  // Under a short sleeve the gun arm swaps to a copy cut below the shoulder,
-  // so it comes out of the sleeve like the other arms; sleeveless tops keep
-  // the full shoulder.
-  var SLEEVED = { "tee-black": 1, "tee-red": 1, "tee-corporate": 1 };
-  function gunCut(k, top) { return k === "arm-gun" && SLEEVED[top] ? "arm-gun-tee" : k; }
+  // The arms are cut to one scale in the files, so they need no factor here.
+  var K = { face: 1.12, top: 1, pants: 1.18, shoe: 0.86, arm: 1 };
   // stacking: arms come out from under the sleeves, and the neck tucks
   // into the collar, so both sit behind the top
   var SLOTS = {
@@ -1167,13 +1156,17 @@ window.folioSound = (function () {
   var parts = {}, body = null, tap = null;
   var HINT_KEY = "dz-tapped";
 
-  function key(slot, i) {
-    var c = SLOTS[slot].set, k = c + "-" + SET[c][i == null ? state[slot] : i];
-    return c === "arm" ? gunCut(k, SET.top[state.top]) : k;
+  // the right arm is mirrored, so its mug has the logo turned the other way
+  function file(slot, name) {
+    return SLOTS[slot].set + "-" + name + (slot === "armR" && name === "mug" ? "-r" : "");
   }
-  function src(k) { return DIR + k + ".webp"; }
+  function key(slot, i) {
+    var c = SLOTS[slot].set;
+    return file(slot, SET[c][i == null ? state[slot] : i]);
+  }
+  function src(k) { return DIR + k + ".webp?v=2"; } // images are cached for 30 days: bump v when a file changes
   function size(slot) {
-    var k = key(slot), c = SLOTS[slot].set, z = SZ[k], m = K[c] * (KX[k] || 1);
+    var k = key(slot), c = SLOTS[slot].set, z = SZ[k], m = K[c];
     return { w: z[0] * m, h: z[1] * m, ax: z[2], ay: z[3] };
   }
 
@@ -1196,11 +1189,9 @@ window.folioSound = (function () {
       var sx = right ? CX + shX : CX - shX;
       var ax = right ? 1 - z.ax : z.ax;
       pos[s] = { x: sx - ax * z.w, y: shY - z.ay * z.h, w: z.w, h: z.h, ax: z.ax, ay: z.ay };
-      var img = parts[s].querySelector("img"), k = key(s), r = ROT[k];
-      if (img.getAttribute("src") !== src(k)) img.src = src(k); // the top may have changed
-      img.style.transformOrigin = r ? "50% 6%" : "";
-      img.style.rotate = r ? r + "deg" : "";
     });
+    // wide jeans stay hidden behind the top and start at its hem
+    parts.pants.style.clipPath = "inset(" + Math.max(0, TOP_Y + t.h - 14 - waist) + "px 0 0)";
     Object.keys(pos).forEach(function (s) {
       var el = parts[s], q = pos[s];
       el.style.left = q.x + "px"; el.style.top = q.y + "px";
@@ -1289,14 +1280,15 @@ window.folioSound = (function () {
   // Shuffle always lands on a complete look: top, pants, a matching pair
   // of shoes, arms that suit it, and a face for the mood.
   var LOOKS = [
-    { face: "smile", top: "tee-black", pants: "jeans-baggy", shoe: "nike", armL: "reach", armR: "reach" },
-    { face: "dizzy", top: "hoodie-charcoal", pants: "track", shoe: "slides", armL: "hip", armR: "relaxed" },
-    { face: "wink", top: "denim-blue", pants: "jeans-light", shoe: "boots", armL: "relaxed", armR: "wave" },
-    { face: "hearteyes", top: "bomber", pants: "jeans-black", shoe: "nike", armL: "thumbs", armR: "peace" },
-    { face: "glasses", top: "blazer", pants: "trousers", shoe: "oxford", armL: "reach", armR: "wave" },
-    { face: "hearts", top: "tee-red", pants: "jeans-grey", shoe: "wrogn", armL: "reach", armR: "reach" },
-    { face: "wink", top: "tank-blue", pants: "jeans-light", shoe: "slides", armL: "relaxed", armR: "peace" },
-    { face: "glasses", top: "tee-corporate", pants: "jeans-black", shoe: "nike", armL: "relaxed", armR: "thumbs" }
+    { face: "smile", top: "tee-black", pants: "jeans-baggy", shoe: "nike", armL: "open", armR: "open" },
+    { face: "laugh", top: "linen", pants: "cargo", shoe: "white", armL: "mug", armR: "relaxed" },
+    { face: "wink", top: "check-navy", pants: "cream", shoe: "boots", armL: "relaxed", armR: "wave" },
+    { face: "calm", top: "overshirt", pants: "jeans-black", shoe: "tiger", armL: "relaxed", armR: "peace" },
+    { face: "laugh", top: "rugby", pants: "cream", shoe: "white", armL: "open", armR: "wave" },
+    { face: "hearteyes", top: "check-blue", pants: "jeans-grey", shoe: "navy", armL: "thumbs", armR: "relaxed" },
+    { face: "glasses", top: "stripe-pink", pants: "trousers", shoe: "oxford", armL: "mug", armR: "relaxed" },
+    { face: "dizzy", top: "tee-corporate", pants: "jeans-black", shoe: "slides", armL: "mug", armR: "open" },
+    { face: "hearts", top: "tee-red", pants: "jeans-baggy", shoe: "tiger", armL: "peace", armR: "peace" }
   ];
   var lastLook = 0;
   function pick(look, slot) {
@@ -1340,11 +1332,11 @@ window.folioSound = (function () {
   // whatever the visitor dressed him in. Mouse and keyboard only, so a tap
   // on a phone just opens the link.
   var POSES = {
-    email: { face: "smile", armL: "wave", armR: "relaxed" },
-    linkedin: { face: "glasses", top: "blazer", pants: "trousers", shoe: "oxford", armL: "hip", armR: "relaxed" },
-    x: { face: "smile", top: "denim-blue", pants: "jeans-light", shoe: "nike", armL: "thumbs", armR: "relaxed" },
-    dribbble: { face: "smile", top: "tee-red", pants: "jeans-light", shoe: "slides", armL: "peace", armR: "gun" },
-    ai: { face: "smile", top: "tee-corporate", pants: "jeans-light", shoe: "slides", armL: "reach", armR: "reach" }
+    email: { face: "laugh", armL: "wave", armR: "relaxed" },
+    linkedin: { face: "glasses", top: "stripe-pink", pants: "trousers", shoe: "oxford", armL: "mug", armR: "relaxed" },
+    x: { face: "smile", top: "check-navy", pants: "cream", shoe: "tiger", armL: "thumbs", armR: "relaxed" },
+    dribbble: { face: "laugh", top: "rugby", pants: "cream", shoe: "white", armL: "peace", armR: "open" },
+    ai: { face: "smile", top: "tee-corporate", pants: "jeans-black", shoe: "white", armL: "open", armR: "open" }
   };
   var saved = null, poseTimer = 0, poseWant = null;
   function target(pose, slot) {
@@ -1352,8 +1344,7 @@ window.folioSound = (function () {
     return name ? SET[SLOTS[slot].set].indexOf(name) : saved[slot];
   }
   function dress(next) {
-    // the top first: which gun arm to show depends on it
-    ["top"].concat(Object.keys(SLOTS).filter(function (s) { return s !== "top"; })).forEach(function (s) {
+    Object.keys(SLOTS).forEach(function (s) {
       if (state[s] !== next[s]) set(s, next[s], reduce);
     });
   }
@@ -1366,7 +1357,7 @@ window.folioSound = (function () {
     return Promise.all(Object.keys(SLOTS).map(function (s) {
       var name = s === "shoeL" || s === "shoeR" ? pose.shoe : pose[s];
       if (!name) return null;
-      var k = gunCut(SLOTS[s].set + "-" + name, pose.top || SET.top[state.top]);
+      var k = file(s, name);
       if (!ready[k]) {
         var i = new Image(); i.src = src(k); held.push(i);
         ready[k] = (i.decode ? i.decode() : Promise.resolve()).catch(function () {});

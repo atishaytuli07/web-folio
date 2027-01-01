@@ -64,6 +64,13 @@ a{color:#370808}a:hover{color:#c4401f}
 .cs-skip:focus{top:12px;color:#fbf7ef}
 :focus-visible{outline:2px solid #c4401f;outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* the hero: the same halftone and pointer pixels as the other case studies (hero-pixels.js) */
+.cs-stage{position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:flex;justify-content:center;padding:clamp(24px,4vw,48px);border-radius:28px;background:#370808}
+.cs-stage::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background:url(/images/case-studies/tex/drift-tall.png) center/920px auto;image-rendering:pixelated}
+.cw-px{position:absolute;z-index:-1;color:#d9532f;image-rendering:pixelated;pointer-events:none}
+.is-loading::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(91,58,53,.12) 50%,transparent 70%) 100% 0/220% 100% no-repeat;animation:tileSweep 1.4s ease-in-out infinite}
+@keyframes tileSweep{to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.is-loading::after{animation:none}}
 /* side menu, as on the other case studies */
 .cs-toc{display:none}
 @media (min-width:1200px){
@@ -98,10 +105,10 @@ a{color:#370808}a:hover{color:#c4401f}
   </section>
 
   <section class="cs-w" style="padding-top: 44px">
-    <div style="background: #370808; border-radius: 28px; padding: clamp(24px, 4vw, 48px); display: flex; justify-content: center">
+    <div class="cs-stage">
       <div role="img" aria-label="The cook's home screen on a kitchen tablet" style="background: #1b0c09; border-radius: 30px; padding: 14px; max-width: 100%; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6)">
         <div class="cs-shot" style="width: 732px; max-width: 100%; aspect-ratio: 732 / 508; border-radius: 18px">
-          <img src="/images/case-studies/baysics/tablet.webp" width="1180" height="820" decoding="async" fetchpriority="high" alt="The cook's home screen on a kitchen tablet" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+          <img src="/images/case-studies/baysics/tablet.webp" srcset="/images/case-studies/baysics/tablet-960.webp 960w, /images/case-studies/baysics/tablet.webp 1180w" sizes="(max-width: 600px) 82vw, 680px" width="1180" height="820" decoding="async" fetchpriority="high" alt="The cook's home screen on a kitchen tablet" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
         </div>
       </div>
     </div>
@@ -275,7 +282,7 @@ a{color:#370808}a:hover{color:#c4401f}
         </figure>
         <figure style="margin: 0; flex: 1 1 100%; min-width: 0">
           <div class="cs-shot cs-console" style="width: 100%">
-            <img src="/images/case-studies/baysics/console.webp" width="1440" height="720" decoding="async" loading="lazy" alt="The admin console home" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+            <img src="/images/case-studies/baysics/console.webp" srcset="/images/case-studies/baysics/console-960.webp 960w, /images/case-studies/baysics/console.webp 1440w" sizes="(max-width: 600px) 82vw, 680px" width="1440" height="720" decoding="async" loading="lazy" alt="The admin console home" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
           </div>
           <figcaption class="cs-sm" style="margin-top: 16px"><strong style="color: #370808">Admin console.</strong> Write, assign, and see who is ready. The banner is where the owner announces a new dish to the team.</figcaption>
         </figure>
@@ -350,7 +357,7 @@ a{color:#370808}a:hover{color:#c4401f}
     </div>
     <figure style="margin: 16px 0 0">
       <div class="cs-shot" style="width: 100%; aspect-ratio: 1440 / 575">
-        <img src="/images/case-studies/baysics/site.webp" width="1440" height="575" decoding="async" loading="lazy" alt="The baysics landing page" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
+        <img src="/images/case-studies/baysics/site.webp" srcset="/images/case-studies/baysics/site-960.webp 960w, /images/case-studies/baysics/site.webp 1440w" sizes="(max-width: 600px) 82vw, 680px" width="1440" height="575" decoding="async" loading="lazy" alt="The baysics landing page" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
       </div>
       <figcaption class="cs-sm" style="margin-top: 14px">The landing page, built in Next.js. <strong style="color: #1d4a34">100</strong> for accessibility on Lighthouse, built to WCAG 2.2 AA.</figcaption>
     </figure>
@@ -415,5 +422,7 @@ a{color:#370808}a:hover{color:#c4401f}
         document.querySelectorAll("main section[id]").forEach(function (s) { io.observe(s); });
       })();
     </script>
+  <script src="/hero-pixels.js" defer></script>
+  <script src="/tile-loading.js" defer></script>
 </body>
 </html>
